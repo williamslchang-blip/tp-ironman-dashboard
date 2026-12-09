@@ -1,27 +1,9 @@
 {
-  "2026-12-04_Swim_0": {
-    "date": "2026-12-04",
-    "summary": "Swim: 甜甜課表",
-    "uid": "2026-12-04_Swim_0",
-    "tp_uid": "bf30b223-fd3d-4ec0-95e9-fc2f9e6d94e4",
-    "type": "Swim",
-    "planned_time": 80,
-    "actual_time": 80,
-    "planned_dist": 0,
-    "actual_dist": 4.05,
-    "speed": 3.03,
-    "pace": "1:59 /100m",
-    "last_synced": "2026-12-08T20:00:06.498822",
-    "original_plan": {
-      "planned_time": 80,
-      "planned_dist": 0
-    }
-  },
   "2026-12-05_Bike_0": {
     "date": "2026-12-05",
     "summary": "Bike: 台北～中角灣～台北",
     "uid": "2026-12-05_Bike_0",
-    "tp_uid": "27921019-5cc9-4df1-93e6-1479ec5b5109",
+    "tp_uid": "a36e5b97-6a72-49ef-ba6a-6dde3b678938",
     "type": "Bike",
     "planned_time": 270,
     "actual_time": 236,
@@ -29,7 +11,7 @@
     "actual_dist": 111.08,
     "speed": 28.21,
     "pace": "",
-    "last_synced": "2026-12-08T20:00:06.498822",
+    "last_synced": "2026-12-09T20:00:11.579852",
     "original_plan": {
       "planned_time": 270,
       "planned_dist": 0
@@ -39,7 +21,7 @@
     "date": "2026-12-05",
     "summary": "Run: 轉換 20分鐘",
     "uid": "2026-12-05_Run_0",
-    "tp_uid": "370c8a79-5f84-4249-9bdb-c7ede445e1cc",
+    "tp_uid": "a4dfbfd8-fc90-4599-ab9f-57e559d65915",
     "type": "Run",
     "planned_time": 20,
     "actual_time": 0,
@@ -47,7 +29,7 @@
     "actual_dist": 0,
     "speed": 0.0,
     "pace": "",
-    "last_synced": "2026-12-08T20:00:06.498822",
+    "last_synced": "2026-12-09T20:00:11.579852",
     "original_plan": {
       "planned_time": 20,
       "planned_dist": 3.0
@@ -57,7 +39,7 @@
     "date": "2026-12-06",
     "summary": "Run: 28k (輕鬆)",
     "uid": "2026-12-06_Run_0",
-    "tp_uid": "7ba764f3-8ffa-407f-a34e-8b7d5757743f",
+    "tp_uid": "191a1a4a-3d69-4300-8462-ad4c52e3294d",
     "type": "Run",
     "planned_time": 180,
     "actual_time": 0,
@@ -65,7 +47,7 @@
     "actual_dist": 0,
     "speed": 0.0,
     "pace": "",
-    "last_synced": "2026-12-08T20:00:06.498822",
+    "last_synced": "2026-12-09T20:00:11.579852",
     "original_plan": {
       "planned_time": 180,
       "planned_dist": 28.0
@@ -75,7 +57,7 @@
     "date": "2026-12-06",
     "summary": "Swim: 甜甜課表",
     "uid": "2026-12-06_Swim_0",
-    "tp_uid": "7535e8cb-c37c-472c-9234-65890ecd1f10",
+    "tp_uid": "7b9fb8b3-9d33-48c2-92ea-75cb69afa28e",
     "type": "Swim",
     "planned_time": 80,
     "actual_time": 68,
@@ -83,7 +65,7 @@
     "actual_dist": 3.4,
     "speed": 2.99,
     "pace": "2:00 /100m",
-    "last_synced": "2026-12-08T20:00:06.498822",
+    "last_synced": "2026-12-09T20:00:11.579852",
     "original_plan": {
       "planned_time": 80,
       "planned_dist": 3.4
@@ -93,7 +75,7 @@
     "date": "2026-12-07",
     "summary": "Day Off: Build 1-4 Day Off 減量週",
     "uid": "2026-12-07_Day Off_0",
-    "tp_uid": "e88403ef-c34d-44cc-97c1-e72f242fa44a",
+    "tp_uid": "03eb7e86-4653-42fd-b277-d1b197ca6791",
     "type": "Day Off",
     "planned_time": 0,
     "actual_time": 0,
@@ -101,7 +83,7 @@
     "actual_dist": 0,
     "speed": 0.0,
     "pace": "",
-    "last_synced": "2026-12-08T20:00:06.498822",
+    "last_synced": "2026-12-09T20:00:11.579852",
     "original_plan": {
       "planned_time": 0,
       "planned_dist": 0
@@ -111,7 +93,7 @@
     "date": "2026-12-08",
     "summary": "Bike: Cycling",
     "uid": "2026-12-08_Bike_0",
-    "tp_uid": "1b76521e-0172-49a4-b18b-81f2ef678460",
+    "tp_uid": "207d6b57-23d4-4e2b-ba3e-3213f0393d07",
     "type": "Bike",
     "planned_time": 0,
     "actual_time": 8,
@@ -119,7 +101,7 @@
     "actual_dist": 1.16,
     "speed": 8.33,
     "pace": "",
-    "last_synced": "2026-12-08T20:00:06.498822",
+    "last_synced": "2026-12-09T20:00:11.579852",
     "original_plan": {
       "planned_time": 0,
       "planned_dist": 0
@@ -129,7 +111,7 @@
     "date": "2026-12-08",
     "summary": "Run: 1000m x4 乳酸閾值／速度耐力",
     "uid": "2026-12-08_Run_0",
-    "tp_uid": "de33553f-c441-48cf-9674-3b83a499801d",
+    "tp_uid": "ebd4190e-d9b9-4105-a0d3-34490abd9219",
     "type": "Run",
     "planned_time": 69,
     "actual_time": 68,
@@ -137,7 +119,7 @@
     "actual_dist": 8.77,
     "speed": 7.66,
     "pace": "7:50 /km",
-    "last_synced": "2026-12-08T20:00:06.498822",
+    "last_synced": "2026-12-09T20:00:11.579852",
     "original_plan": {
       "planned_time": 69,
       "planned_dist": 8.4
@@ -147,15 +129,15 @@
     "date": "2026-12-09",
     "summary": "Swim: 甜甜課表",
     "uid": "2026-12-09_Swim_0",
-    "tp_uid": "53a8e27f-1d5e-43ef-bad0-9ee6c202b849",
+    "tp_uid": "297d56dd-8f90-49b3-ad32-7beeec51b0bf",
     "type": "Swim",
     "planned_time": 75,
-    "actual_time": 0,
+    "actual_time": 57,
     "planned_dist": 0,
-    "actual_dist": 0,
-    "speed": 0.0,
-    "pace": "",
-    "last_synced": "2026-12-08T20:00:06.498822",
+    "actual_dist": 2.8,
+    "speed": 2.9,
+    "pace": "2:04 /100m",
+    "last_synced": "2026-12-09T20:00:11.579852",
     "original_plan": {
       "planned_time": 75,
       "planned_dist": 0
@@ -165,7 +147,7 @@
     "date": "2026-12-10",
     "summary": "Bike: Endurance 45",
     "uid": "2026-12-10_Bike_0",
-    "tp_uid": "f115e2c1-2f2a-4fa2-a7d8-bc97c66671cc",
+    "tp_uid": "00b17afc-8a4a-4fda-a9ce-b24433a19375",
     "type": "Bike",
     "planned_time": 45,
     "actual_time": 0,
@@ -173,7 +155,7 @@
     "actual_dist": 0,
     "speed": 0.0,
     "pace": "",
-    "last_synced": "2026-12-08T20:00:06.498822",
+    "last_synced": "2026-12-09T20:00:11.579852",
     "original_plan": {
       "planned_time": 45,
       "planned_dist": 0
@@ -183,7 +165,7 @@
     "date": "2026-12-11",
     "summary": "Swim: 甜甜課表",
     "uid": "2026-12-11_Swim_0",
-    "tp_uid": "5ded39e8-d670-4d94-bb1c-4269b908695b",
+    "tp_uid": "5a982c04-e0f5-4443-9abe-2dc9e982d380",
     "type": "Swim",
     "planned_time": 75,
     "actual_time": 0,
@@ -191,7 +173,7 @@
     "actual_dist": 0,
     "speed": 0.0,
     "pace": "",
-    "last_synced": "2026-12-08T20:00:06.498822",
+    "last_synced": "2026-12-09T20:00:11.579852",
     "original_plan": {
       "planned_time": 75,
       "planned_dist": 0
@@ -201,7 +183,7 @@
     "date": "2026-12-12",
     "summary": "Bike",
     "uid": "2026-12-12_Bike_0",
-    "tp_uid": "7d96f2f6-70e0-4110-bbe3-f0c3f4499769",
+    "tp_uid": "5bb10260-bfe5-4757-9a1d-aa076d842404",
     "type": "Bike",
     "planned_time": 150,
     "actual_time": 0,
@@ -209,7 +191,7 @@
     "actual_dist": 0,
     "speed": 0.0,
     "pace": "",
-    "last_synced": "2026-12-08T20:00:06.498822",
+    "last_synced": "2026-12-09T20:00:11.579852",
     "original_plan": {
       "planned_time": 150,
       "planned_dist": 0
@@ -219,7 +201,7 @@
     "date": "2026-12-12",
     "summary": "Run: 轉換跑",
     "uid": "2026-12-12_Run_0",
-    "tp_uid": "1db5f61b-ab73-4368-a28f-e5e767280672",
+    "tp_uid": "7fded1a3-6b7a-4163-b490-7c2fc071a8d4",
     "type": "Run",
     "planned_time": 90,
     "actual_time": 0,
@@ -227,7 +209,7 @@
     "actual_dist": 0,
     "speed": 0.0,
     "pace": "",
-    "last_synced": "2026-12-08T20:00:06.498822",
+    "last_synced": "2026-12-09T20:00:11.579852",
     "original_plan": {
       "planned_time": 90,
       "planned_dist": 15.0
@@ -4260,6 +4242,24 @@
     "original_plan": {
       "planned_time": 20,
       "planned_dist": 3.3
+    }
+  },
+  "2026-12-04_Swim_0": {
+    "date": "2026-12-04",
+    "summary": "Swim: 甜甜課表",
+    "uid": "2026-12-04_Swim_0",
+    "tp_uid": "bf30b223-fd3d-4ec0-95e9-fc2f9e6d94e4",
+    "type": "Swim",
+    "planned_time": 80,
+    "actual_time": 80,
+    "planned_dist": 0,
+    "actual_dist": 4.05,
+    "speed": 3.03,
+    "pace": "1:59 /100m",
+    "last_synced": "2026-12-08T20:00:06.498822",
+    "original_plan": {
+      "planned_time": 80,
+      "planned_dist": 0
     }
   },
   "2026-12-13_Run_0": {
