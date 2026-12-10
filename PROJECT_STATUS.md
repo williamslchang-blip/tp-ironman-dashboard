@@ -1,3 +1,15 @@
+## 2026-12-10：鐵人新知「重點整理」改為真正的每週綜合結論＋建議
+
+- **背景**：重點整理區（section 五）只是把每篇文章標題＋同一套 3 點摘要拼貼一次，第 3 點多為 `make_3_bullet_summary_zh()` 缺句時補的罐頭句（「提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導」），還有斷在半句話的內容（例如「This 3-」「…以 70」）；每篇文章卡片本來就各有 3 點摘要，該區等於重複貼一次。使用者選定改成真正的綜合結論，並補充要求每條結論後面要有具體可執行的建議。
+- **本週綜合結論（2026-W50，人工撰寫，核對 6 篇關鍵文章原文後整理，見 `data/processed/weekly_synthesis/2026-W50.json`）**：
+  1. 淡季先恢復、再打底：賽季後至少休 5 週結構化訓練（奧地利研究：完賽三週後肌肉損傷與發炎標記仍在），之後以 6–8 週為一區塊輪換弱項／肌力，冬季主力為有氧打底。建議：5 週內只做輕鬆有氧游騎跑與交叉訓練，之後再輕鬆重啟、挑弱項集中加強，不要急上高強度間歇。（來源：220 淡季長度、220 淡季週期化、Triathlete 淡季）
+  2. 阿基里斯腱與小腿：現代跑鞋變硬、過軟厚底都可能加重小腿負擔；每週跑量超過 40 公里後問題更明顯；但鞋款只是待驗證的假說，問題是多因子的，換鞋解決不了。建議：把 3 分鐘足部練習加入跑步日／肌力日——約 15 度斜面、赤腳單腳、大拇趾朝下坡方向、雙手傳水瓶 3 分鐘，變容易後改拋接或加重。（來源：Triathlete 阿基里斯腱）
+  3. 冬季免疫：維生素 D、益生菌 12 週、每晚睡 7–8 小時、訓練日每餐約三分之一盤全穀碳水、主動補水、每週 1–2 份油性魚。建議：固定睡眠、訓練日碳水比例、喝溫熱花草茶補水，考慮驗血後補充維生素 D 與開始 12 週益生菌。（來源：220 冬季免疫）
+  4. 乳酸凝膠：行銷跑得比科學快，創辦人本人坦言目前沒有顯著數據，小型研究功率提升最多約 4%，廠商宣稱數字缺乏獨立驗證；定位是補充品不是基礎，果糖需 2–3 次訓練適應。建議：先把每小時碳水補給做到位再考慮；想試先在訓練試 2–3 次，絕不在比賽日首試。（來源：Slowtwitch 乳酸凝膠）
+- **機制（改在源頭）**：新增 `scripts/weekly_synthesis.py` 共用模組與 `data/processed/weekly_synthesis/<YYYY>-W<ww>.json` 資料檔；`scripts/generate_articles_page.py` 產生重點整理區時優先讀該週 JSON，沒有 JSON 時退回讀 MD section 五但先濾掉罐頭句與斷句（整條目任一分句有問題就整條丟棄；舊 W50 摘要實測過濾後為空，該區即不顯示）；`scripts/fetch_weekly_articles.py` 下次抓新文章時，若該週已有 JSON，section 五就用它，絕不覆蓋，若無 JSON 則 fallback 也先濾罐頭句；`scripts/generate_web_dashboard.py` 產生各週文章區時改傳 week/year 以便對上正確的 JSON。本週中文版 MD 的 section 五已改寫成新結論，文章頁與儀表板已重產並同步到 `docs/`。**誠實限制**：本台 VM 沒有 Gemini API key，腳本無法自動寫出真正的綜合結論；每週人工撰寫是目前唯一穩定作法，已寫進 AGENTS.md 與 CLAUDE.md。中文版 `.docx` 內的 section 五仍為抓取當下的舊版文字，待下次重抓才會更新；線上以 HTML 文章頁為準。
+- **驗證**：`node tests/dashboard_navigation.test.cjs` PASS；`node tests/weekly_review_chart.test.cjs` PASS；`python3 -m unittest tests.test_weekly_review tests.test_estimator_splits` 8 tests OK；本機靜態伺服器 curl 主頁與文章頁皆 HTTP 200；內容檢查：文章頁 summary-box 內罐頭句 0、斷句 0、結論 4、建議 4、來源連結 6 個，舊 W50 摘要過濾後為空；`outputs/index.html` 與 `docs/index.html`、`outputs/weekly_articles.html` 與 `docs/weekly_articles.html` 各自 cmp 一致。
+- **未做**：未改各篇文章卡片本身的 3 點摘要（罐頭句仍留在卡片內，本次範圍只改重點整理區）；未更新中文版 `.docx` 的 section 五（見上）；未動 `data/raw/`、未改 `.github/workflows/daily_update.yml`。注意：`scripts/package_for_web.py` 仍用 Windows 硬編碼路徑，在本 VM 上無法執行，本次 `docs/` 同步以 `cp` 完成；每日 20:00 與 tp-new-activity-watch（首次 19:33）重產儀表板時會走新機制讀取同一份 JSON，不會覆蓋結論。
+
 ## 2026-12-10：雙稽核修復（賽事選項清理＋演算法修正 13 項）
 
 - **背景**：兩份唯讀稽核指出預測器有已過期賽事選項、ISO W53 訓練被丟掉、estimator 寫死 2026-08-10、樂觀／保守分項和≠總數等問題；限 19:33 前完成並推送（tp-new-activity-watch 首次執行亦在 19:33，會重產儀表板）。

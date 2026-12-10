@@ -628,7 +628,8 @@ def generate_52_week_dashboard():
         # Read reports content if available
         art_md_file = WEEKLY_DIR / f"{current_year}-W{w:02d}_當週鐵人新知與文章整理_中文版.md"
         if art_md_file.exists():
-            art_html = parse_articles_md_to_body_html(art_md_file.read_text(encoding="utf-8"))
+            art_html = parse_articles_md_to_body_html(
+                art_md_file.read_text(encoding="utf-8"), week_num=w, year=current_year)
         else:
             art_html = "<p style='color:var(--text-muted);'>該週尚未產生鐵人新知報告</p>"
 

@@ -10,7 +10,9 @@
 - `2026_07_strength_schedule.docx`：七月肌力課表 Word 版本
 - `build_july_strength_doc.py`：生成七月肌力課表的腳本
 - `scripts/sync_calendar.py`：下載並使用穩定複合式 Key (`stable_id`) 去重快取 TrainingPeaks ical 行事曆事件的腳本
-- `scripts/fetch_weekly_articles.py`：每週自動擷取五大鐵人權威網站新文章、進行中文翻譯並產出英文與中文版報告的腳本
+- `scripts/fetch_weekly_articles.py`：每週自動擷取五大鐵人權威網站新文章、進行中文翻譯並產出英文與中文版報告的腳本（2026-12-10 起：若該週已有人工綜合結論 JSON，section 五就用它，絕不以標題拼貼覆蓋；無 JSON 時 fallback 先濾罐頭句）
+- `scripts/weekly_synthesis.py`：鐵人新知「綜合結論＋建議」共用模組（讀取／渲染 `data/processed/weekly_synthesis/<YYYY>-W<ww>.json`、過濾罐頭句與斷句）
+- `data/processed/weekly_synthesis/`：每週人工撰寫的綜合結論＋建議資料檔（2026-12-10 起，每條含結論、建議、來源文章標題與原文連結；本台 VM 無 Gemini key，無法由腳本自動產出）
 - `scripts/generate_execution_report.py`：每週日自動讀取快取數據並產出當週訓練執行率回顧報告 (Markdown 與 Word 格式) 的腳本
 - `scripts/generate_web_dashboard.py`：每週自動匯總訓練數據、226 動態預估與文章摘要並產出地端網頁版儀表板 HTML 的腳本
 - `scripts/activity_coach.py`：每日精簡回顧用的教練建議引擎——按（日期、運動項目）合併實測檔、每場產出一句數據驅動的教練建議（缺數據時只用達成率寫一般性建議），供 `scripts/generate_web_dashboard.py` 的 `build_daily_feedback_cards()` 使用

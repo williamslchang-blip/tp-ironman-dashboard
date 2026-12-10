@@ -423,6 +423,28 @@ def generate_report(articles, days_back=7, target_date=None):
 
     # Helper function to generate sport summary
     def generate_sport_summary_text(translated_grouped):
+        # 2026-12-10 起：若該週已有人工綜合結論 JSON，section 五直接用它，
+        # 絕不用舊的標題拼貼覆蓋（見 scripts/weekly_synthesis.py 與 AGENTS.md）。
+        try:
+            from weekly_synthesis import (
+                filter_summary_text,
+                is_canned_or_truncated,
+                load_synthesis,
+                synthesis_to_markdown,
+            )
+        except Exception:
+            load_synthesis = None
+            def is_canned_or_truncated(text):  # 模組載入失敗時的保底：不過濾
+                return False
+            def synthesis_to_markdown(data):
+                return ""
+        if load_synthesis is not None:
+            synthesis = load_synthesis(
+                today.year, week_num, extra_roots=[ROOT_DIR])
+            if synthesis:
+                print("Using existing weekly synthesis JSON for section 五，"
+                      "不以 extractive fallback 覆蓋。")
+                return synthesis_to_markdown(synthesis)
         import os
         api_key = os.environ.get("GEMINI_API_KEY")
         key_file = ROOT_DIR / "config" / "gemini_api_key.txt"
@@ -467,8 +489,13 @@ def generate_report(articles, days_back=7, target_date=None):
                 print("Gemini API summarization failed, falling back to extractive summary:", e)
                 
         print("Generating fallback extractive summary...")
+        # 無綜合結論 JSON 時的 fallback：先濾掉罐頭句與斷句分句，內容太薄的
+        # 文章不硬湊；全部濾掉時誠實留空說明，不再貼標題＋罐頭句。
         lines = []
         lines.append("## 五、 當週各項運動新知綜合整理重點\n\n")
+        lines.append("> 本週尚無人工綜合結論。以下為過濾罐頭句後的殘存摘要，"
+                     "請由 agent 撰寫綜合結論（見 AGENTS.md）後再更新本區。\n\n")
+        kept_any = False
         for cat_name in ["游泳 (Swimming)", "騎車 (Cycling)", "跑步 (Running)", "補給與恢復 (Fueling & Recovery)"]:
             lines.append(f"### {cat_name}核心要點\n")
             arts = translated_grouped[cat_name]
@@ -476,9 +503,17 @@ def generate_report(articles, days_back=7, target_date=None):
                 lines.append("- 本週無此項目新知。\n\n")
                 continue
             for a in arts[:3]:
-                desc_clean = a["description_zh"].replace("...", "").strip()
-                lines.append(f"* **{a['title_zh']}**：{desc_clean}\n")
+                parts = [p.strip() for p in re.split(r"[；;]", a["description_zh"].replace("...", "")) if p.strip()]
+                kept = [p for p in parts if not is_canned_or_truncated(p)]
+                if not kept:
+                    continue
+                kept_any = True
+                lines.append(f"* **{a['title_zh']}**：{'；'.join(kept)}\n")
             lines.append("\n")
+        if not kept_any:
+            return ("## 五、 當週各項運動新知綜合整理重點\n\n"
+                    "> 本週各篇文章摘要皆為罐頭句或內容過薄，無實質重點可彙整。"
+                    "請由 agent 撰寫綜合結論（見 AGENTS.md）後再更新本區。\n")
         return "".join(lines)
 
     summary_text = generate_sport_summary_text(translated_grouped)

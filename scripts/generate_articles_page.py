@@ -2,10 +2,19 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.append(str(ROOT / "scripts"))
+from weekly_synthesis import (
+    filter_summary_text,
+    load_synthesis,
+    synthesis_to_html,
+)
+
 OUTPUT_DIR = ROOT / "outputs"
 WEEKLY_DIR = OUTPUT_DIR / "weekly"
 OUT_ARTICLES_HTML = OUTPUT_DIR / "weekly_articles.html"
@@ -29,10 +38,25 @@ def get_cat_id(cat_name: str) -> str:
         return "recovery"
     return "general"
 
-def parse_articles_md_to_body_html(md_content: str, include_home_link: bool = False) -> str:
-    """Parses weekly articles Markdown into a clean, categorized HTML body with quick jump navigation chips."""
+def parse_articles_md_to_body_html(md_content: str, include_home_link: bool = False,
+                                    week_num: int | None = None, year: int | None = None) -> str:
+    """Parses weekly articles Markdown into a clean, categorized HTML body with quick jump navigation chips.
+
+    重點整理區（#summary）：優先採用 data/processed/weekly_synthesis/<YYYY>-W<ww>.json
+    的人工綜合結論＋建議；沒有該週 JSON 時，退回讀 MD 的 section 五，但先以
+    weekly_synthesis.filter_summary_text() 濾掉罐頭句與明顯斷句；過濾後無實質
+    內容就不顯示該區（summary_html 為空，導覽 chip 與 summary-box 一併不出現）。
+    week_num/year 未給時，嘗試從 MD 標題的 (Wxx) 推斷週次、年份預設為當年。
+    """
+    if week_num is None:
+        m = re.search(r"\(W(\d{1,2})\)", md_content)
+        week_num = int(m.group(1)) if m else None
+    if year is None:
+        m = re.search(r"(\d{4})-W\d{1,2}", md_content)
+        year = int(m.group(1)) if m else date.today().year
+
     lines = md_content.split("\n")
-    
+
     current_cat = "一般"
     articles_by_cat = {}
     summary_lines = []
@@ -82,10 +106,15 @@ def parse_articles_md_to_body_html(md_content: str, include_home_link: bool = Fa
                     articles_by_cat[current_cat][-1]["raw_desc"] += f" {text}"
 
     summary_html = ""
-    if summary_lines:
-        raw_sum = "\n".join(summary_lines)
-        summary_html = md_link_to_html(raw_sum)
-        summary_html = summary_html.replace("### ", "<h3 style='color:#0284C7; margin-top:16px; margin-bottom:8px;'>").replace("\n", "<br>")
+    synthesis = load_synthesis(year, week_num) if week_num else None
+    if synthesis:
+        summary_html = synthesis_to_html(synthesis)
+    elif summary_lines:
+        filtered = filter_summary_text("\n".join(summary_lines))
+        if filtered:
+            summary_html = md_link_to_html(filtered)
+            summary_html = summary_html.replace("### ", "<h3 style='color:#0284C7; margin-top:16px; margin-bottom:8px;'>").replace("\n", "<br>")
+        # 過濾後無實質內容：summary_html 保持為空，該區不顯示。
 
     articles_cards_html = ""
     for cat, arts in articles_by_cat.items():
@@ -191,7 +220,7 @@ def parse_articles_md_to_body_html(md_content: str, include_home_link: bool = Fa
 
 def convert_md_to_full_html_articles(md_content: str, week_num: int, year: int) -> str:
     """Parses weekly articles Markdown into a beautiful standalone HTML web page with sticky quick jump navigation."""
-    body_content_html = parse_articles_md_to_body_html(md_content, include_home_link=True)
+    body_content_html = parse_articles_md_to_body_html(md_content, include_home_link=True, week_num=week_num, year=year)
 
     full_page_html = f"""<!DOCTYPE html>
 <html lang="zh-TW">
