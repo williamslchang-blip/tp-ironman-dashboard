@@ -73,5 +73,85 @@ class WeeklyReviewTests(unittest.TestCase):
         self.assertIn("W40",html)
         self.assertIn("騎車",html)
 
+    def _w50_review(self):
+        cache={"run":event("2026-12-08","Run",68,34,8.77),
+               "swim":event("2026-12-09","Swim",57,60,2.8),
+               "bike":event("2026-12-10","Bike",45,45,1.16)}
+        return build_weekly_training_reviews(cache,2026,date(2026,12,10))[50]
+
+    def _w50_measured(self):
+        return {"sessions":[
+            {"date":"2026-12-08","sport":"Run","title":"1000m x4 閾值跑",
+             "tss":60.7,"planned_tss":30.35,"planned_if":0.49,"actual_if":0.69,
+             "avg_hr":182,"rpe":6,"note":"最後 200m 需咬牙"},
+            {"date":"2026-12-09","sport":"Swim","title":"恢復游",
+             "tss":77.55,"planned_tss":91.2,"avg_hr":111,"note":"恢復游"},
+            {"date":"2026-12-10","sport":"Bike","title":"Endurance 45",
+             "tss":32.26,"planned_tss":32.4,"rpe":2,
+             "planned_minutes":45,"actual_minutes":45,
+             "tss_achievement_pct":99.6},
+            {"date":"2026-12-08","sport":"Bike","title":"短騎",
+             "tss":5.42,"planned_tss":5.0},
+            {"date":"2026-12-05","sport":"Bike","title":"長騎",
+             "tss":273.34,"planned_tss":273.8,"planned_if":0.78,"actual_if":0.83,
+             "note":"長騎 111.08 km"}],
+            "body_signals":[
+            {"date":"2026-12-03","text":"Garmin 顯示身體緊繃"},
+            {"date":"2026-12-08","text":"左膝無不適"}],
+            "fitness_snapshot":{"date":"2026-12-10","fitness_ctl":91,"fatigue_atl":84,"form_tsb":-1}}
+
+    def test_measured_weekly_findings(self):
+        msgs=coaching_messages(self._w50_review(),"Base 1 - Week 4 (Recovery)",
+                               measured=self._w50_measured())
+        self.assertTrue(msgs["has_measured"])
+        joined="".join(msgs["analysis"]+msgs["advice"]+[s["advice"] for s in msgs["sports"]])
+        # Weekly TSS total counts only in-week sessions: 60.7+77.55+32.26+5.42.
+        self.assertIn("175.93",joined)
+        self.assertNotIn("273.34",joined)
+        self.assertIn("計畫 IF 僅 0.49",joined)
+        self.assertIn("恢復游",joined)
+        self.assertIn("111",joined)
+        self.assertIn("精準達標",joined)
+        self.assertIn("5.42",joined)
+        # Prior-week body signal is kept but tagged; in-week signal is not.
+        self.assertIn("12/03（上週）",joined)
+        self.assertIn("12/08：左膝無不適",joined)
+        self.assertIn("Fitness 91",joined)
+        self.assertIn("Form 為 -1",joined)
+        # W50 is a recovery week, so the deload wording applies here...
+        self.assertIn("本週減量週正好降載",joined)
+        # ...but a build week with the same warning signals must not be
+        # described as a recovery week.
+        build=coaching_messages(self._w50_review(),"Base 1 - Week 3",
+                                measured=self._w50_measured())
+        self.assertNotIn("減量週正好降載",
+                         "".join(build["analysis"]+build["advice"]))
+        html=build_weekly_coach_html(self._w50_review(),"Base 1 - Week 4 (Recovery)",
+                                     measured=self._w50_measured())
+        self.assertIn("已納入 TrainingPeaks 實測細節",html)
+        self.assertNotIn("不包含未提供的心率",html)
+
+    def test_no_measured_fallback_has_no_physiology_claims(self):
+        msgs=coaching_messages(self._w50_review())
+        self.assertFalse(msgs["has_measured"])
+        joined="".join(msgs["analysis"]+msgs["advice"]+[s["advice"] for s in msgs["sports"]])
+        for token in ("TSS","IF","心率","RPE","實測"):
+            self.assertNotIn(token,joined)
+        html=build_weekly_coach_html(self._w50_review())
+        self.assertIn("不包含未提供的心率",html)
+        self.assertNotIn("已納入",html)
+
+    def test_measured_out_of_week_sessions_ignored(self):
+        measured={"sessions":[
+            {"date":"2026-12-05","sport":"Bike","title":"長騎","tss":273.34,
+             "planned_tss":273.8}],
+            "body_signals":[{"date":"2026-12-03","text":"Garmin 緊繃"}],
+            "fitness_snapshot":{}}
+        msgs=coaching_messages(self._w50_review(),measured=measured)
+        joined="".join(msgs["analysis"]+msgs["advice"])
+        self.assertNotIn("273",joined)
+        self.assertNotIn("TSS",joined)
+        self.assertIn("（上週）",joined)
+
 if __name__=="__main__":
     unittest.main()

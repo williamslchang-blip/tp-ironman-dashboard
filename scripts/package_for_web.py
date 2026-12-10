@@ -3,7 +3,11 @@ from __future__ import annotations
 import shutil
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\User\Desktop\TP")
+# Repo root derived from this file's location (the old hardcoded Windows
+# path resolved to a bogus relative directory named "C:\Users\..." on
+# Linux, so packaging silently copied into nowhere and docs/ was never
+# updated -- including on the GitHub Action runner).
+ROOT = Path(__file__).resolve().parent.parent
 OUTPUTS = ROOT / "outputs"
 DOCS = ROOT / "docs"
 

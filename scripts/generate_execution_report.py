@@ -14,7 +14,11 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 
-ROOT = Path(r"C:\Users\User\Desktop\TP")
+# Repo root derived from this file's location: identical to the Windows
+# workstation path when the repo lives there, and correct on the Linux
+# GitHub Action runner (a hardcoded Windows path used to resolve to a
+# bogus relative directory there).
+ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "outputs" / "weekly"
 CACHE_FILE = ROOT / "data" / "raw" / "calendar_cache.json"
 
@@ -141,6 +145,8 @@ def build_report(target_date: date):
         f.write(f"# 鐵人三項當週訓練執行率回顧報告 (W{week_num:02d})\n\n")
         f.write(f"本報告回顧了當週 (**{monday:%Y-%m-%d}** 至 **{sunday:%Y-%m-%d}**) 的 TrainingPeaks 計畫執行狀況。\n")
         f.write(f"**生成時間**：{datetime.now().strftime('%Y-%m-%d %H:%M:%S')} | **整體時間執行率**：{overall_completion:.1f}%\n\n")
+        if target_date < sunday:
+            f.write("⚠️ **本週進行中**：以下為截至生成時間的進度快照，週末結算後會更新。\n\n")
         
         f.write("## 一、 當週數據統計\n\n")
         f.write("| 運動項目 | 計劃時間 | 實際時間 | 時間執行率 | 計劃距離 | 實際距離 | 距離執行率 | 總堂數 |\n")
@@ -192,13 +198,14 @@ def build_report(target_date: date):
             f.write(f"| {ev['date']:%m/%d (週}{wday}) | {ev['summary']} | {ev['type']} | {ev['planned_time']} 分 | {ev['actual_time']} 分 | {dist_p} | {dist_a} | {status} |\n")
         f.write("\n---\n\n")
         f.write("## 三、 教練視角綜合解析與後續建議\n\n")
+        f.write("（第 1 節為本週數據判讀；第 2、3 節為 Sub-11 通用指引，非由本週個別課表數據推導。）\n\n")
         
         bike_act_km = stats_summary["Bike"]["actual_dist"]
         run_act_km = stats_summary["Run"]["actual_dist"]
         swim_act_km = stats_summary["Swim"]["actual_dist"]
         
         f.write("### 1. 執行亮點與成效分析 (Execution Highlights & Milestone Analytics)\n")
-        f.write(f"- **當週高質量耐力里程累積**：已累積自行車 **{bike_act_km:.2f} km**、跑步 **{run_act_km:.2f} km**、游泳 **{swim_act_km:.2f} km**，整體時間執行率達 **{overall_completion:.1f}%**。\n")
+        f.write(f"- **當週累積里程**：已累積自行車 **{bike_act_km:.2f} km**、跑步 **{run_act_km:.2f} km**、游泳 **{swim_act_km:.2f} km**，整體時間執行率達 **{overall_completion:.1f}%**。\n")
         if week_num == 39:
             f.write(f"- **Build 1-4 第一建構期減量調整週推進 (Deload & Supercompensation Phase)**：本週為第一建構期第四週，核心目標在於降低總訓練容量，促進神經系統深層修復與超量補償吸收。週一完全休息日充份修復後，週二 (9/22) 順利吃下 50m 長池「甜甜課表」3,400m，週三 (9/23) 接續以高質量吃下田徑場 5x1200m 漸進間歇跑 9.53km，今日 (9/24 週四) 再度高水準吃下 50m 長池「甜甜課表」3,250m！目前全週已累積游泳 **{swim_act_km:.2f} km**、自行車 **{bike_act_km:.2f} km**、跑步 **{run_act_km:.2f} km**，三項總時長達 **{(total_actual_time/60.0):.1f} 小時**，整體時間執行率達 **{overall_completion:.1f}%**，三項累積負荷斬獲 **268.7 TSS**。\n")
             f.write("- **週四晨間 50m 長池甜甜課表 3,250m (99.5 sTSS, IF 0.979) 頂尖長游**：9/24 清晨 06:05 耗時 1 小時 03 分 37 秒完成 3,250 m（原定 75 分鐘，實游距離達標，sTSS 達 99.52）。全趟划水均速 1:57.8 /100m (標準化速度 1:57.4 /100m，均時速 3.06 km/h)；均心率僅 117 bpm (最高 190 bpm，低心率 Recovery 與 Endurance 區間佔比高達 86.2%)；均划頻 27 spm (最高 36 spm)；速度心率脫鉤率呈現極其驚人的負脫鉤 (Spd:HR -26.66%)！核心巡航亮點：400m 自由式巡航開出 1:40.0 /100m 整 (均心率僅 96 bpm！)、850m 長巡航游出 1:43.4 /100m (均心率僅 115 bpm！)，體感自覺給出良好的 3/5 與 RPE 5/10！在昨日 9.53km 高強度間歇跑後，成功善用長池水壓與浮力達成下肢深層動態排酸。\n")
@@ -235,14 +242,35 @@ def build_report(target_date: date):
             f.write("- **週二 Z2 有氧跑 9.79km 穩健巡航**：8/26 跑步 64 分鐘 (6:34/km, 145 bpm)，步頻 174 spm，粒線體有氧打底效果優異。\n")
             f.write("- **週三甜甜泳課 3.40km 水感延伸**：8/25 游泳 71 分鐘 (2:06/100m, 136 bpm)，核心流線型支撐與划幅穩定。\n")
         else:
+            # Generic branch: only state what this week's data actually
+            # shows. Past versions hardcoded another week's numbers
+            # (127.37 km ride, 17.52 km run, 4,100 m swim, 50.5/49.5
+            # balance) and described a transition run -- with an invented
+            # Feeling 5/5 -- whenever a transition session was merely
+            # scheduled. A transition run is only reported once it has
+            # actually been completed.
             if bike_act_km >= 90:
-                f.write("- **長距離單車扎實完成**：順利完成 127.37 km 破百長騎課表，左右踩踏發力極為均衡（50.5% / 49.5%），座艙設定與核心肌群支撐展現高度穩定性。\n")
+                f.write("- **長距離單車扎實完成**：本週單車實騎 "
+                        f"{bike_act_km:.2f} km。\n")
             if run_act_km >= 30:
-                f.write("- **山道爬坡長跑與漸速巡航**：順利完成 17.52 km 長跑（總爬升 +327m），平路河濱漸速至 5:26/km，上坡穩健控心率並自覺補水折返，下坡迅速拉高步頻至 180+ spm 平穩收尾。\n")
+                f.write("- **長跑順利完成**：本週跑步實跑 "
+                        f"{run_act_km:.2f} km。\n")
             if swim_act_km >= 8:
-                f.write("- **超長距離雙主課穩定巡航**：游泳實游 4,100m，包含雙組 1,600m 自由式持續游，以 1:56~1:58/100m 高度一致的均速與 140 bpm 穩定心率順利吃下，展現極佳的長距離巡航水感。\n")
-            if any("轉換" in ev["summary"] or (ev["type"] == "Run" and ev["actual_time"] <= 45 and ev["actual_time"] > 0) for ev in sorted_events):
-                f.write("- **極佳的自我防護與疲勞決策**：在長距離高負荷後無縫銜接轉換跑，並依據身體即時心率與體感自覺（Feeling 5/5）彈性調整收操時機，既達到神經肌肉轉換刺激，又有效預防過度疲勞與熱傷害。\n")
+                f.write("- **長游穩定巡航**：本週游泳實游 "
+                        f"{swim_act_km:.2f} km。\n")
+            done_brick = [
+                ev for ev in sorted_events
+                if "轉換" in ev["summary"]
+                and (ev["actual_time"] > 0 or ev["actual_dist"] > 0)
+            ]
+            if done_brick:
+                desc = "、".join(
+                    f"{ev['date']:%m/%d} {ev['summary']}（"
+                    f"{ev['actual_dist']:.2f} km、{ev['actual_time']} 分）"
+                    for ev in done_brick
+                )
+                f.write("- **轉換跑已完成**："
+                        f"{desc}；下車後前 5 公里務必守住配速紀律。\n")
         f.write("\n")
         
         f.write("### 2. 需注意的細節與配速/功率紀律 (Key Watchpoints & Power Pacing)\n")
@@ -293,6 +321,9 @@ def build_report(target_date: date):
     
     p_meta = doc.add_paragraph()
     font(p_meta.add_run(f"週期：{monday:%Y/%m/%d}–{sunday:%Y/%m/%d}　｜　整體時間執行率：{overall_completion:.1f}%"), 10, False, "555555")
+    if target_date < sunday:
+        p_snap = doc.add_paragraph()
+        font(p_snap.add_run("⚠️ 本週進行中：以下為截至生成時間的進度快照，週末結算後會更新。"), 10, False, "B45309")
     
     doc.add_paragraph("一、 當週數據統計", style="Heading 1")
     table1 = doc.add_table(rows=1, cols=8)
@@ -393,6 +424,8 @@ def build_report(target_date: date):
                     
     # Section 3 in DOCX
     doc.add_paragraph("三、 教練視角綜合解析與後續建議", style="Heading 1")
+    p3_note = doc.add_paragraph()
+    font(p3_note.add_run("（第 1 節為本週數據判讀；第 2、3 節為 Sub-11 通用指引，非由本週個別課表數據推導。）"), 10, False, "555555")
     p1 = doc.add_paragraph()
     font(p1.add_run("1. 執行亮點與成效分析 (Execution Highlights & Milestone Analytics)"), 12, True, "2E74B5")
     p1_body = doc.add_paragraph()
@@ -433,13 +466,31 @@ def build_report(target_date: date):
         p1_body.add_run("• 週二 Z2 有氧跑 9.79km 穩健巡航：8/26 跑步 64 分鐘 (6:34/km, 145 bpm)，步頻 174 spm，粒線體有氧打底效果優異。\n")
         p1_body.add_run("• 週三甜甜泳課 3.40km 水感延伸：8/25 游泳 71 分鐘 (2:06/100m, 136 bpm)，核心流線型支撐與划幅穩定。\n")
     else:
+        # Same rule as the Markdown branch: only state what this week's
+        # data actually shows; no hardcoded numbers from another week,
+        # and a transition run is only reported once actually completed.
         if bike_act_km >= 90:
-            p1_body.add_run("• 長距離單車扎實完成，左右踩踏發力極為平衡 (50.5% / 49.5%)，座艙穩定度高。\n")
+            p1_body.add_run(
+                f"• 長距離單車扎實完成：本週單車實騎 {bike_act_km:.2f} km。\n")
         if run_act_km >= 30:
-            p1_body.add_run("• 順利完成 17.52 km 長跑（總爬升 +327m），平路河濱漸速至 5:26/km，上坡穩健控心率並自覺補水折返，下坡迅速拉高步頻收尾。\n")
+            p1_body.add_run(
+                f"• 長跑順利完成：本週跑步實跑 {run_act_km:.2f} km。\n")
         if swim_act_km >= 8:
-            p1_body.add_run("• 游泳實游 4,100m，雙組 1,600m 自由式持續游繳出 1:56~1:58/100m 高度一致均速與 140 bpm 穩定心率，水感極佳。\n")
-        p1_body.add_run("• 在高負荷訓練後無縫銜接轉換跑，並依據即時心率與體感自覺彈性調整，兼顧神經肌肉適應與傷害防範。\n")
+            p1_body.add_run(
+                f"• 長游穩定巡航：本週游泳實游 {swim_act_km:.2f} km。\n")
+        done_brick = [
+            ev for ev in sorted_events
+            if "轉換" in ev["summary"]
+            and (ev["actual_time"] > 0 or ev["actual_dist"] > 0)
+        ]
+        if done_brick:
+            desc = "、".join(
+                f"{ev['date']:%m/%d} {ev['summary']}（"
+                f"{ev['actual_dist']:.2f} km、{ev['actual_time']} 分）"
+                for ev in done_brick
+            )
+            p1_body.add_run(
+                f"• 轉換跑已完成：{desc}；下車後前 5 公里務必守住配速紀律。\n")
     
     p2 = doc.add_paragraph()
     font(p2.add_run("2. 需注意的細節與配速/功率紀律 (Key Watchpoints & Power Pacing)"), 12, True, "2E74B5")

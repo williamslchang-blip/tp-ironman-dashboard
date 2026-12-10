@@ -182,6 +182,54 @@ def load_measured():
     return {}
 
 
+def load_all_measured():
+    """Merge every measured-sessions bridge file (new files appear as the
+    cron adds them) for the weekly coach box.
+
+    Sessions are keyed by (date, sport); a later file wins on duplicates.
+    Body signals are deduped by (date, text). The fitness snapshot is the
+    latest by date. Returns {} when no file exists, so weeks without
+    measured data simply fall back to the time-based coach messages.
+    """
+    merged = {"sessions": [], "body_signals": [], "fitness_snapshot": {},
+              "metadata": {}}
+    files = sorted((ROOT / "data" / "processed").glob("measured_sessions_*.json"))
+    by_key = {}
+    seen_signals = set()
+    latest_fitness = None
+    latest_fitness_date = ""
+    latest_pulled = ""
+    for path in files:
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+        except Exception as e:
+            print("Warning loading measured sessions:", path, e)
+            continue
+        for s in data.get("sessions", []) or []:
+            key = (str(s.get("date", "")), str(s.get("sport", "")).strip().lower())
+            by_key[key] = s
+        for b in data.get("body_signals", []) or []:
+            row = (str(b.get("date", "")), str(b.get("text", "")))
+            if row not in seen_signals:
+                seen_signals.add(row)
+                merged["body_signals"].append(b)
+        snap = data.get("fitness_snapshot") or {}
+        snap_date = str(snap.get("date", ""))
+        if snap and snap_date >= latest_fitness_date:
+            latest_fitness = snap
+            latest_fitness_date = snap_date
+        pulled = str((data.get("metadata") or {}).get("pulled_date", ""))
+        if pulled >= latest_pulled:
+            latest_pulled = pulled
+            merged["metadata"] = data.get("metadata") or {}
+    merged["sessions"] = [by_key[k] for k in sorted(by_key)]
+    merged["body_signals"].sort(key=lambda b: (str(b.get("date", "")), str(b.get("text", ""))))
+    if latest_fitness:
+        merged["fitness_snapshot"] = latest_fitness
+    return merged
+
+
 def _fmt_num(value):
     """Format a number with up to 2 decimals, trimming trailing zeros."""
     text = f"{float(value):.2f}".rstrip("0").rstrip(".")
@@ -499,6 +547,7 @@ def generate_52_week_dashboard():
 
     cache = load_cache()
     measured = load_measured()
+    measured_all = load_all_measured()
     cache_last_sync = ""
     try:
         cache_last_sync = max(
@@ -687,7 +736,8 @@ def generate_52_week_dashboard():
 
         est_snap = calculate_dynamic_226_estimate(w_monday)
         daily_feedback_html = build_daily_feedback_cards(events, measured)
-        coach_insights_box_html = build_weekly_coach_html(weekly_reviews[w], phase)
+        coach_insights_box_html = build_weekly_coach_html(
+            weekly_reviews[w], phase, measured_all)
         week_overview = build_week_overview(
             w, w_monday, w_sunday, events, weekly_reviews[w], est_snap,
             measured, today, cache_last_sync, cache, weekly_reviews)
