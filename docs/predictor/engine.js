@@ -871,18 +871,20 @@ function fmtSecToMMSS(secVal) {
 
 function fmtPaceKm(totalMinutes, distKm) {
     if (distKm <= 0) return "--:--/km";
-    const secPerKm = (totalMinutes * 60.0) / distKm;
-    const m = Math.floor(secPerKm / 60);
-    const s = Math.round(secPerKm % 60);
-    return `${m}:${String(s === 60 ? 0 : s).padStart(2, '0')}/km`;
+    // 總秒數換算（2026-12-10 修：舊寫法秒數 round 到 60 未進位，如 59.93 秒→5:00 應為 6:00）。
+    const totalSec = Math.round((totalMinutes * 60.0) / distKm);
+    const m = Math.floor(totalSec / 60);
+    const s = totalSec % 60;
+    return `${m}:${String(s).padStart(2, '0')}/km`;
 }
 
 function fmtSwimPace100m(totalMinutes, swimKm) {
     if (swimKm <= 0) return "--:--/100m";
-    const secPer100 = (totalMinutes * 60.0) / (swimKm * 10.0);
-    const m = Math.floor(secPer100 / 60);
-    const s = Math.round(secPer100 % 60);
-    return `${m}:${String(s === 60 ? 0 : s).padStart(2, '0')}/100m`;
+    // 總秒數換算（2026-12-10 修：同 fmtPaceKm 的 60 秒進位問題）。
+    const totalSec = Math.round((totalMinutes * 60.0) / (swimKm * 10.0));
+    const m = Math.floor(totalSec / 60);
+    const s = totalSec % 60;
+    return `${m}:${String(s).padStart(2, '0')}/100m`;
 }
 
 function parseHhmmClient(val) {
@@ -1009,7 +1011,9 @@ async function analyzeCourseClient(url, raceDateStr) {
         matched = JSON.parse(JSON.stringify(KNOWN_COURSE_TEMPLATES.challenge_taiwan));
         if (urlLower.includes("226") && !urlLower.includes("113")) {
             matched.distance_type = "226";
-            matched.name = "Challenge Taiwan / 台東 226km 超級鐵人賽";
+            // 等高線 profile 仍為 113 賽道版本（226 是否為 113 兩圈未經查證，不編造數據）；
+            // 距離與爬升總數已改為 226（950m／180m），以總數為準。
+            matched.name = "Challenge Taiwan / 台東 226km 超級鐵人賽（等高線為 113 賽道估計值）";
             matched.swim_km = 3.8;
             matched.bike_km = 180.0;
             matched.run_km = 42.2;
@@ -1610,6 +1614,8 @@ function runAdaptivePredictionClient(payload) {
         activeModels.push("🚴 積木 B：BBS 功率空氣力學與 W/kg 爬坡模型");
         effFtp = ftpWatts;
         targetWatts = effFtp * ifRatio;
+        // 指數 0.175 為保守經驗係數：空氣動力立方定律理論約 0.33，但改動會大幅移動所有預估，
+        // 需使用者決定＋以實測長騎 NP 179/193W 驗證後再議，勿逕改（2026-12-10 註記）。
         estFlatKmh = 32.7 * Math.pow(targetWatts / 141.5, 0.175) * Math.pow(68.0 / Math.max(42.0, weightKg), 0.06) * aeroFactor;
         bikeSource = `FTP ${Math.round(effFtp)}W (${(effFtp / Math.max(42.0, weightKg)).toFixed(2)} W/kg)`;
     } else if (flatSpeedKmh >= 15) {
@@ -1696,19 +1702,20 @@ function runAdaptivePredictionClient(payload) {
     const runMaxGrade = Number((rGrades.length ? Math.max(...rGrades) : 1.5).toFixed(1));
     const punchyNodes = bGrades.filter(g => g >= 3.8).length;
     const estVi = Number((1.02 + Math.min(0.07, (bikeEleM / Math.max(40.0, bikeKm)) * 0.005 + punchyNodes * 0.006)).toFixed(2));
+    // estVi（坡度陡峭度變異係數）僅供參考、不進預估：單車時間只用總爬升計算（2026-12-10 註記）。
     let slopeTypeLabel = "";
     let steepnessRunMod = 1.00;
     if (bikeMaxGrade >= 4.5 || runMaxGrade >= 4.5) {
-        slopeTypeLabel = `陡坡起伏型 (單車最大 ${bikeMaxGrade}% / 路跑最大 ${runMaxGrade}%，預估變異係數 VI ~${estVi})`;
+        slopeTypeLabel = `陡坡起伏型 (單車最大 ${bikeMaxGrade}% / 路跑最大 ${runMaxGrade}%，預估變異係數 VI ~${estVi}，VI 僅供參考）`;
         steepnessRunMod = 1.04;
     } else if (bikeEleM / Math.max(40.0, bikeKm) >= 5.0) {
-        slopeTypeLabel = `丘陵長坡型 (單車最大 ${bikeMaxGrade}%，預估變異係數 VI ~${estVi})`;
+        slopeTypeLabel = `丘陵長坡型 (單車最大 ${bikeMaxGrade}%，預估變異係數 VI ~${estVi}，VI 僅供參考）`;
         steepnessRunMod = 1.02;
     } else {
-        slopeTypeLabel = `平緩巡航型 (單車最大 ${bikeMaxGrade}%，預估變異係數 VI ~${estVi}，利於空力定瓦)`;
+        slopeTypeLabel = `平緩巡航型 (單車最大 ${bikeMaxGrade}%，預估變異係數 VI ~${estVi}，VI 僅供參考，利於空力定瓦）`;
         steepnessRunMod = 1.00;
     }
-    activeModels.push(`🌡️ WBGT 綜合熱壓力 (${wbgtC}°C / 露點 ${dewPointC}°C) ＆ 坡度陡峭度 (VI ${estVi}) 模型`);
+    activeModels.push(`🌡️ WBGT 綜合熱壓力 (${wbgtC}°C / 露點 ${dewPointC}°C) ＆ 坡度陡峭度參考 (VI ${estVi}，僅供參考，不進預估）`);
 
     const eleRunNeuMins = (runEleM / 100.0) * 2.38 * steepnessRunMod;
     const heatExcess = Math.max(0.0, tempC - 26.0) + Math.max(0.0, (dewPointC - 21.5) * 0.35);
@@ -1729,17 +1736,21 @@ function runAdaptivePredictionClient(payload) {
     if (hasTrainingData) {
         confidenceScore += 12;
         activeModels.push("📈 積木 C：Runalyze 週訓練量 × 最長 LSD × 轉換跑抗衰退模型");
-        swimVolRatio = wkSwimKm > 0 ? Math.min(1.0, wkSwimKm / benchmarks.swim_wk) : 1.0;
-        const rawBikeVol = wkBikeKm > 0 ? Math.min(1.0, wkBikeKm / benchmarks.bike_wk) : 1.0;
-        const rawRunVol = wkRunKm > 0 ? Math.min(1.0, wkRunKm / benchmarks.run_wk) : 1.0;
+        // 缺欄位以 0 計衰退（2026-12-10 修：舊寫法缺欄位以 1.0 計、完全不扣分）。
+        swimVolRatio = wkSwimKm > 0 ? Math.min(1.0, wkSwimKm / benchmarks.swim_wk) : 0.0;
+        const rawBikeVol = wkBikeKm > 0 ? Math.min(1.0, wkBikeKm / benchmarks.bike_wk) : 0.0;
+        const rawRunVol = wkRunKm > 0 ? Math.min(1.0, wkRunKm / benchmarks.run_wk) : 0.0;
         const targetLongBike = distType === "226" ? 140.0 : (distType === "113" ? 75.0 : 38.0);
         const targetLongRun = distType === "226" ? 26.0 : (distType === "113" ? 16.0 : 9.0);
         const longBikeRatio = longestBikeKm > 0 ? Math.min(1.0, longestBikeKm / targetLongBike) : rawBikeVol;
         const longRunRatio = longestRunKm > 0 ? Math.min(1.0, longestRunKm / targetLongRun) : rawRunVol;
         const brickBonus = hasBrick === "regular" ? 0.04 : (hasBrick === "rare" ? -0.04 : 0.0);
         bikeVolRatio = Math.min(1.0, 0.6 * rawBikeVol + 0.4 * longBikeRatio);
-        runVolRatio = Math.min(1.0, Math.max(0.3, 0.6 * rawRunVol + 0.4 * longRunRatio + brickBonus));
+        // 移除舊 0.3 下限（2026-12-10 修：無下限，缺量就按實計衰退）。
+        runVolRatio = Math.min(1.0, Math.max(0.0, 0.6 * rawRunVol + 0.4 * longRunRatio + brickBonus));
     } else {
+        // 未填任何訓練量：不扣衰退，但信心分數不加 12 分（見上方 hasTrainingData 分支），
+        // 且已列入 missingHints，屬「未填，不納入預估」而非假裝滿分。
         swimVolRatio = 1.0; bikeVolRatio = 1.0; runVolRatio = 1.0;
         missingHints.push("可選填【積木 C：近期週訓練量與最長單次課表】評估後半段抗掉速與轉換跑剛性 (+12% 精準度)");
     }

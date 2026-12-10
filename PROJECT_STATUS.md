@@ -1,3 +1,24 @@
+## 2026-12-10：雙稽核修復（賽事選項清理＋演算法修正 13 項）
+
+- **背景**：兩份唯讀稽核指出預測器有已過期賽事選項、ISO W53 訓練被丟掉、estimator 寫死 2026-08-10、樂觀／保守分項和≠總數等問題；限 19:33 前完成並推送（tp-new-activity-watch 首次執行亦在 19:33，會重產儀表板）。
+- **賽事選項（A）**：`docs/predictor/index.html` 移除墾丁 70.3（2026-11-01，已過）與蘭卡威 226（日期寫錯，2026 實際 11-21，已過；2027 改 11-20 但使用者不參加）quick-chip；預設改為澎湖 `https://www.ironman.com/races/im-penghu/course`、比賽日預設 2027-04-11；保留澎湖 2027-04-11、CT 113／226 2027-04-24。賽道模板（kenting_703、penghu_226、ct_taitung、langkawi_226）未刪（無年份通用範本）。附註：蘭卡威模板單車數據是 2026 改道前的舊路線（Datai 爬坡 2026 年官方已移除），日後重用需更新數據。
+- **修復（B1–B13）**：
+  - B1：`scripts/weekly_review.py`、`scripts/generate_web_dashboard.py` 的週迴圈由 `range(1, 53)` 改為 `range(1, 54)`，無 W53 年份以 `ValueError` 跳過；2026 W53（12/28–12/31）不再被丟掉，phase 備援補 W53＝Base 2 - Week 3。
+  - B2：`scripts/estimator_226.py` 的 `__main__` 改為動態取最近週一（預設）＋`--date` 參數；直接執行現為 2026-12-07 視窗（澎湖中性 11:24）。
+  - B3：226／70.3 總數改由同一組分項加總（順序護欄同步調跑步分項）；新增 `tests/test_estimator_splits.py`（分項和＝總數，允差 2 分鐘）。
+  - B4：前端 `engine.js` 缺訓練量欄位以 0 計衰退（舊 1.0＝滿分），移除跑步 0.3 下限；未填任何訓練量時不扣衰退但不加信心分、列入 missingHints。
+  - B5：當週總覽近 4 週距離均量改以 ISO 週歸屬加總 `prior_weeks` 各週（分子分母同一週集合）。
+  - B6：游泳基底由實測 CSS 直接推導（3.8km @ 113 秒/100m＝71.6 分，舊寫死 72 分）；`measured_inputs` 改誠實文案：只有 CSS 與 4 週均量／執行率進計算，FTP 205W 與磚跑配速僅供對照，跑步基底維持 240 分。
+  - B7：預測器 Step 3 與儀表板預估區加註「前後端衰退／執行率定義不同，不可直接比較」。
+  - B8：`fmtPaceKm`／`fmtSwimPace100m` 改總秒數換算（`fmtPaceKm(59.93, 10)` 現為 6:00/km）。
+  - B9：VI 改標「僅供參考，不進預估」；0.175 指數加註解（保守經驗係數，理論約 0.33，改動需使用者決定＋實測長騎驗證），數值未改。
+  - B10：CT 226 賽事名加註「等高線為 113 賽道估計值」，未編造 profile 數據。
+  - B11：Sub-11 達標率改即時計算（均量／標竿下限）；TSS 註記與快照來源去寫死日期；檔名與 phase 改用 `current_year`。
+  - B12：`build_week_overview` docstring 的 27/7＝3.857 更新為 4.0。B13：無計畫時執行率三處統一為 None／顯示「—」。
+- **預估數值對照（2026-12-07 視窗，4 週均量 8.81／146.8／16.4、執行率 71.2%）**：226 樂觀 10:57→10:53（−4，分項和修正）、中性 11:03 不變、保守 11:21→11:29（＋8）；70.3 樂觀 05:16→05:14（−2）、中性 05:19 不變、保守 05:28→05:32（＋4）；澎湖樂觀 10:56／中性 11:24／保守 12:19（中性與稽核基準一致；游泳基底 −0.4 分四捨五入後不變）。前端實測情境澎湖中性 11:54（天氣連動，屬 11:30–11:56 浮動範圍），完整數據下 B4 改動不影響該數值。
+- **驗證**：`python3 -m unittest tests.test_weekly_review tests.test_estimator_splits` 8 tests OK；`node tests/dashboard_navigation.test.cjs` PASS；`node tests/weekly_review_chart.test.cjs` PASS；`python3 scripts/estimator_226.py`（無參數）為 2026-12-07 視窗；`node --check`（engine.js、app.js）通過；前端引擎 node 實跑實測情境有輸出（澎湖中性 11:54），只填游泳時中性 12:22、馬拉松準備度 0（B4 生效）。
+- **未做**：B14 攻略本分段加總校準、B15 前端預估寫入當日天氣數值與來源（時間允許再做，見待辦）；未改單車 0.175 指數、未刪賽道模板、未合併前後端模型、未動 `data/raw/`、未改 `.github/workflows/daily_update.yml`。
+
 # PROJECT_STATUS
 
 專案名稱：Trainingpeak運動記錄分析

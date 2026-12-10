@@ -80,22 +80,20 @@
 
             <div class="url-input-row">
                 <input type="url" id="courseUrlInput" class="url-input"
-                       placeholder="請貼上比賽官網賽道網址（例如 https://www.ironman.com/races/im703-kenting/course）..."
-                       value="https://www.ironman.com/races/im703-kenting/course">
+                       placeholder="請貼上比賽官網賽道網址（例如 https://www.ironman.com/races/im-penghu/course）..."
+                       value="https://www.ironman.com/races/im-penghu/course">
                 <div style="display:flex; align-items:center; gap:6px; background:#F1F5F9; padding:0 12px; border-radius:10px; border:1px solid #E2E8F0;">
                     <label for="raceDateInput" style="font-size:0.82rem; font-weight:700; color:#334155; white-space:nowrap;">📅 比賽日期：</label>
-                    <input type="date" id="raceDateInput" style="border:none; background:transparent; font-size:0.9rem; font-weight:700; color:#0F172A; padding:10px 4px; outline:none;">
+                    <input type="date" id="raceDateInput" value="2027-04-11" style="border:none; background:transparent; font-size:0.9rem; font-weight:700; color:#0F172A; padding:10px 4px; outline:none;">
                 </div>
                 <button id="btnAnalyzeCourse" class="btn-analyze" onclick="analyzeCourseUrl()">🔍 解析賽道與當日天氣</button>
             </div>
 
             <div class="quick-links-bar">
                 <span style="color:var(--text-muted); font-weight:600;">快速測試賽事網址：</span>
-                <button class="quick-chip" onclick="quickFillUrl('https://www.ironman.com/races/im703-kenting/course', '2026-11-01')">🌊 IRONMAN 70.3 墾丁</button>
                 <button class="quick-chip" onclick="quickFillUrl('https://www.ironman.com/races/im-penghu/course', '2027-04-11')">🏆 IRONMAN 澎湖 226</button>
                 <button class="quick-chip" onclick="quickFillUrl('https://www.challenge-taiwan.com/113km', '2027-04-24')">☀️ Challenge Taiwan 113</button>
                 <button class="quick-chip" onclick="quickFillUrl('https://www.challenge-taiwan.com/226km', '2027-04-24')">🔥 Challenge Taiwan 226</button>
-                <button class="quick-chip" onclick="quickFillUrl('https://www.ironman.com/im-malaysia', '2026-11-07')">🏝️ IRONMAN 蘭卡威 226</button>
                 <label class="quick-chip" style="color:var(--accent-blue); border-color:#93C5FD; background:#EFF6FF;">
                     📂 或上傳賽道 GPX 檔
                     <input type="file" accept=".gpx" style="display:none;" onchange="handleGpxFile(event)">
@@ -412,6 +410,7 @@
                 <div id="activeModelsBadges" class="model-badges"></div>
                 <div id="missingHintsBox" class="hint-list"></div>
                 <div id="flatBenchmarkCompareBox" style="margin-top:10px; padding:10px 14px; background:#EFF6FF; border:1px solid #BFDBFE; border-radius:8px; font-size:0.83rem; color:#1E3A8A; line-height:1.6;"></div>
+                <div style="margin-top:10px; padding:10px 14px; background:#FFFBEB; border:1px solid #FDE68A; border-radius:8px; font-size:0.82rem; color:#92400E; line-height:1.6;">⚠️ 模型定義提醒：本預測器（前端）與儀表板（Python）的衰退／執行率定義不同——前端用三項準備度平均，Python 用實際／計畫時間；跑步衰退前端用最長單次跑／26km，Python 用 ≥70 分鐘長跑場次／週；游泳前端有 CSS 長距離衰減，Python 沒有。兩者預估不可直接比較。</div>
             </div>
 
             <!-- 樂觀 / 中性 / 保守 三階段完賽預估卡 -->

@@ -14,8 +14,8 @@ def number(value):
         return 0.0
 
 def build_weekly_training_reviews(cache, year, as_of):
-    """Return W01-W52 by ISO year; actual_time is stored in minutes."""
-    buckets = {w: [] for w in range(1, 53)}
+    """Return W01-W53 by ISO year (W53 only exists in 53-week ISO years); actual_time is stored in minutes."""
+    buckets = {w: [] for w in range(1, 54)}
     for event in cache.values():
         try:
             event_date = date.fromisoformat(event["date"])
@@ -25,8 +25,11 @@ def build_weekly_training_reviews(cache, year, as_of):
         if iso.year == year and iso.week in buckets and event.get("type") in SPORTS:
             buckets[iso.week].append((event_date, event))
     result = {}
-    for week in range(1, 53):
-        monday = date.fromisocalendar(year, week, 1)
+    for week in range(1, 54):
+        try:
+            monday = date.fromisocalendar(year, week, 1)
+        except ValueError:
+            continue  # no W53 in this ISO year
         sunday = monday + timedelta(days=6)
         actual = {s: 0.0 for s in SPORTS}
         planned = {s: 0.0 for s in SPORTS}

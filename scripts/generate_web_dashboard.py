@@ -203,8 +203,7 @@ def build_week_overview(week, w_monday, w_sunday, events, review, est_snap,
     complete. Near-4-week distance means are computed from the cache
     over the same completed-week set as training_review's
     previous_four_mean_hours (NOT the estimator's rolling values: the
-    estimator divides the 28-day total by 27/7 = 3.857 weeks, which
-    inflates the means).
+    estimator divides the 28-day total by 4.0 weeks).
     """
     monday_s = w_monday.isoformat()
     sunday_s = w_sunday.isoformat()
@@ -323,8 +322,9 @@ def build_week_overview(week, w_monday, w_sunday, events, review, est_snap,
     ]
     rolling_4w_avg_km = {"swim": None, "bike": None, "run": None}
     if len(prior_weeks) >= 3:
-        prior_monday = date.fromisocalendar(review["year"], prior_weeks[0], 1)
-        prior_sunday = date.fromisocalendar(review["year"], prior_weeks[-1], 7)
+        # 只加總 prior_weeks 各週的距離（以 ISO 週歸屬判定），分子分母同一週集合；
+        # 舊寫法取首週週一至末週週日的整段（含被跳過的那週），缺 1 週時均量高估約 33%。
+        prior_set = set(prior_weeks)
         for code in ("Swim", "Bike", "Run"):
             total_km = 0.0
             for ev in cache.values():
@@ -334,7 +334,8 @@ def build_week_overview(week, w_monday, w_sunday, events, review, est_snap,
                     ev_date = date.fromisoformat(ev.get("date", ""))
                 except (ValueError, TypeError):
                     continue
-                if prior_monday <= ev_date <= prior_sunday and ev_date <= as_of:
+                iso = ev_date.isocalendar()
+                if iso.year == review["year"] and iso.week in prior_set and ev_date <= as_of:
                     total_km += float(ev.get("actual_dist", 0) or 0)
             rolling_4w_avg_km[code.lower()] = round(total_km / len(prior_weeks), 2)
 
@@ -462,9 +463,9 @@ def build_week_overview_html(ov):
 
     tss_note = (
         "TSS 僅列入實測中介檔有紀錄的場次；無紀錄的週顯示 —。"
-        "12/10 單車尚未同步進快取（快取最後同步 "
+        "本週為進行中週，時間／距離欄僅含快取已同步場次（快取最後同步 "
         + escape(ov.get("cache_last_sync", "")) +
-        "），時間／距離欄僅含快取已同步場次，TSS 欄含該筆實測。"
+        "），TSS 欄含該筆實測。"
         if ov["tss_total"] is not None and ov.get("is_partial")
         else "TSS 僅列入實測中介檔有紀錄的場次；無紀錄的週顯示 —。")
     source_note = (
@@ -473,7 +474,7 @@ def build_week_overview_html(ov):
         + escape(ov.get("tss_source", "")) + "；"
         "近四週時數平均沿用 training_review 的 previous_four_mean_hours，"
         "距離均量為快取實算之前四週完整週均值（與 previous_four_mean_hours 同一週集合）。"
-        "身體警訊與體能快照皆來自 2026-12-10 的分析快照，僅列於當週並標註日期。")
+        "身體警訊與體能快照來自分析快照（日期見各項標註，體能快照日期為 " + escape(str((ov.get("fitness") or {}).get("date", ""))) + "），僅列於當週並標註日期。")
 
     return (
         '<section class="section-box week-overview-box" id="weekOverviewBox">'
@@ -527,7 +528,7 @@ def generate_52_week_dashboard():
             pass
 
     weeks_data = {}
-    for w in range(1, 53):
+    for w in range(1, 54):
         try:
             w_monday = date.fromisocalendar(current_year, w, 1)
         except ValueError:
@@ -542,7 +543,7 @@ def generate_52_week_dashboard():
 
         planned_time = sum(ev.get("original_plan", {}).get("planned_time", ev.get("planned_time", 0)) for ev in events)
         actual_time = sum(ev.get("actual_time", 0) for ev in events)
-        exec_rate = (actual_time / planned_time * 100) if planned_time > 0 else 0.0
+        exec_rate = (actual_time / planned_time * 100) if planned_time > 0 else None  # 無計畫時數時不顯示執行率
 
         if w < current_week_num:
             status_tag = "Past"
@@ -619,19 +620,21 @@ def generate_52_week_dashboard():
                 phase = "Base 2 - Week 1"
             elif w == 52:
                 phase = "Base 2 - Week 2"
+            elif w == 53:
+                phase = "Base 2 - Week 3"
             else:
                 phase = "Off-Season / Maintenance"
 
         # Read reports content if available
-        art_md_file = WEEKLY_DIR / f"2026-W{w:02d}_當週鐵人新知與文章整理_中文版.md"
+        art_md_file = WEEKLY_DIR / f"{current_year}-W{w:02d}_當週鐵人新知與文章整理_中文版.md"
         if art_md_file.exists():
             art_html = parse_articles_md_to_body_html(art_md_file.read_text(encoding="utf-8"))
         else:
             art_html = "<p style='color:var(--text-muted);'>該週尚未產生鐵人新知報告</p>"
 
         # Read Strength Plan content if available
-        str_md_file1 = WEEKLY_DIR / f"2026-W{w:02d}_第{w:02d}週肌力訓練計畫.md"
-        str_md_file2 = WEEKLY_DIR / f"2026-W{w:02d}_當週肌力訓練計畫.md"
+        str_md_file1 = WEEKLY_DIR / f"{current_year}-W{w:02d}_第{w:02d}週肌力訓練計畫.md"
+        str_md_file2 = WEEKLY_DIR / f"{current_year}-W{w:02d}_當週肌力訓練計畫.md"
         if str_md_file1.exists():
             str_html = simple_md_to_html(str_md_file1.read_text(encoding="utf-8"))
         elif str_md_file2.exists():
@@ -641,8 +644,8 @@ def generate_52_week_dashboard():
 
         # Target execution review report for current week: '上週' for week w should be prev_w (w - 1)
         prev_w = w - 1 if w > 1 else 1
-        prev_rev_file = WEEKLY_DIR / f"2026-W{prev_w:02d}_當週執行率回顧報告.md"
-        curr_rev_file = WEEKLY_DIR / f"2026-W{w:02d}_當週執行率回顧報告.md"
+        prev_rev_file = WEEKLY_DIR / f"{current_year}-W{prev_w:02d}_當週執行率回顧報告.md"
+        curr_rev_file = WEEKLY_DIR / f"{current_year}-W{w:02d}_當週執行率回顧報告.md"
         
         # Target execution review report for week w
         # If the week itself has an execution review report (e.g. past weeks or current week after Sunday generation), show it!
@@ -698,7 +701,7 @@ def generate_52_week_dashboard():
             "status_tag": status_tag,
             "status_label": status_label,
             "phase": phase,
-            "exec_rate": round(exec_rate, 1),
+            "exec_rate": (round(exec_rate, 1) if exec_rate is not None else None),
             "actual_time_hrs": round(actual_time / 60.0, 1),
             "training_review": weekly_reviews[w],
             "planned_time_hrs": round(planned_time / 60.0, 1),
@@ -714,9 +717,9 @@ def generate_52_week_dashboard():
             "art_html": art_html,
             "str_html": str_html,
             "rev_html": rev_html,
-            "docx_strength": f"2026-W{w:02d}_第{w}週肌力訓練計畫.docx",
-            "docx_articles": f"2026-W{w:02d}_當週鐵人新知與文章整理_中文版.docx",
-            "docx_review": f"2026-W{w:02d}_當週執行率回顧報告.docx"
+            "docx_strength": f"{current_year}-W{w:02d}_第{w}週肌力訓練計畫.docx",
+            "docx_articles": f"{current_year}-W{w:02d}_當週鐵人新知與文章整理_中文版.docx",
+            "docx_review": f"{current_year}-W{w:02d}_當週執行率回顧報告.docx"
         }
 
     weeks_json_str = json.dumps(weeks_data, ensure_ascii=False)
@@ -1430,6 +1433,7 @@ def generate_52_week_dashboard():
                     <div class="section-box">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom: 14px;">
                             <div class="section-title" style="margin-bottom:0;">🔮 IM226 綜合多模型動態完賽預估 (截至上週 ${{est.window_date_range}})</div>
+                            <p style="font-size:0.8rem; color:var(--text-muted); margin:6px 0 0;">⚠️ 本頁 Python 模型與預測器（前端）定義不同：執行率以實際／計畫時間計，前端用三項準備度平均；跑步衰退以 ≥70 分鐘長跑場次／週計，前端用最長單次跑／26km。兩者預估不可直接比較。</p>
                             <div style="font-size:0.8rem; background:rgba(56,189,248,0.12); color:#0284C7; padding:4px 10px; border-radius:20px; border:1px solid rgba(56,189,248,0.3);">
                                 🧬 演算法：CSS水速 + BBS物理力學 + Couzens功率 + VDOT/Runalyze馬拉松準備度 (${{est.marathon_shape_score}}%)
                             </div>
@@ -1524,7 +1528,7 @@ def generate_52_week_dashboard():
                             <div style="background: rgba(226, 232, 240, 0.6); padding: 14px 18px; border-radius: 10px; border: 1px solid var(--border-color);">
                                 <div style="font-weight: 700; color: #0891B2; margin-bottom: 6px;">🏊‍♂️ 游泳項目 (Sub-11 標竿：1h05m – 1h10m)</div>
                                 <div style="font-size: 0.88rem; color: #475569;">
-                                    • 您目前 4 週滾動均量：<strong style="color:var(--accent-cyan);">${{est.rolling_4w_avg_swim_km}} km/週</strong> (達標率 100%，標竿 7.0–9.0km/週)<br>
+                                    • 您目前 4 週滾動均量：<strong style="color:var(--accent-cyan);">${{est.rolling_4w_avg_swim_km}} km/週</strong> (達標率 ${{Math.min(100, Math.round(est.rolling_4w_avg_swim_km / 7.0 * 100))}}%，標竿 7.0–9.0km/週)<br>
                                     • 配速目標：維持 1:42 – 1:50 / 100m 定速划水，定位 (Sighting) 動作保持流暢。<br>
                                     • 比賽策略：保持輕鬆有氧游，勿急躁拼出水，保留核心體力予單車與全馬。
                                 </div>
@@ -1532,7 +1536,7 @@ def generate_52_week_dashboard():
                             <div style="background: rgba(226, 232, 240, 0.6); padding: 14px 18px; border-radius: 10px; border: 1px solid var(--border-color);">
                                 <div style="font-weight: 700; color: #0284C7; margin-bottom: 6px;">🚴‍♂️ 單車項目 (Sub-11 標竿：5h20m – 5h30m)</div>
                                 <div style="font-size: 0.88rem; color: #475569;">
-                                    • 您目前 4 週滾動均量：<strong style="color:var(--accent-green);">${{est.rolling_4w_avg_bike_km}} km/週</strong> (達標率 100%，標竿 120–150km/週)<br>
+                                    • 您目前 4 週滾動均量：<strong style="color:var(--accent-green);">${{est.rolling_4w_avg_bike_km}} km/週</strong> (達標率 ${{Math.min(100, Math.round(est.rolling_4w_avg_bike_km / 120.0 * 100))}}%，標竿 120–150km/週)<br>
                                     • 建議配速：FTP 205W 之 68%–70% Target Power (<strong>140W–145W</strong>)，丘陵/逆風爬坡嚴格上限 174W (85% FTP)。<br>
                                     • 下車前最後 10–15km 主動降瓦至 123W–133W 進行雙腿有氧冷卻。
                                 </div>
@@ -1540,7 +1544,7 @@ def generate_52_week_dashboard():
                             <div style="background: rgba(226, 232, 240, 0.6); padding: 14px 18px; border-radius: 10px; border: 1px solid var(--border-color);">
                                 <div style="font-weight: 700; color: #D97706; margin-bottom: 6px;">🏃‍♂️ 跑步項目 (Sub-11 標竿：3h45m – 4h00m)</div>
                                 <div style="font-size: 0.88rem; color: #475569;">
-                                    • 您目前 4 週滾動均量：<strong style="color:var(--accent-orange);">${{est.rolling_4w_avg_run_km}} km/週</strong> (達標率 82%，標竿 35–40km/週)<br>
+                                    • 您目前 4 週滾動均量：<strong style="color:var(--accent-orange);">${{est.rolling_4w_avg_run_km}} km/週</strong> (達標率 ${{Math.min(100, Math.round(est.rolling_4w_avg_run_km / 35.0 * 100))}}%，標竿 35–40km/週)<br>
                                     • 核心補強點：衝擊剛性與耐受力。建議週末 LSD 與 90 分鐘 Brick Run 務必穩健完成。<br>
                                     • 週跑量若穩定拉升至 35km 以上，全馬將有機會推進至 Sub-4 邊緣！
                                 </div>
@@ -1644,8 +1648,8 @@ def generate_52_week_dashboard():
                     <div class="grid-kpi">
                         <div class="kpi-card">
                             <div class="kpi-title">訓練時間完成率</div>
-                            <div class="kpi-val" style="color: ${{data.exec_rate >= 80 ? 'var(--accent-green)' : 'var(--accent-orange)'}};">
-                                ${{data.exec_rate}}%
+                            <div class="kpi-val" style="color: ${{data.exec_rate == null ? 'var(--text-muted)' : (data.exec_rate >= 80 ? 'var(--accent-green)' : 'var(--accent-orange)')}};">
+                                ${{data.exec_rate == null ? '—' : data.exec_rate + '%'}}
                             </div>
                             <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;">
                                 實際 ${{data.actual_time_hrs}}h / 計畫 ${{data.planned_time_hrs}}h

@@ -17,7 +17,11 @@ class WeeklyReviewTests(unittest.TestCase):
 
     def test_no_data_is_not_zero(self):
         reviews=build_weekly_training_reviews({},2026,date(2026,10,24))
-        self.assertEqual(len(reviews),52)
+        # 2026 是 53 週的 ISO 年，W53（12/28–12/31）須存在（2026-12-10 修）；
+        # 無 W53 的年份（如 2025）仍為 52 週。
+        self.assertEqual(len(reviews),53)
+        self.assertEqual(reviews[53]["monday"],"2026-12-28")
+        self.assertEqual(len(build_weekly_training_reviews({},2025,date(2025,12,31))),52)
         self.assertTrue(all(v is None for v in reviews[1]["hours"].values()))
         self.assertIsNone(reviews[50]["hours"]["total"])
         self.assertTrue(reviews[50]["is_future"])
