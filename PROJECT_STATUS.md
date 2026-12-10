@@ -544,3 +544,9 @@ e.search(r'(Base|Build)\s*(\d+)-(\d+)')），而歷史快取中每週一皆有 D
 - **排程更新**：`tp-new-activity-watch` 指示新增步驟 4f（新活動時執行驗證腳本；建議維持時回報一行指數未變；建議修改時寫入 engine.js、重產儀表板、跑完整測試、更新 PROJECT_STATUS.md、提交推送）。另修正步驟 4g：舊指示「絕對不要 git push」已過時（GitHub 授權於 2026-12-10 完成，帳號 williamslchang-blip，本機已多次推送），改為本輪有檔案更新時直接 commit＋push 到 main、推送後 curl 線上 Pages 確認。其餘指示與排程設定不變。
 - **修改檔案**：新增 `scripts/validate_bike_exponent.py`、`data/processed/validated_long_rides.json`；`PROJECT_STATUS.md`、`README.md`、`AGENTS.md`、`CLAUDE.md`（依 repo 規則記錄新工具與流程）。未改 `data/raw/`、未改 `.github/workflows/daily_update.yml`、未執行 sync／daily_update、未呼叫外部 API。
 - **驗證**：`python3 scripts/validate_bike_exponent.py` 實跑建議 KEEP（見上）；`node tests/dashboard_navigation.test.cjs` PASS；`node tests/weekly_review_chart.test.cjs` PASS；`python3 -m unittest tests.test_weekly_review tests.test_estimator_splits` 8 tests OK；本機靜態伺服器主頁與預測器頁皆 HTTP 200；排程指示已用 cron.view 讀回確認（步驟 4f／4g／4h 齊全，其餘不變，下次執行 2026-12-10 19:33）。
+
+## 2026-12-10：文件一致性小修正
+
+- `CLAUDE.md` 導覽驗證一節的「W01-W52」改為「W01-W53（W53 只在 53 週的 ISO 年出現，如 2026）」，與 `AGENTS.md` 一致（上一輪稽核漏改）。
+- `tp-new-activity-watch` 排程指示步驟 4c 的過時註記修正：`estimator_226.py` 的 `__main__` 自 dca7ba5 起已改為動態取本週週一（可用 `--date` 指定日期），直接執行即可，不再需要「直接執行會用 2026-08-10 舊日期，要用 import 呼叫」的說法。
+- 僅文件與排程指示修正，無功能或預估輸出變動。
