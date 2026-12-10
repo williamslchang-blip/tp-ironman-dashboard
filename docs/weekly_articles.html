@@ -7,15 +7,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-primary: #0F172A;
-            --bg-card: #1E293B;
-            --bg-card-hover: #334155;
-            --accent-cyan: #06B6D4;
-            --accent-blue: #3B82F6;
-            --accent-green: #10B981;
-            --text-main: #F8FAFC;
-            --text-muted: #94A3B8;
-            --border-color: #334155;
+            --bg-primary: #FFFFFF;
+            --bg-card: #FFFFFF;
+            --bg-card-hover: #E2E8F0;
+            --accent-cyan: #0891B2;
+            --accent-blue: #2563EB;
+            --accent-green: #059669;
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --border-color: #E2E8F0;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; }
@@ -31,7 +31,7 @@
             margin: 0 auto;
         }
         .top-header {
-            background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+            background: linear-gradient(135deg, #F8FAFC 0%, #FFFFFF 100%);
             border: 1px solid var(--border-color);
             border-radius: 16px;
             padding: 28px 36px;
@@ -41,12 +41,12 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 16px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.10);
         }
         .top-header h1 {
             font-size: 1.8rem;
             font-weight: 800;
-            background: linear-gradient(90deg, #38BDF8, #818CF8);
+            background: linear-gradient(90deg, #0284C7, #2563EB);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -73,9 +73,9 @@
             position: sticky;
             top: 15px;
             z-index: 100;
-            background: rgba(30, 41, 59, 0.92);
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(12px);
-            border: 1px solid rgba(56, 189, 248, 0.3);
+            border: 1px solid rgba(8, 145, 178, 0.3);
             border-radius: 14px;
             padding: 12px 20px;
             margin-bottom: 28px;
@@ -83,12 +83,12 @@
             align-items: center;
             gap: 10px;
             overflow-x: auto;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
         }
         .nav-label {
             font-size: 0.85rem;
             font-weight: 700;
-            color: #38BDF8;
+            color: #0284C7;
             white-space: nowrap;
         }
         .nav-chip {
@@ -102,11 +102,11 @@
             border: 1px solid var(--border-color);
         }
         .chip-home { background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan)); color: #FFF; border-color: transparent; }
-        .chip-summary { background: rgba(56, 189, 248, 0.15); color: #38BDF8; border-color: rgba(56, 189, 248, 0.4); }
-        .chip-swim { background: rgba(6, 182, 212, 0.15); color: #22D3EE; border-color: rgba(6, 182, 212, 0.4); }
-        .chip-bike { background: rgba(59, 130, 246, 0.15); color: #60A5FA; border-color: rgba(59, 130, 246, 0.4); }
-        .chip-run { background: rgba(245, 158, 11, 0.15); color: #FBBF24; border-color: rgba(245, 158, 11, 0.4); }
-        .chip-recovery { background: rgba(16, 185, 129, 0.15); color: #34D399; border-color: rgba(16, 185, 129, 0.4); }
+        .chip-summary { background: rgba(2, 132, 199, 0.12); color: #0284C7; border-color: rgba(2, 132, 199, 0.4); }
+        .chip-swim { background: rgba(6, 182, 212, 0.15); color: #0891B2; border-color: rgba(6, 182, 212, 0.4); }
+        .chip-bike { background: rgba(59, 130, 246, 0.15); color: #2563EB; border-color: rgba(59, 130, 246, 0.4); }
+        .chip-run { background: rgba(245, 158, 11, 0.15); color: #B45309; border-color: rgba(245, 158, 11, 0.4); }
+        .chip-recovery { background: rgba(16, 185, 129, 0.15); color: #059669; border-color: rgba(16, 185, 129, 0.4); }
         .nav-chip:hover {
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
@@ -114,17 +114,17 @@
 
         /* SUMMARY BOX */
         .summary-box {
-            background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
-            border: 1px solid rgba(56, 189, 248, 0.4);
+            background: linear-gradient(135deg, rgba(241, 245, 249, 0.95), rgba(255, 255, 255, 0.95));
+            border: 1px solid rgba(8, 145, 178, 0.4);
             border-radius: 16px;
             padding: 28px;
             margin-bottom: 32px;
-            box-shadow: 0 4px 24px rgba(6, 182, 212, 0.15);
+            box-shadow: 0 4px 24px rgba(8, 145, 178, 0.10);
             scroll-margin-top: 90px;
         }
         .summary-box h2 {
             font-size: 1.35rem;
-            color: #38BDF8;
+            color: #0284C7;
             margin-bottom: 16px;
             display: flex;
             align-items: center;
@@ -137,7 +137,7 @@
         }
         .cat-header {
             font-size: 1.3rem;
-            color: #38BDF8;
+            color: #0284C7;
             margin-bottom: 16px;
             padding-bottom: 8px;
             border-bottom: 1px solid var(--border-color);
@@ -161,17 +161,17 @@
         .art-card:hover {
             border-color: var(--accent-cyan);
             transform: translateY(-3px);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
         }
         .art-title {
             font-size: 1.1rem;
             font-weight: 700;
-            color: #F8FAFC;
+            color: #0F172A;
             margin-bottom: 10px;
             line-height: 1.4;
         }
         .art-title a {
-            color: #38BDF8;
+            color: #0284C7;
             text-decoration: none;
             transition: color 0.2s;
         }
@@ -184,8 +184,8 @@
         }
         .art-desc {
             font-size: 0.9rem;
-            color: #CBD5E1;
-            background: rgba(15, 23, 42, 0.5);
+            color: #475569;
+            background: rgba(226, 232, 240, 0.5);
             padding: 12px;
             border-radius: 8px;
             margin-bottom: 16px;
@@ -209,10 +209,10 @@
         }
         .art-btn:hover {
             background: var(--accent-cyan);
-            color: #0F172A;
+            color: #FFFFFF;
         }
         .ext-link {
-            color: #38BDF8;
+            color: #0284C7;
             text-decoration: none;
         }
         .ext-link:hover {
@@ -246,7 +246,7 @@
             <a href="#recovery" class="nav-chip chip-recovery">🥗 補給及恢復 RECOVERY</a>
         </div>
 
-        <div class="summary-box" id="summary"><h2>🌟 五、 當週各項運動新知綜合整理重點</h2><div><br><h3 style='color:#38BDF8; margin-top:16px; margin-bottom:8px;'>游泳 (Swimming)核心要點<br>* **從倦怠到平衡：擁抱鐵人三項淡季**：1. 與七屆馬拉松游泳世界冠軍保羅·阿斯穆斯 (Paul Asmuth) 在巴哈馬群島的原始水域游泳的經歷證明，有時運動員能做出的最有力的動作就是放鬆氣力、停下來…；<br>2. 分析來自 Triathlete Magazine 針對 游泳 (Swimming) 項目的關鍵訓練與器材建議。；<br>3. 提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導。。<br>* **你的健康狀況如何？ 3 個簡單測試可衡量您在淡季的鐵人三項健康狀況**：1. 淡季是鍛鍊自己的優勢和劣勢的好時機，基準測試是衡量你的健康程度的有用方法；<br>2. 我們探討了您可以在自己的軟體中測試自己的簡單方法；<br>3. 提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導。。<br>* **5 場根據您的游泳優勢（和劣勢）量身定制的鐵人三項比賽**：1. 無論您是游泳健將還是緊張的游泳運動員，這裡都有適合您的比賽；<br>2. 閱讀全文：針對鐵人三項運動員的游泳優勢（和劣勢）量身定制的 5 場鐵人三項比賽；<br>3. 提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導。。<br><br><h3 style='color:#38BDF8; margin-top:16px; margin-bottom:8px;'>騎車 (Cycling)核心要點<br>* **透過這 7 個營養提示，在冬季保護您的免疫系統**：1. 沒有什麼比冬天的蟲子更能讓你的鐵人三項訓練脫軌了；<br>2. 幸運的是，蕾妮·麥格雷戈 (Renee McGregor) 提供了這 7 個重要的營養秘訣，可幫助您保持健康…；<br>3. 提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導。。<br>* **透過這 4 種富含薑黃的恢復食譜來獲得黃金**：1. 這個月薑黃可以拯救你，因為我們推出了四道美味食譜，其中含有這種非凡的、有益健康的金色香料…；<br>2. 分析來自 220 Triathlon 針對 騎車 (Cycling) 項目的關鍵訓練與器材建議。；<br>3. 提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導。。<br>* **空氣動力自行車安全帽值得購買嗎？這是鐵人三項專家的說法**：1. 對於鐵人三項賽來說，計時賽安全帽是節省時間還是浪費金錢；<br>2. 我們權衡他們的利弊；<br>3. 提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導。。<br><br><h3 style='color:#38BDF8; margin-top:16px; margin-bottom:8px;'>跑步 (Running)核心要點<br>* **所羅門可能正在路上擴張，但 S/LAB Genesis 2 表明他們仍然知道線索**：1. 我們去了所羅門的傳統鞋子市場，發現他們並沒有失去一步；<br>2. 後所羅門可能會在路上擴張，但 S/LAB Genesis 2 表明他們仍然知道踪跡首次出現；<br>3. 提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導。。<br>* **這個 3 分鐘的練習可以拯救你的阿基里斯腱和小腿**：1. 新的製鞋技術可能會對您的小腿和跟腱帶來過多的負擔；<br>2. 這是每個跑步者都應該做的一項足部強化練習來反擊；<br>3. 閱讀完整文章：This 3-。<br><br><h3 style='color:#38BDF8; margin-top:16px; margin-bottom:8px;'>補給與恢復 (Fueling & Recovery)核心要點<br>* **Sam Long 和 Lydia Russell 在 Ironman 70.3 La Quinta 比賽中表現出色，Geens 和 Hollioake 在西澳大利亞獲勝**：1. 薩姆·朗 (Sam Long) 衛冕了他的拉金塔 (La Quinta) 冠軍頭銜，莉迪亞·拉塞爾 (Lydia Russell) 在落後 4 分鐘的情況下以 70；<br>2. 3 秒的成績連續贏得冠軍；<br>3. 在西澳大利亞，傑勒·吉恩斯 (Jelle Geens) 贏得了他的第一個科納 (Kona) 名額，而裡根·霍利奧克 (Regan Hollioake) 也獲得了。<br>* **乳酸凝膠：炒作已經結束還是剛開始？**：1. Lab to Field 聯合創始人兼 ExoLactate 凝膠的創造者 Aitor Viribay 博士討論了圍繞外源乳酸的科學、性能主張和炒作；<br>2. 後乳酸凝膠：是炒作 Alr；<br>3. 提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導。。<br>* **40 歲後的腹部脂肪：如何讓年長的鐵人三項運動員保持苗條並在比賽中保持強健**：1. 隨著年齡的增長，你的身體會不可避免地改變……你的訓練也應該如此；<br>2. 進行這些明智的調整來增強力量、保護肌肉並保持您的表現不斷進步；<br>3. 提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導。。<br><br></div></div>
+        <div class="summary-box" id="summary"><h2>🌟 五、 當週各項運動新知綜合整理重點</h2><div><br><h3 style='color:#0284C7; margin-top:16px; margin-bottom:8px;'>游泳 (Swimming)核心要點<br>* **從倦怠到平衡：擁抱鐵人三項淡季**：1. 與七屆馬拉松游泳世界冠軍保羅·阿斯穆斯 (Paul Asmuth) 在巴哈馬群島的原始水域游泳的經歷證明，有時運動員能做出的最有力的動作就是放鬆氣力、停下來…；<br>2. 分析來自 Triathlete Magazine 針對 游泳 (Swimming) 項目的關鍵訓練與器材建議。；<br>3. 提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導。。<br>* **你的健康狀況如何？ 3 個簡單測試可衡量您在淡季的鐵人三項健康狀況**：1. 淡季是鍛鍊自己的優勢和劣勢的好時機，基準測試是衡量你的健康程度的有用方法；<br>2. 我們探討了您可以在自己的軟體中測試自己的簡單方法；<br>3. 提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導。。<br>* **5 場根據您的游泳優勢（和劣勢）量身定制的鐵人三項比賽**：1. 無論您是游泳健將還是緊張的游泳運動員，這裡都有適合您的比賽；<br>2. 閱讀全文：針對鐵人三項運動員的游泳優勢（和劣勢）量身定制的 5 場鐵人三項比賽；<br>3. 提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導。。<br><br><h3 style='color:#0284C7; margin-top:16px; margin-bottom:8px;'>騎車 (Cycling)核心要點<br>* **透過這 7 個營養提示，在冬季保護您的免疫系統**：1. 沒有什麼比冬天的蟲子更能讓你的鐵人三項訓練脫軌了；<br>2. 幸運的是，蕾妮·麥格雷戈 (Renee McGregor) 提供了這 7 個重要的營養秘訣，可幫助您保持健康…；<br>3. 提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導。。<br>* **透過這 4 種富含薑黃的恢復食譜來獲得黃金**：1. 這個月薑黃可以拯救你，因為我們推出了四道美味食譜，其中含有這種非凡的、有益健康的金色香料…；<br>2. 分析來自 220 Triathlon 針對 騎車 (Cycling) 項目的關鍵訓練與器材建議。；<br>3. 提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導。。<br>* **空氣動力自行車安全帽值得購買嗎？這是鐵人三項專家的說法**：1. 對於鐵人三項賽來說，計時賽安全帽是節省時間還是浪費金錢；<br>2. 我們權衡他們的利弊；<br>3. 提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導。。<br><br><h3 style='color:#0284C7; margin-top:16px; margin-bottom:8px;'>跑步 (Running)核心要點<br>* **所羅門可能正在路上擴張，但 S/LAB Genesis 2 表明他們仍然知道線索**：1. 我們去了所羅門的傳統鞋子市場，發現他們並沒有失去一步；<br>2. 後所羅門可能會在路上擴張，但 S/LAB Genesis 2 表明他們仍然知道踪跡首次出現；<br>3. 提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導。。<br>* **這個 3 分鐘的練習可以拯救你的阿基里斯腱和小腿**：1. 新的製鞋技術可能會對您的小腿和跟腱帶來過多的負擔；<br>2. 這是每個跑步者都應該做的一項足部強化練習來反擊；<br>3. 閱讀完整文章：This 3-。<br><br><h3 style='color:#0284C7; margin-top:16px; margin-bottom:8px;'>補給與恢復 (Fueling & Recovery)核心要點<br>* **Sam Long 和 Lydia Russell 在 Ironman 70.3 La Quinta 比賽中表現出色，Geens 和 Hollioake 在西澳大利亞獲勝**：1. 薩姆·朗 (Sam Long) 衛冕了他的拉金塔 (La Quinta) 冠軍頭銜，莉迪亞·拉塞爾 (Lydia Russell) 在落後 4 分鐘的情況下以 70；<br>2. 3 秒的成績連續贏得冠軍；<br>3. 在西澳大利亞，傑勒·吉恩斯 (Jelle Geens) 贏得了他的第一個科納 (Kona) 名額，而裡根·霍利奧克 (Regan Hollioake) 也獲得了。<br>* **乳酸凝膠：炒作已經結束還是剛開始？**：1. Lab to Field 聯合創始人兼 ExoLactate 凝膠的創造者 Aitor Viribay 博士討論了圍繞外源乳酸的科學、性能主張和炒作；<br>2. 後乳酸凝膠：是炒作 Alr；<br>3. 提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導。。<br>* **40 歲後的腹部脂肪：如何讓年長的鐵人三項運動員保持苗條並在比賽中保持強健**：1. 隨著年齡的增長，你的身體會不可避免地改變……你的訓練也應該如此；<br>2. 進行這些明智的調整來增強力量、保護肌肉並保持您的表現不斷進步；<br>3. 提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導。。<br><br></div></div>
 
         
         <div class="cat-group">
@@ -254,11 +254,11 @@
             <div class="articles-grid">
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.triathlete.com/training/every-triathlete-needs-to-stop-chasing-speed-in-the-off-season/" target="_blank" class="ext-link">從倦怠到平衡：擁抱鐵人三項淡季 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>From Burnout to Balance: Embracing the Triathlon Off-Season</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: Triathlete Magazine | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-04</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>From Burnout to Balance: Embracing the Triathlon Off-Season</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: Triathlete Magazine | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-04</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>與七屆馬拉松游泳世界冠軍保羅·阿斯穆斯 (Paul Asmuth) 在巴哈馬群島的原始水域游泳的經歷證明，有時運動員能做出的最有力的動作就是放鬆氣力、停下來…</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>分析來自 Triathlete Magazine 針對 游泳 (Swimming) 項目的關鍵訓練與器材建議</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>與七屆馬拉松游泳世界冠軍保羅·阿斯穆斯 (Paul Asmuth) 在巴哈馬群島的原始水域游泳的經歷證明，有時運動員能做出的最有力的動作就是放鬆氣力、停下來…</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>分析來自 Triathlete Magazine 針對 游泳 (Swimming) 項目的關鍵訓練與器材建議</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -267,11 +267,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.220triathlon.com/training/beginners/benchmark-your-off-season-fitness" target="_blank" class="ext-link">你的健康狀況如何？ 3 個簡單測試可衡量您在淡季的鐵人三項健康狀況 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>How fit are you? 3 simple tests to benchmark your triathlon fitness this off-season</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-03</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>How fit are you? 3 simple tests to benchmark your triathlon fitness this off-season</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-03</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>淡季是鍛鍊自己的優勢和劣勢的好時機，基準測試是衡量你的健康程度的有用方法</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>我們探討了您可以在自己的軟體中測試自己的簡單方法</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>淡季是鍛鍊自己的優勢和劣勢的好時機，基準測試是衡量你的健康程度的有用方法</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>我們探討了您可以在自己的軟體中測試自己的簡單方法</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -280,11 +280,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.triathlete.com/events/5-ironman-races-for-your-best-swim/" target="_blank" class="ext-link">5 場根據您的游泳優勢（和劣勢）量身定制的鐵人三項比賽 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>5 Ironman Races Tailored to Your Swim Strengths (and Weaknesses)</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: Triathlete Magazine | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-02</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>5 Ironman Races Tailored to Your Swim Strengths (and Weaknesses)</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: Triathlete Magazine | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-02</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>無論您是游泳健將還是緊張的游泳運動員，這裡都有適合您的比賽</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>閱讀全文：針對鐵人三項運動員的游泳優勢（和劣勢）量身定制的 5 場鐵人三項比賽</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>無論您是游泳健將還是緊張的游泳運動員，這裡都有適合您的比賽</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>閱讀全文：針對鐵人三項運動員的游泳優勢（和劣勢）量身定制的 5 場鐵人三項比賽</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -293,11 +293,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.220triathlon.com/news/spencer-matthews-project-se7en-documentary" target="_blank" class="ext-link">「我希望它不僅僅是游泳、騎自行車、跑步七次」：Se7en 計畫一年後的 Spencer Matthews <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>“I wanted it to be more than swim, cycle, run, seven times”: Spencer Matthews one year on from Project Se7en</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-02</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>“I wanted it to be more than swim, cycle, run, seven times”: Spencer Matthews one year on from Project Se7en</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-02</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>Spencer Matthews 向 220 Triathlon 講述了 Se7en 項目以及講述其故事的紀錄片，該紀錄片於 2026 年 12 月 4 日在 Disney+ 上推出</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>分析來自 220 Triathlon 針對 游泳 (Swimming) 項目的關鍵訓練與器材建議</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>Spencer Matthews 向 220 Triathlon 講述了 Se7en 項目以及講述其故事的紀錄片，該紀錄片於 2026 年 12 月 4 日在 Disney+ 上推出</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>分析來自 220 Triathlon 針對 游泳 (Swimming) 項目的關鍵訓練與器材建議</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -306,11 +306,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.triathlete.com/culture/news/november-2026-triathlon-news-notes/" target="_blank" class="ext-link">2026 年 11 月 鐵人三項新聞：T100 更新、阿布達比成績等 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>November 2026 Triathlon News: T100 Updates, Abu Dhabi Results, and More</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: Triathlete Magazine | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-11-30</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>November 2026 Triathlon News: T100 Updates, Abu Dhabi Results, and More</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: Triathlete Magazine | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-11-30</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>海登王爾德 (Hayden Wilde) 在阿布扎比佔據主導地位，一頂 270 美元的泳帽引人注目，等等 — 專欄作家蒂姆·海明 (Tim Heming) 於 2026 年 11 月深入鐵人三項賽的狂野世界</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>閱讀 2026 年 11 月 Triath 上的全文…</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>海登王爾德 (Hayden Wilde) 在阿布扎比佔據主導地位，一頂 270 美元的泳帽引人注目，等等 — 專欄作家蒂姆·海明 (Tim Heming) 於 2026 年 11 月深入鐵人三項賽的狂野世界</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>閱讀 2026 年 11 月 Triath 上的全文…</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -324,11 +324,11 @@
             <div class="articles-grid">
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.220triathlon.com/training/nutrition-training/how-to-boost-your-immune-system-during-winter" target="_blank" class="ext-link">透過這 7 個營養提示，在冬季保護您的免疫系統 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>Protect your immune system during winter with these 7 nutrition tips</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-06</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>Protect your immune system during winter with these 7 nutrition tips</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-06</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>沒有什麼比冬天的蟲子更能讓你的鐵人三項訓練脫軌了</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>幸運的是，蕾妮·麥格雷戈 (Renee McGregor) 提供了這 7 個重要的營養秘訣，可幫助您保持健康…</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>沒有什麼比冬天的蟲子更能讓你的鐵人三項訓練脫軌了</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>幸運的是，蕾妮·麥格雷戈 (Renee McGregor) 提供了這 7 個重要的營養秘訣，可幫助您保持健康…</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -337,11 +337,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.220triathlon.com/training/nutrition-training/recipes/turmeric-rich-recipes" target="_blank" class="ext-link">透過這 4 種富含薑黃的恢復食譜來獲得黃金 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>Go for gold with these 4 turmeric-rich recovery recipes</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-04</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>Go for gold with these 4 turmeric-rich recovery recipes</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-04</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>這個月薑黃可以拯救你，因為我們推出了四道美味食譜，其中含有這種非凡的、有益健康的金色香料…</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>分析來自 220 Triathlon 針對 騎車 (Cycling) 項目的關鍵訓練與器材建議</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>這個月薑黃可以拯救你，因為我們推出了四道美味食譜，其中含有這種非凡的、有益健康的金色香料…</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>分析來自 220 Triathlon 針對 騎車 (Cycling) 項目的關鍵訓練與器材建議</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -350,11 +350,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.220triathlon.com/gear/bike/helmets/aero-helmets-for-triathletes-how-and-why-to-use-them" target="_blank" class="ext-link">空氣動力自行車安全帽值得購買嗎？這是鐵人三項專家的說法 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>Are aero bike helmets worth it? Here’s what the triathlon experts have to say</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-04</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>Are aero bike helmets worth it? Here’s what the triathlon experts have to say</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-04</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>對於鐵人三項賽來說，計時賽安全帽是節省時間還是浪費金錢</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>我們權衡他們的利弊</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>對於鐵人三項賽來說，計時賽安全帽是節省時間還是浪費金錢</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>我們權衡他們的利弊</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -363,11 +363,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.220triathlon.com/gear/best-gifts-for-cyclists" target="_blank" class="ext-link">今年聖誕節為騎自行車的人買東西？以下是他們實際會使用的 22 種禮物創意 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>Buying for a cyclist this Christmas? Here are 22 gift ideas they’ll actually use</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-03</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>Buying for a cyclist this Christmas? Here are 22 gift ideas they’ll actually use</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-03</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>為熱愛自行車的朋友和家人送上自行車禮物，他們不僅會喜歡，而且會得到很多用處</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>我們在此收集了 22 種聖誕節購物時可以購買的產品</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>為熱愛自行車的朋友和家人送上自行車禮物，他們不僅會喜歡，而且會得到很多用處</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>我們在此收集了 22 種聖誕節購物時可以購買的產品</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -376,11 +376,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.220triathlon.com/gear/bike/helmets/road-aero-road-and-tt-cycling-helmets-how-much-difference-does-the-type-really-make" target="_blank" class="ext-link">您的自行車安全帽類型有何不同？我們比較公路、航空和 TT 自行車頭盔 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>How much difference does your type of bike helmet make? We compare road, aero and TT cycling helmets</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-03</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>How much difference does your type of bike helmet make? We compare road, aero and TT cycling helmets</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-03</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>想要度過一個 PB 賽季，但不確定要為自行車腿佩戴哪種類型的頭盔</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>在這裡，我們分析每種類型（公路、航空公路和 TT）頭盔的優缺點，以找到最適合您的頭盔</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>想要度過一個 PB 賽季，但不確定要為自行車腿佩戴哪種類型的頭盔</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>在這裡，我們分析每種類型（公路、航空公路和 TT）頭盔的優缺點，以找到最適合您的頭盔</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -389,11 +389,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.220triathlon.com/gear/run/run-shoes/best-carbon-plate-running-shoes" target="_blank" class="ext-link">2026年最好的碳板跑鞋是什麼？以下是我們精選的 9 款快速賽車遊戲 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>What are the best carbon plate running shoes in 2026? Here are our 9 top picks for fast racing</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-03</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>What are the best carbon plate running shoes in 2026? Here are our 9 top picks for fast racing</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-03</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>他們徹底改變了跑步運動，並不斷創造世界紀錄，就像他們已經過時了一樣</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>我們測試了 9 款最好的碳跑鞋</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>他們徹底改變了跑步運動，並不斷創造世界紀錄，就像他們已經過時了一樣</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>我們測試了 9 款最好的碳跑鞋</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -402,11 +402,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.220triathlon.com/gear/bike/accessories/bike-boxes/the-best-bike-boxes-for-triathletes" target="_blank" class="ext-link">2026 年最好的自行車箱是什麼？我測試了 4 種安全駕駛自行車的方法 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>What are the best bike boxes in 2026? I tested 4 ways to fly your bike safely</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-02</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>What are the best bike boxes in 2026? I tested 4 ways to fly your bike safely</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-02</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>如果您帶著心愛的自行車飛行，確保它安全抵達至關重要</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>在這裡，自行車專家 Jack Sexty 和 Matt Baird 找出了哪些自行車箱符合所有條件…</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>如果您帶著心愛的自行車飛行，確保它安全抵達至關重要</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>在這裡，自行車專家 Jack Sexty 和 Matt Baird 找出了哪些自行車箱符合所有條件…</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -415,11 +415,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.slowtwitch.com/cycling/we-came-to-the-uk-for-a-football-match-i-left-thinking-about-cyclists/" target="_blank" class="ext-link">我們來英國觀看足球比賽。我開始思考騎自行車的人 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>We Came to the UK for a Football Match. I Left Thinking About Cyclists</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: Slowtwitch | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-02</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>We Came to the UK for a Football Match. I Left Thinking About Cyclists</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: Slowtwitch | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-02</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>“除了對駕駛的明顯調整之外，我還注意到一件大事：英國司機給騎自行車的人留出了多少空間</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>我們來英國觀看足球比賽的貼文</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>“除了對駕駛的明顯調整之外，我還注意到一件大事：英國司機給騎自行車的人留出了多少空間</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>我們來英國觀看足球比賽的貼文</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -428,11 +428,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.220triathlon.com/gear/run/run-shoes/best-running-shoes" target="_blank" class="ext-link">正在尋找最好的跑鞋？我們測試了 12 雙我們最喜歡的品牌 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>Looking for the best running shoes? We tested 12 pairs from our favourite brands</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-01</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>Looking for the best running shoes? We tested 12 pairs from our favourite brands</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-01</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>對尋找跑鞋感到困惑嗎</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>我們測試了 Asics、Saucony、New Balance 等品牌的 12 款最佳全能鞋，幫助您找到最適合您跑步需求的一雙</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>對尋找跑鞋感到困惑嗎</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>我們測試了 Asics、Saucony、New Balance 等品牌的 12 款最佳全能鞋，幫助您找到最適合您跑步需求的一雙</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -441,11 +441,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.220triathlon.com/gear/adidas-evo-sl-review" target="_blank" class="ext-link">adidas Evo SL 2 是一款模仿碳性能的超值鞋 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>The adidas Evo SL 2 is a value shoe that mimics carbon performance</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-01</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>The adidas Evo SL 2 is a value shoe that mimics carbon performance</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-01</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>一款具有生活風格外觀的超值鞋履真的能像頂級碳纖維賽車一樣發揮作用嗎</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>就阿迪達斯 Evo SL 2 而言，他們可能就是這麼做的</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>一款具有生活風格外觀的超值鞋履真的能像頂級碳纖維賽車一樣發揮作用嗎</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>就阿迪達斯 Evo SL 2 而言，他們可能就是這麼做的</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -454,11 +454,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.220triathlon.com/gear/adidas-adizero-adios-pro-5-review" target="_blank" class="ext-link">新款 adidas Adizero Adios Pro 5 鞋子非常輕，感覺不真實 - 而且我喜歡復古的外觀 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>The new adidas Adizero Adios Pro 5 shoes are so light they feel unreal – plus I love the retro looks</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-01</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>The new adidas Adizero Adios Pro 5 shoes are so light they feel unreal – plus I love the retro looks</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-01</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>這些輕便的鞋子提供了令人愉悅的復古造型的性能，是對以前版本的重大升級</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>這就是為什麼我會在下一次馬拉鬆比賽中穿著它們</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>這些輕便的鞋子提供了令人愉悅的復古造型的性能，是對以前版本的重大升級</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>這就是為什麼我會在下一次馬拉鬆比賽中穿著它們</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -467,11 +467,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.slowtwitch.com/gravel/nikes-not-just-investing-in-trail-running-its-heading-to-gravel-with-lease-a-bike/" target="_blank" class="ext-link">耐吉不僅投資越野跑——還透過租賃自行車走向碎石路 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>Nike’s Not Just Investing in Trail Running — It’s Heading to Gravel with Lease-a-Bike</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: Slowtwitch | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-01</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>Nike’s Not Just Investing in Trail Running — It’s Heading to Gravel with Lease-a-Bike</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: Slowtwitch | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-01</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>耐克將進行碎石比賽</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>Visma Lease a Bike 車隊執行長 Richard Plugge 確認，該荷蘭組織將於 2027 年組建一支礫石車隊，耐吉將參加…</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>耐吉的帖子不僅僅是投資</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>耐克將進行碎石比賽</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>Visma Lease a Bike 車隊執行長 Richard Plugge 確認，該荷蘭組織將於 2027 年組建一支礫石車隊，耐吉將參加…</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>耐吉的帖子不僅僅是投資</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -480,11 +480,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.220triathlon.com/news/cyber-monday-deals-triathletes-2026" target="_blank" class="ext-link">為運動員提供的八項「網絡星期一」優惠仍然值得搶購 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>Eight Cyber Monday deals for athletes that are still worth snapping up</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-11-30</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>Eight Cyber Monday deals for athletes that are still worth snapping up</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-11-30</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>正在尋找網路星期一優惠</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>我發現在鐵人三項裝備上有八項超值優惠，無論是為自己還是為他人，今天就結束了</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>正在尋找網路星期一優惠</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>我發現在鐵人三項裝備上有八項超值優惠，無論是為自己還是為他人，今天就結束了</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -493,11 +493,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.220triathlon.com/gear/triathlon/eyewear/best-triathlon-sunglasses" target="_blank" class="ext-link">我測試了 10 款最好的鐵人三項太陽眼鏡 – 這是我在比賽當天戴的 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>I tested 10 of the best triathlon sunglasses – here’s what I’d wear on race day</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-11-30</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>I tested 10 of the best triathlon sunglasses – here’s what I’d wear on race day</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-11-30</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>在陽光明媚的條件下進行比賽和訓練時，太陽眼鏡將發揮重要作用</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>經過 35 年的裝備測試，我們對 10 款鐵人三項太陽眼鏡進行了測試</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>這就是我們要</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>在陽光明媚的條件下進行比賽和訓練時，太陽眼鏡將發揮重要作用</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>經過 35 年的裝備測試，我們對 10 款鐵人三項太陽眼鏡進行了測試</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>這就是我們要</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -506,11 +506,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.220triathlon.com/gear/bike/bike-shoes/best-triathlon-bike-shoes-reviewed" target="_blank" class="ext-link">最好的鐵人三項自行車鞋是什麼？我是自行車測試員，這是我最喜歡的 7 個選項 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>What are the best triathlon bike shoes? I’m a bike tester and these are my favourite 7 options</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-11-30</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>What are the best triathlon bike shoes? I’m a bike tester and these are my favourite 7 options</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-11-30</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>我測試了 7 雙鐵人三項自行車鞋，以找到比賽當天我最喜歡的一雙</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>這是我發現的</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>我測試了 7 雙鐵人三項自行車鞋，以找到比賽當天我最喜歡的一雙</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>這是我發現的</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -524,11 +524,11 @@
             <div class="articles-grid">
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.slowtwitch.com/running/salomon-might-be-expanding-on-the-road-but-the-s-lab-genesis-2-shows-they-still-know-trail/" target="_blank" class="ext-link">所羅門可能正在路上擴張，但 S/LAB Genesis 2 表明他們仍然知道線索 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>Salomon Might Be Expanding on the Road, But the S/LAB Genesis 2 Shows They Still Know Trail</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: Slowtwitch | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-06</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>Salomon Might Be Expanding on the Road, But the S/LAB Genesis 2 Shows They Still Know Trail</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: Slowtwitch | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-06</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>我們去了所羅門的傳統鞋子市場，發現他們並沒有失去一步</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>後所羅門可能會在路上擴張，但 S/LAB Genesis 2 表明他們仍然知道踪跡首次出現</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>我們去了所羅門的傳統鞋子市場，發現他們並沒有失去一步</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>後所羅門可能會在路上擴張，但 S/LAB Genesis 2 表明他們仍然知道踪跡首次出現</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -537,11 +537,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.triathlete.com/training/this-3-minute-drill-could-save-your-achilles-and-calves/" target="_blank" class="ext-link">這個 3 分鐘的練習可以拯救你的阿基里斯腱和小腿 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>This 3-Minute Drill Could Save Your Achilles and Calves</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: Triathlete Magazine | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-02</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>This 3-Minute Drill Could Save Your Achilles and Calves</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: Triathlete Magazine | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-02</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>新的製鞋技術可能會對您的小腿和跟腱帶來過多的負擔</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>這是每個跑步者都應該做的一項足部強化練習來反擊</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>閱讀完整文章：This 3-</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>新的製鞋技術可能會對您的小腿和跟腱帶來過多的負擔</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>這是每個跑步者都應該做的一項足部強化練習來反擊</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>閱讀完整文章：This 3-</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -555,11 +555,11 @@
             <div class="articles-grid">
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.triathlete.com/culture/news/ironman-laquinta-and-western-australia-2026-results/" target="_blank" class="ext-link">Sam Long 和 Lydia Russell 在 Ironman 70.3 La Quinta 比賽中表現出色，Geens 和 Hollioake 在西澳大利亞獲勝 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>Sam Long and Lydia Russell Too Good at Ironman 70.3 La Quinta as Geens and Hollioake Win in Western Australia</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: Triathlete Magazine | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-07</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>Sam Long and Lydia Russell Too Good at Ironman 70.3 La Quinta as Geens and Hollioake Win in Western Australia</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: Triathlete Magazine | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-07</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>薩姆·朗 (Sam Long) 衛冕了他的拉金塔 (La Quinta) 冠軍頭銜，莉迪亞·拉塞爾 (Lydia Russell) 在落後 4 分鐘的情況下以 70</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>3 秒的成績連續贏得冠軍</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>在西澳大利亞，傑勒·吉恩斯 (Jelle Geens) 贏得了他的第一個科納 (Kona) 名額，而裡根·霍利奧克 (Regan Hollioake) 也獲得了</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>薩姆·朗 (Sam Long) 衛冕了他的拉金塔 (La Quinta) 冠軍頭銜，莉迪亞·拉塞爾 (Lydia Russell) 在落後 4 分鐘的情況下以 70</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>3 秒的成績連續贏得冠軍</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>在西澳大利亞，傑勒·吉恩斯 (Jelle Geens) 贏得了他的第一個科納 (Kona) 名額，而裡根·霍利奧克 (Regan Hollioake) 也獲得了</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -568,11 +568,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.slowtwitch.com/training/lactate-gels-is-the-hype-already-over-or-is-it-just-beginning/" target="_blank" class="ext-link">乳酸凝膠：炒作已經結束還是剛開始？ <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>Lactate Gels: is the Hype Already Over or is it Just Beginning?</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: Slowtwitch | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-06</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>Lactate Gels: is the Hype Already Over or is it Just Beginning?</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: Slowtwitch | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-06</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>Lab to Field 聯合創始人兼 ExoLactate 凝膠的創造者 Aitor Viribay 博士討論了圍繞外源乳酸的科學、性能主張和炒作</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>後乳酸凝膠：是炒作 Alr</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>Lab to Field 聯合創始人兼 ExoLactate 凝膠的創造者 Aitor Viribay 博士討論了圍繞外源乳酸的科學、性能主張和炒作</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>後乳酸凝膠：是炒作 Alr</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -581,11 +581,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.220triathlon.com/gear/nutrition/how-to-lose-belly-fat-after-40" target="_blank" class="ext-link">40 歲後的腹部脂肪：如何讓年長的鐵人三項運動員保持苗條並在比賽中保持強健 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>Belly fat after 40: How to stay lean and race strong as an ageing triathlete</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-06</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>Belly fat after 40: How to stay lean and race strong as an ageing triathlete</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-06</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>隨著年齡的增長，你的身體會不可避免地改變……你的訓練也應該如此</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>進行這些明智的調整來增強力量、保護肌肉並保持您的表現不斷進步</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>隨著年齡的增長，你的身體會不可避免地改變……你的訓練也應該如此</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>進行這些明智的調整來增強力量、保護肌肉並保持您的表現不斷進步</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -594,11 +594,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.220triathlon.com/training/long-distance/how-long-should-your-off-season-last-if-you-re-an-ironman-triathlete" target="_blank" class="ext-link">鐵人三項運動員，聽著：這是你的休賽期應該持續多久 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>Ironman triathletes, listen up: Here’s how long your off-season should last</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-05</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>Ironman triathletes, listen up: Here’s how long your off-season should last</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-05</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>您的鐵人三項賽季即將結束，想知道在不影響明年表現的情況下您應該起飛多長時間</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>馬克‧克萊恩修斯教練解釋了這一切…</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>您的鐵人三項賽季即將結束，想知道在不影響明年表現的情況下您應該起飛多長時間</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>馬克‧克萊恩修斯教練解釋了這一切…</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -607,11 +607,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.220triathlon.com/news/alpsman-ponte-di-legno-race-review" target="_blank" class="ext-link">我在義大利參加了阿爾卑斯山極限鐵人三項賽——歐洲最艱難的比賽之一 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>I took on the Alpsman extreme triathlon in Italy – one of Europe’s toughest races</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-05</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>I took on the Alpsman extreme triathlon in Italy – one of Europe’s toughest races</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-05</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>我們都做過這樣的事——帶著「小問題」參加一場大賽</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>對我們的肖恩來說，義大利的山脈和湖泊</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>即使以他的身體，也難以抗拒</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>我們都做過這樣的事——帶著「小問題」參加一場大賽</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>對我們的肖恩來說，義大利的山脈和湖泊</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>即使以他的身體，也難以抗拒</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -620,11 +620,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.slowtwitch.com/triathlon/2026-t100-qatar-final-wildes-to-lose-taylor-brown-and-derrons-to-fight-for/" target="_blank" class="ext-link">2026 T100 卡達決賽：王爾德將輸，泰勒布朗和德隆將爭奪 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>2026 T100 Qatar Final: Wilde’s to Lose, Taylor-Brown and Derron’s to Fight For</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: Slowtwitch | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-05</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>2026 T100 Qatar Final: Wilde’s to Lose, Taylor-Brown and Derron’s to Fight For</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: Slowtwitch | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-05</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>回顧 T100 總決賽以及世界冠軍爭奪戰的結果</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>2026 年 T100 卡達決賽後：王爾德要輸，泰勒布朗和德隆要為此奮鬥，首次出現在…</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>回顧 T100 總決賽以及世界冠軍爭奪戰的結果</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>2026 年 T100 卡達決賽後：王爾德要輸，泰勒布朗和德隆要為此奮鬥，首次出現在…</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -633,11 +633,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.220triathlon.com/training/mental-training-for-triathletes" target="_blank" class="ext-link">您需要為您的身體制定運動計劃，但是訓練您的思維也能提高您的鐵人三項表現嗎？ <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>You need a workout plan for your body, but could training your mind also improve your triathlon performance?</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-04</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>You need a workout plan for your body, but could training your mind also improve your triathlon performance?</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-04</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>我們花了幾個月的時間為鐵人三項訓練我們的身體，但我們是否也給予我們的思想同樣的關注</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>我們大多數人可能會說不</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>我們詢問專家如何提升我們的心理表現</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>我們花了幾個月的時間為鐵人三項訓練我們的身體，但我們是否也給予我們的思想同樣的關注</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>我們大多數人可能會說不</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>我們詢問專家如何提升我們的心理表現</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -646,11 +646,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.slowtwitch.com/triathlon/theres-one-only-one-clear-winner-as-triathlons-civil-war-deepens/" target="_blank" class="ext-link">隨著鐵人三項內戰的加深，只有一個明顯的獲勝者 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>There’s One Only One Clear Winner as Triathlon’s Civil War Deepens</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: Slowtwitch | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-03</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>There’s One Only One Clear Winner as Triathlon’s Civil War Deepens</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: Slowtwitch | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-03</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>當我們邁向 2027 年時，更廣泛的鐵人三項行業面臨的最大問題之一是，深化的職業鐵人三項組織和世界</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>分析來自 Slowtwitch 針對 補給與恢復 (Fueling & Recovery) 項目的關鍵訓練與器材建議</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>當我們邁向 2027 年時，更廣泛的鐵人三項行業面臨的最大問題之一是，深化的職業鐵人三項組織和世界</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>分析來自 Slowtwitch 針對 補給與恢復 (Fueling & Recovery) 項目的關鍵訓練與器材建議</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -659,11 +659,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.triathlete.com/nutrition/the-risks-and-realities-of-peptides-in-triathlon/" target="_blank" class="ext-link">鐵人三項中勝肽的風險和現實 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>The Risks and Realities of Peptides in Triathlon</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: Triathlete Magazine | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-03</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>The Risks and Realities of Peptides in Triathlon</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: Triathlete Magazine | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-03</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>隨著勝肽療法因更快的恢復和損傷癒合而受到歡迎，耐力運動員面臨著未經證實的主張、監管轉變和潛在健康風險的灰色地帶</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>分析來自 Triathlete Magazine 針對 補給與恢復 (Fueling & Recovery) 項目的關鍵訓練與器材建議</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>隨著勝肽療法因更快的恢復和損傷癒合而受到歡迎，耐力運動員面臨著未經證實的主張、監管轉變和潛在健康風險的灰色地帶</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>分析來自 Triathlete Magazine 針對 補給與恢復 (Fueling & Recovery) 項目的關鍵訓練與器材建議</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -672,11 +672,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.slowtwitch.com/triathlon/2027-triathlon-world-tour-changes-one-race-to-decide-the-t100-championship/" target="_blank" class="ext-link">2027鐵人三項世界巡迴賽變化：一場決出T100冠軍 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>2027 Triathlon World Tour Changes: One Race to Decide the T100 Championship</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: Slowtwitch | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-03</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>2027 Triathlon World Tour Changes: One Race to Decide the T100 Championship</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: Slowtwitch | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-03</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>卡達決賽現在將僅決定 T100 世界冠軍，以及 2027 賽季的其他重大變化</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>2027年後鐵人三項世界巡迴賽的變化：一場決定T100冠軍的比賽</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>卡達決賽現在將僅決定 T100 世界冠軍，以及 2027 賽季的其他重大變化</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>2027年後鐵人三項世界巡迴賽的變化：一場決定T100冠軍的比賽</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -685,11 +685,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.220triathlon.com/training/how-to-periodise-your-training-during-the-off-season" target="_blank" class="ext-link">休賽期訓練的藝術：何時建立、恢復和重置 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>The art of off-season training: when to build, recover and reset</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-03</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>The art of off-season training: when to build, recover and reset</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-03</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>鐵人三項教練和鐵人三項運動員安迪·布洛克和艾瑪-凱特·利德伯里解釋瞭如何安排休賽期鐵人三項訓練的周期，以便您在夏季比賽中達到最佳狀態</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>讓我們開始吧</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>鐵人三項教練和鐵人三項運動員安迪·布洛克和艾瑪-凱特·利德伯里解釋瞭如何安排休賽期鐵人三項訓練的周期，以便您在夏季比賽中達到最佳狀態</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>讓我們開始吧</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -698,11 +698,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.slowtwitch.com/triathlon/three-events-on-three-continents-offer-an-interesting-penultimate-weekend-of-ironman-racing/" target="_blank" class="ext-link">三大洲的三場賽事為 IRONMAN Racing 帶來有趣的倒數第二個週末 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>Three Events on Three Continents Offer an Interesting Penultimate Weekend of IRONMAN Racing</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: Slowtwitch | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-03</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>Three Events on Three Continents Offer an Interesting Penultimate Weekend of IRONMAN Racing</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: Slowtwitch | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-03</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>我們預覽本週末在阿曼、西澳大利亞和拉昆塔舉行的 IRONMAN 比賽</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>三大洲的三項賽事為 IRONMAN Racing 帶來有趣的倒數第二個週末帖子首次出現在</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>我們預覽本週末在阿曼、西澳大利亞和拉昆塔舉行的 IRONMAN 比賽</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>三大洲的三項賽事為 IRONMAN Racing 帶來有趣的倒數第二個週末帖子首次出現在</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -711,11 +711,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.slowtwitch.com/gravel/hannah-shell-joins-the-podcast/" target="_blank" class="ext-link">漢娜·殼牌加入播客 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>Hannah Shell Joins the Podcast</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: Slowtwitch | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-02</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>Hannah Shell Joins the Podcast</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: Slowtwitch | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-02</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>最新的 Slowtwitch 播客由職業礫石賽車手 Hannah Shell 主持</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>我們進入表演合唱團、美聯儲、Life Time 的新規則和 Gravel México</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>漢娜貝殼 (Hannah Shell) 首先加入播客後</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>最新的 Slowtwitch 播客由職業礫石賽車手 Hannah Shell 主持</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>我們進入表演合唱團、美聯儲、Life Time 的新規則和 Gravel México</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>漢娜貝殼 (Hannah Shell) 首先加入播客後</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -724,11 +724,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.220triathlon.com/training/off-season-training/a-pro-triathletes-guide-to-christmas-training" target="_blank" class="ext-link">如何根據專業人士的建議完成聖誕節訓練 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>How to smash your Christmas training with advice from the pros</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-01</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>How to smash your Christmas training with advice from the pros</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-01</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>精英鐵人三項運動員湯姆畢肖普分享了他在聖誕節期間訓練的最佳建議</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>有些提示可能會讓您感到驚訝</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>精英鐵人三項運動員湯姆畢肖普分享了他在聖誕節期間訓練的最佳建議</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>有些提示可能會讓您感到驚訝</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -737,11 +737,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.220triathlon.com/news/how-to-watch-the-t100-triathlon-world-tour" target="_blank" class="ext-link">如何觀看 T100 卡達職業聯賽決賽：開始清單、時間安排和最佳觀看平台 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>How to watch the T100 Qatar Pro season finale: Start lists, timings, and the best platforms to follow along</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-01</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>How to watch the T100 Qatar Pro season finale: Start lists, timings, and the best platforms to follow along</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: 220 Triathlon | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-01</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>2026 年 T100 鐵人三項世界巡迴賽將前往卡達進行賽季結束</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>以下是您在比賽前需要了解的所有信息，包括出發名單、賽道詳細信息、比賽開始時間以及如何</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>2026 年 T100 鐵人三項世界巡迴賽將前往卡達進行賽季結束</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>以下是您在比賽前需要了解的所有信息，包括出發名單、賽道詳細信息、比賽開始時間以及如何</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">
@@ -750,11 +750,11 @@
                 </div>
                 <div class="art-card">
                     <div class="art-title">🔗 <a href="https://www.slowtwitch.com/triathlon/how-to-get-gen-z-into-triathlon-lessons-from-boston-triathlons-michael-oneil/" target="_blank" class="ext-link">如何讓 Z 世代參加鐵人三項賽：波士頓鐵人三項賽邁克爾奧尼爾的經驗教訓 <span class="ext-icon">↗</span></a></div>
-                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>英文原名</span>: <em style='color:#CBD5E1;'>How to Get Gen Z Into Triathlon: Lessons From Boston Triathlon’s Michael O’Neil</em></div><div style='margin-bottom:3px;'><span style='color:#94A3B8; font-weight:600;'>來源</span>: Slowtwitch | <span style='color:#94A3B8; font-weight:600;'>日期</span>: 2026-12-01</div></div>
+                    <div class="art-meta"><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>英文原名</span>: <em style='color:#475569;'>How to Get Gen Z Into Triathlon: Lessons From Boston Triathlon’s Michael O’Neil</em></div><div style='margin-bottom:3px;'><span style='color:#475569; font-weight:600;'>來源</span>: Slowtwitch | <span style='color:#475569; font-weight:600;'>日期</span>: 2026-12-01</div></div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
-                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#E2E8F0;'>我們採訪了奧尼爾，探討了賽事吸引更年輕、更多元化領域的方式</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#E2E8F0;'>《如何讓 Z 世代參加鐵人三項賽：波士頓鐵人三項賽邁克爾奧尼爾的經驗教訓》一文首次出現在…</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#E2E8F0;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
+                            <div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 1.</span><span style='color:#0F172A;'>我們採訪了奧尼爾，探討了賽事吸引更年輕、更多元化領域的方式</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 2.</span><span style='color:#0F172A;'>《如何讓 Z 世代參加鐵人三項賽：波士頓鐵人三項賽邁克爾奧尼爾的經驗教訓》一文首次出現在…</span></div><div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'><span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 3.</span><span style='color:#0F172A;'>提供鐵人三項選手在實務備賽、運動防傷與體能恢復上的具體應用指導</span></div>
                         </div>
                     </div>
                     <div class="art-footer">

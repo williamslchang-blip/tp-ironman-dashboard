@@ -85,7 +85,7 @@ def parse_articles_md_to_body_html(md_content: str, include_home_link: bool = Fa
     if summary_lines:
         raw_sum = "\n".join(summary_lines)
         summary_html = md_link_to_html(raw_sum)
-        summary_html = summary_html.replace("### ", "<h3 style='color:#38BDF8; margin-top:16px; margin-bottom:8px;'>").replace("\n", "<br>")
+        summary_html = summary_html.replace("### ", "<h3 style='color:#0284C7; margin-top:16px; margin-bottom:8px;'>").replace("\n", "<br>")
 
     articles_cards_html = ""
     for cat, arts in articles_by_cat.items():
@@ -103,8 +103,8 @@ def parse_articles_md_to_body_html(md_content: str, include_home_link: bool = Fa
             meta_parts = []
             for m in art["meta_lines"]:
                 m_proc = md_link_to_html(m)
-                m_proc = re.sub(r"\*\*(.*?)\*\*", r"<span style='color:#94A3B8; font-weight:600;'>\1</span>", m_proc)
-                m_proc = re.sub(r"\*(.*?)\*", r"<em style='color:#CBD5E1;'>\1</em>", m_proc)
+                m_proc = re.sub(r"\*\*(.*?)\*\*", r"<span style='color:#475569; font-weight:600;'>\1</span>", m_proc)
+                m_proc = re.sub(r"\*(.*?)\*", r"<em style='color:#475569;'>\1</em>", m_proc)
                 meta_parts.append(f"<div style='margin-bottom:3px;'>{m_proc}</div>")
             meta_html = "".join(meta_parts)
 
@@ -132,8 +132,8 @@ def parse_articles_md_to_body_html(md_content: str, include_home_link: bool = Fa
                     b_html = md_link_to_html(b_html)
                     bullet_items.append(
                         f"<div style='margin-bottom:8px; display:flex; align-items:flex-start; line-height:1.55;'>"
-                        f"<span style='color:#38BDF8; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 {idx}.</span>"
-                        f"<span style='color:#E2E8F0;'>{b_html}</span>"
+                        f"<span style='color:#0284C7; font-weight:700; margin-right:8px; flex-shrink:0;'>📌 {idx}.</span>"
+                        f"<span style='color:#0F172A;'>{b_html}</span>"
                         f"</div>"
                     )
                 bullets_html = "".join(bullet_items)
@@ -157,8 +157,8 @@ def parse_articles_md_to_body_html(md_content: str, include_home_link: bool = Fa
                     <div class="art-title">{title_html}</div>
                     <div class="art-meta">{meta_html}</div>
                     <div class="art-desc">
-                        <div style="font-weight: 700; color: #38BDF8; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
-                        <div style="line-height: 1.6; color: #E2E8F0; font-size: 0.88rem;">
+                        <div style="font-weight: 700; color: #0284C7; font-size: 0.85rem; margin-bottom: 8px;">💡 【繁體中文 3 大重點摘要】</div>
+                        <div style="line-height: 1.6; color: #0F172A; font-size: 0.88rem;">
                             {bullets_html}
                         </div>
                     </div>
@@ -202,15 +202,15 @@ def convert_md_to_full_html_articles(md_content: str, week_num: int, year: int) 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
         :root {{
-            --bg-primary: #0F172A;
-            --bg-card: #1E293B;
-            --bg-card-hover: #334155;
-            --accent-cyan: #06B6D4;
-            --accent-blue: #3B82F6;
-            --accent-green: #10B981;
-            --text-main: #F8FAFC;
-            --text-muted: #94A3B8;
-            --border-color: #334155;
+            --bg-primary: #FFFFFF;
+            --bg-card: #FFFFFF;
+            --bg-card-hover: #E2E8F0;
+            --accent-cyan: #0891B2;
+            --accent-blue: #2563EB;
+            --accent-green: #059669;
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --border-color: #E2E8F0;
         }}
         * {{ box-sizing: border-box; margin: 0; padding: 0; }}
         html {{ scroll-behavior: smooth; }}
@@ -226,7 +226,7 @@ def convert_md_to_full_html_articles(md_content: str, week_num: int, year: int) 
             margin: 0 auto;
         }}
         .top-header {{
-            background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+            background: linear-gradient(135deg, #F8FAFC 0%, #FFFFFF 100%);
             border: 1px solid var(--border-color);
             border-radius: 16px;
             padding: 28px 36px;
@@ -236,12 +236,12 @@ def convert_md_to_full_html_articles(md_content: str, week_num: int, year: int) 
             align-items: center;
             flex-wrap: wrap;
             gap: 16px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.10);
         }}
         .top-header h1 {{
             font-size: 1.8rem;
             font-weight: 800;
-            background: linear-gradient(90deg, #38BDF8, #818CF8);
+            background: linear-gradient(90deg, #0284C7, #2563EB);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }}
@@ -268,9 +268,9 @@ def convert_md_to_full_html_articles(md_content: str, week_num: int, year: int) 
             position: sticky;
             top: 15px;
             z-index: 100;
-            background: rgba(30, 41, 59, 0.92);
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(12px);
-            border: 1px solid rgba(56, 189, 248, 0.3);
+            border: 1px solid rgba(8, 145, 178, 0.3);
             border-radius: 14px;
             padding: 12px 20px;
             margin-bottom: 28px;
@@ -278,12 +278,12 @@ def convert_md_to_full_html_articles(md_content: str, week_num: int, year: int) 
             align-items: center;
             gap: 10px;
             overflow-x: auto;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
         }}
         .nav-label {{
             font-size: 0.85rem;
             font-weight: 700;
-            color: #38BDF8;
+            color: #0284C7;
             white-space: nowrap;
         }}
         .nav-chip {{
@@ -297,11 +297,11 @@ def convert_md_to_full_html_articles(md_content: str, week_num: int, year: int) 
             border: 1px solid var(--border-color);
         }}
         .chip-home {{ background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan)); color: #FFF; border-color: transparent; }}
-        .chip-summary {{ background: rgba(56, 189, 248, 0.15); color: #38BDF8; border-color: rgba(56, 189, 248, 0.4); }}
-        .chip-swim {{ background: rgba(6, 182, 212, 0.15); color: #22D3EE; border-color: rgba(6, 182, 212, 0.4); }}
-        .chip-bike {{ background: rgba(59, 130, 246, 0.15); color: #60A5FA; border-color: rgba(59, 130, 246, 0.4); }}
-        .chip-run {{ background: rgba(245, 158, 11, 0.15); color: #FBBF24; border-color: rgba(245, 158, 11, 0.4); }}
-        .chip-recovery {{ background: rgba(16, 185, 129, 0.15); color: #34D399; border-color: rgba(16, 185, 129, 0.4); }}
+        .chip-summary {{ background: rgba(2, 132, 199, 0.12); color: #0284C7; border-color: rgba(2, 132, 199, 0.4); }}
+        .chip-swim {{ background: rgba(6, 182, 212, 0.15); color: #0891B2; border-color: rgba(6, 182, 212, 0.4); }}
+        .chip-bike {{ background: rgba(59, 130, 246, 0.15); color: #2563EB; border-color: rgba(59, 130, 246, 0.4); }}
+        .chip-run {{ background: rgba(245, 158, 11, 0.15); color: #B45309; border-color: rgba(245, 158, 11, 0.4); }}
+        .chip-recovery {{ background: rgba(16, 185, 129, 0.15); color: #059669; border-color: rgba(16, 185, 129, 0.4); }}
         .nav-chip:hover {{
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
@@ -309,17 +309,17 @@ def convert_md_to_full_html_articles(md_content: str, week_num: int, year: int) 
 
         /* SUMMARY BOX */
         .summary-box {{
-            background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
-            border: 1px solid rgba(56, 189, 248, 0.4);
+            background: linear-gradient(135deg, rgba(241, 245, 249, 0.95), rgba(255, 255, 255, 0.95));
+            border: 1px solid rgba(8, 145, 178, 0.4);
             border-radius: 16px;
             padding: 28px;
             margin-bottom: 32px;
-            box-shadow: 0 4px 24px rgba(6, 182, 212, 0.15);
+            box-shadow: 0 4px 24px rgba(8, 145, 178, 0.10);
             scroll-margin-top: 90px;
         }}
         .summary-box h2 {{
             font-size: 1.35rem;
-            color: #38BDF8;
+            color: #0284C7;
             margin-bottom: 16px;
             display: flex;
             align-items: center;
@@ -332,7 +332,7 @@ def convert_md_to_full_html_articles(md_content: str, week_num: int, year: int) 
         }}
         .cat-header {{
             font-size: 1.3rem;
-            color: #38BDF8;
+            color: #0284C7;
             margin-bottom: 16px;
             padding-bottom: 8px;
             border-bottom: 1px solid var(--border-color);
@@ -356,17 +356,17 @@ def convert_md_to_full_html_articles(md_content: str, week_num: int, year: int) 
         .art-card:hover {{
             border-color: var(--accent-cyan);
             transform: translateY(-3px);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
         }}
         .art-title {{
             font-size: 1.1rem;
             font-weight: 700;
-            color: #F8FAFC;
+            color: #0F172A;
             margin-bottom: 10px;
             line-height: 1.4;
         }}
         .art-title a {{
-            color: #38BDF8;
+            color: #0284C7;
             text-decoration: none;
             transition: color 0.2s;
         }}
@@ -379,8 +379,8 @@ def convert_md_to_full_html_articles(md_content: str, week_num: int, year: int) 
         }}
         .art-desc {{
             font-size: 0.9rem;
-            color: #CBD5E1;
-            background: rgba(15, 23, 42, 0.5);
+            color: #475569;
+            background: rgba(226, 232, 240, 0.5);
             padding: 12px;
             border-radius: 8px;
             margin-bottom: 16px;
@@ -404,10 +404,10 @@ def convert_md_to_full_html_articles(md_content: str, week_num: int, year: int) 
         }}
         .art-btn:hover {{
             background: var(--accent-cyan);
-            color: #0F172A;
+            color: #FFFFFF;
         }}
         .ext-link {{
-            color: #38BDF8;
+            color: #0284C7;
             text-decoration: none;
         }}
         .ext-link:hover {{

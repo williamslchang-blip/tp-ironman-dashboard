@@ -1737,7 +1737,7 @@ def generate_52_week_dashboard():
         .art-title {{ font-size: 1.05rem; font-weight: 700; color: #0F172A; margin-bottom: 8px; line-height: 1.4; }}
         .art-title a {{ color: #0284C7; text-decoration: none; }}
         .art-title a:hover {{ color: var(--accent-cyan); text-decoration: underline; }}
-        .art-meta {{ font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px; line-height: 1.5; }}
+        .art-meta {{ font-size: 0.8rem; color: #475569; margin-bottom: 10px; line-height: 1.5; }}
         .art-desc {{
             font-size: 0.88rem;
             color: #475569;
