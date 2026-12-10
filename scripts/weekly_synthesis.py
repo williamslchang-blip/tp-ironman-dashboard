@@ -152,6 +152,34 @@ def filter_summary_text(text: str) -> str:
     return out
 
 
+def _format_source_html(s: dict) -> str:
+    """單一來源 → HTML <li>。kind == "video" 的來源加 🎬 示範影片標示與 note 說明。"""
+    meta_parts = [p for p in (s.get("source", ""), s.get("date", "")) if p]
+    meta = f"（{'，'.join(escape(p) for p in meta_parts)}）" if meta_parts else ""
+    label = escape(s.get("title", ""))
+    if s.get("kind") == "video":
+        label = f"🎬 示範影片：{label}"
+    note = (
+        f"<div style='color:#475569; margin-top:2px;'>{escape(s.get('note', ''))}</div>"
+        if s.get("note")
+        else ""
+    )
+    return (
+        f"<li><a href=\"{escape(s.get('url', ''), quote=True)}\" target=\"_blank\" "
+        f"class=\"ext-link\">{label} ↗</a>{meta}{note}</li>"
+    )
+
+
+def _format_source_md(s: dict) -> str:
+    """單一來源 → MD 連結文字。kind == "video" 的來源加 🎬 示範影片標示與 note 說明。"""
+    base = f"[{s.get('title', '')}]({s.get('url', '')})"
+    if s.get("kind") == "video":
+        base = f"🎬 示範影片：{base}"
+    if s.get("note"):
+        base += f"（{s.get('note')}）"
+    return base
+
+
 def synthesis_to_markdown(data: dict) -> str:
     """綜合結論 JSON → MD section 五全文（供中文版 MD 檔使用）。"""
     lines = ["## 五、 當週各項運動新知綜合整理重點\n"]
@@ -167,9 +195,7 @@ def synthesis_to_markdown(data: dict) -> str:
             lines.append(f"**建議：**{item.get('recommendation', '')}\n")
         sources = item.get("sources", [])
         if sources:
-            src_lines = []
-            for s in sources:
-                src_lines.append(f"[{s.get('title', '')}]({s.get('url', '')})")
+            src_lines = [_format_source_md(s) for s in sources]
             lines.append(f"**來源：**{'；'.join(src_lines)}\n")
         lines.append("")
     return "\n".join(lines).rstrip() + "\n"
@@ -186,12 +212,7 @@ def synthesis_to_html(data: dict) -> str:
         src_html = ""
         sources = item.get("sources", [])
         if sources:
-            links = "".join(
-                f"<li><a href=\"{escape(s.get('url', ''), quote=True)}\" target=\"_blank\" "
-                f"class=\"ext-link\">{escape(s.get('title', ''))} ↗</a>"
-                f"（{escape(s.get('source', ''))}，{escape(s.get('date', ''))}）</li>"
-                for s in sources
-            )
+            links = "".join(_format_source_html(s) for s in sources)
             src_html = f"<div style='font-size:0.85rem; color:#475569; margin-top:6px;'>來源：<ul style='margin:4px 0 0 18px;'>{links}</ul></div>"
         rec = item.get("recommendation", "")
         rec_html = (

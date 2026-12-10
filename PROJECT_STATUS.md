@@ -562,3 +562,12 @@ e.search(r'(Base|Build)\s*(\d+)-(\d+)')），而歷史快取中每週一皆有 D
 - `CLAUDE.md` 導覽驗證一節的「W01-W52」改為「W01-W53（W53 只在 53 週的 ISO 年出現，如 2026）」，與 `AGENTS.md` 一致（上一輪稽核漏改）。
 - `tp-new-activity-watch` 排程指示步驟 4c 的過時註記修正：`estimator_226.py` 的 `__main__` 自 dca7ba5 起已改為動態取本週週一（可用 `--date` 指定日期），直接執行即可，不再需要「直接執行會用 2026-08-10 舊日期，要用 import 呼叫」的說法。
 - 僅文件與排程指示修正，無功能或預估輸出變動。
+
+## 2026-12-10：綜合結論阿基里斯腱建議加上 MOBO 示範影片連結
+
+- **使用者同意**：在綜合結論第 2 條（阿基里斯腱 3 分鐘足部練習）的建議旁邊，加上 MOBO 示範影片連結。
+- **影片**：MOBO Board 官方 Instagram Reel（@mobo.board，2025-02-16），https://www.instagram.com/reel/DGID7MtR3eG/ ，已用 browser.open 核對內容：單腳站在 MOBO 圓形平衡板上，雙手來回傳遞啞鈴，再進階到拋接、裝水的水瓶、4–5 磅長槓，與文章的「pass around」是同一個動作。
+- **器材差異標示**：影片用的是 MOBO 圓形平衡板，不是文章說的 15 度斜面木板／厚書，連結旁有文字說明，避免誤認。
+- **修改檔案**：`data/processed/weekly_synthesis/2026-W50.json`（第 2 條來源新增一筆 kind="video" 的來源，含 note）；`scripts/weekly_synthesis.py`（新增 `_format_source_html`／`_format_source_md`，video 來源在 HTML 與 MD 都顯示「🎬 示範影片：」標示與 note，缺日期時不再顯示空括號）；中文版 MD 兩份副本 section 五同步；重產 `outputs/index.html`、`outputs/weekly_articles.html` 並同步到 `docs/`。其他結論與文章卡片摘要未動。
+- **驗證**：`node tests/dashboard_navigation.test.cjs` PASS；`node tests/weekly_review_chart.test.cjs` PASS；`python3 -m unittest tests.test_weekly_review tests.test_estimator_splits` 8 tests OK；本機靜態伺服器主頁與文章頁皆 HTTP 200，影片連結在兩頁各出現 1 次、位於阿基里斯腱建議旁邊。
+- **注意**：`data/processed/seen_activities.json` 為 tp-new-activity-watch 排程 19:33 首次執行（建立基線）產生的未追蹤檔，本次提交未納入，由排程自行管理。
