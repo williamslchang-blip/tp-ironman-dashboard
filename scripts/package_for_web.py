@@ -31,11 +31,20 @@ def package_web():
     if (OUTPUTS / "weekly").exists():
         shutil.copytree(OUTPUTS / "weekly", DOCS / "weekly", dirs_exist_ok=True)
 
+    # Predictor assets are hand-maintained in docs/predictor/ (the live copy).
+    # The old Windows source (C:\Users\User\tri-race-predictor\static) does not
+    # exist on Linux, so that branch silently did nothing and outputs/predictor/
+    # went stale (2026-12-09) while docs/predictor/ kept receiving fixes.
+    # Keep the Windows branch for Windows runs; otherwise mirror the live
+    # docs/ copy back to outputs/ so the two never drift again.
     predictor_src = Path(r"C:\Users\User\tri-race-predictor\static")
     if predictor_src.exists():
         shutil.copytree(predictor_src, OUTPUTS / "predictor", dirs_exist_ok=True)
         shutil.copytree(predictor_src, DOCS / "predictor", dirs_exist_ok=True)
         print("Tri Race Predictor copied into:", DOCS / "predictor")
+    elif (DOCS / "predictor").exists():
+        shutil.copytree(DOCS / "predictor", OUTPUTS / "predictor", dirs_exist_ok=True)
+        print("Tri Race Predictor mirrored from docs/ to outputs/:", OUTPUTS / "predictor")
 
     print("Web site successfully packaged into deployment folder:", DOCS)
 

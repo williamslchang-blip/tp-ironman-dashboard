@@ -217,9 +217,9 @@ function drawElevationContour(containerId, profileList, strokeColor, gradId, tot
                     <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.03"/>
                 </linearGradient>
             </defs>
-            <line x1="${padL}" y1="${toY(topGridEle).toFixed(1)}" x2="${width - padR}" y2="${toY(topGridEle).toFixed(1)}" stroke="#CBD5E1" stroke-dasharray="3,3"/>
+            <line x1="${padL}" y1="${toY(topGridEle).toFixed(1)}" x2="${width - padR}" y2="${toY(topGridEle).toFixed(1)}" stroke="#E2E8F0" stroke-dasharray="3,3"/>
             <line x1="${padL}" y1="${toY(midGridEle).toFixed(1)}" x2="${width - padR}" y2="${toY(midGridEle).toFixed(1)}" stroke="#E2E8F0" stroke-dasharray="3,3"/>
-            <line x1="${padL}" y1="${(padT + plotH).toFixed(1)}" x2="${width - padR}" y2="${(padT + plotH).toFixed(1)}" stroke="#94A3B8"/>
+            <line x1="${padL}" y1="${(padT + plotH).toFixed(1)}" x2="${width - padR}" y2="${(padT + plotH).toFixed(1)}" stroke="#64748B"/>
 
             <text x="${padL - 6}" y="${(toY(topGridEle) + 3).toFixed(1)}" fill="#475569" font-size="10" font-weight="600" text-anchor="end">${topGridEle}m</text>
             <text x="${padL - 6}" y="${(toY(midGridEle) + 3).toFixed(1)}" fill="#64748B" font-size="10" text-anchor="end">${midGridEle}m</text>
@@ -437,6 +437,32 @@ function loadDemoScenario(type) {
         document.getElementById('longestRunKm').value = '18';
         document.getElementById('brickFreq').value = 'regular';
     }
+    triggerPrediction();
+}
+
+/**
+ * 套用最新實測數據（2026-12-10，TrainingPeaks 實測錨定）：
+ * 賽道切為 IRONMAN 澎湖 226；游泳 CSS 113 秒/100m、FTP 205W、
+ * 週訓練量 8.8／146.8／16.4 km、最長單車 111km、最長跑步 11.7km、
+ * 跑步配速 301 秒/km（2026-12-03 轉換跑實測 5:01/km）、轉換跑 regular。
+ * 體重 68kg 為既有預設（非實測體重）；半馬 PB 欄留空（無實測半馬成績，不編造）。
+ */
+function loadMeasuredScenario() {
+    clearAllBlocks();
+    // 賽道：澎湖 226（沿用既有 quickFillUrl 機制，含賽道解析與日期 2027-04-11）
+    quickFillUrl('https://www.ironman.com/races/im-penghu/course', '2027-04-11');
+    setBikeMode('ftp');
+    document.getElementById('swimSecPer100m').value = '113';
+    document.getElementById('weightKg').value = '68';
+    document.getElementById('ftpWatts').value = '205';
+    document.getElementById('hmPb').value = '';
+    document.getElementById('runPaceSecPerKm').value = '301';
+    document.getElementById('weeklySwimKm').value = '8.8';
+    document.getElementById('weeklyBikeKm').value = '146.8';
+    document.getElementById('weeklyRunKm').value = '16.4';
+    document.getElementById('longestBikeKm').value = '111';
+    document.getElementById('longestRunKm').value = '11.7';
+    document.getElementById('brickFreq').value = 'regular';
     triggerPrediction();
 }
 
@@ -731,7 +757,7 @@ function renderStep3VisualAnalytics(res) {
 
         const ringPolys = [0.35, 0.68, 1.0].map(scale => {
             const pts = angles.map(a => `${(cx + rMax * scale * Math.cos(a)).toFixed(1)},${(cy + rMax * scale * Math.sin(a)).toFixed(1)}`).join(' ');
-            return `<polygon points="${pts}" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="${scale < 1 ? '2,2' : 'none'}"/>`;
+            return `<polygon points="${pts}" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="${scale < 1 ? '2,2' : 'none'}"/>`;
         }).join('');
 
         const axesLines = angles.map((a, i) => {
@@ -740,7 +766,7 @@ function renderStep3VisualAnalytics(res) {
             const lx = cx + (rMax + 24) * Math.cos(a);
             const ly = cy + (rMax + 18) * Math.sin(a);
             return `
-                <line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#CBD5E1" stroke-width="1"/>
+                <line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#E2E8F0" stroke-width="1"/>
                 <text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" fill="#0F172A" font-size="10.5" font-weight="800" text-anchor="middle">${radar[i].axis} (${radar[i].score})</text>
             `;
         }).join('');
@@ -915,22 +941,22 @@ function renderPlaybookUI(res, course) {
     if (windCompEl) {
         windCompEl.innerHTML = `
             <div class="pb-dark-card">
-                <div class="pb-dark-card-tag" style="color:#FB923C;">HEADWIND · 逆風段法則</div>
+                <div class="pb-dark-card-tag" style="color:#EA580C;">HEADWIND · 逆風段法則</div>
                 <div class="pb-dark-card-title">守功率下限 ${bk.headwind_w} W</div>
                 <div class="pb-dark-card-body">當日預報 ${course.wind_dir} ${course.wind_speed_kmh} km/h。逆風時速度變慢是正常的，接受時速下降、維持低風阻姿勢，切勿硬踩追速度。</div>
             </div>
             <div class="pb-dark-card">
-                <div class="pb-dark-card-tag" style="color:#FB923C;">TAILWIND · 順風與下坡</div>
+                <div class="pb-dark-card-tag" style="color:#EA580C;">TAILWIND · 順風與下坡</div>
                 <div class="pb-dark-card-title">趁順風吃喝補給、不超瓦</div>
                 <div class="pb-dark-card-body">順風時維持目標功率即可免費獲得高速，這是穩定喝水、吃能量膠與放鬆肩頸的最佳時機。</div>
             </div>
             <div class="pb-dark-card">
-                <div class="pb-dark-card-tag" style="color:#F87171;">CROSSWIND · 強側風與陣風</div>
+                <div class="pb-dark-card-tag" style="color:#DC2626;">CROSSWIND · 強側風與陣風</div>
                 <div class="pb-dark-card-title">控車優先 (當日陣風 ${course.wind_gust_kmh} km/h)</div>
                 <div class="pb-dark-card-body">通過空曠海岸或涵洞缺口時，若車頭晃動立刻改握彎把/牛角把，不強躺休息把，並拉開與前車距離。</div>
             </div>
             <div class="pb-dark-card">
-                <div class="pb-dark-card-tag" style="color:#38BDF8;">BIKE COMPUTER · 車錶設定建議</div>
+                <div class="pb-dark-card-tag" style="color:#0284C7;">BIKE COMPUTER · 車錶設定建議</div>
                 <div class="pb-dark-card-title">主畫面欄位與手動分圈</div>
                 <div class="pb-dark-card-body">
                     • <strong>顯示欄位</strong>：${bk.computer_setup.fields}<br>
@@ -956,22 +982,22 @@ function renderPlaybookUI(res, course) {
     if (rnRulesEl) {
         rnRulesEl.innerHTML = `
             <div class="pb-metric-card">
-                <div class="m-tag" style="color:#2DD4BF;">UPHILL · 上坡段</div>
+                <div class="m-tag" style="color:#0D9488;">UPHILL · 上坡段</div>
                 <div class="m-big" style="font-size:1.35rem;">縮短步幅、保步頻</div>
                 <div class="m-desc">不硬追平路配速；看呼吸與心率，每公里允許比平路慢 20–35 秒。</div>
             </div>
             <div class="pb-metric-card">
-                <div class="m-tag" style="color:#2DD4BF;">DOWNHILL · 下坡段</div>
+                <div class="m-tag" style="color:#0D9488;">DOWNHILL · 下坡段</div>
                 <div class="m-big" style="font-size:1.35rem;">不跨大步煞車</div>
                 <div class="m-desc">重心微微前傾、落地點在身體正下方，保護股四頭肌不被離心收縮打爆。</div>
             </div>
             <div class="pb-metric-card">
-                <div class="m-tag" style="color:#2DD4BF;">FLAT · 平路巡航段</div>
+                <div class="m-tag" style="color:#0D9488;">FLAT · 平路巡航段</div>
                 <div class="m-big" style="font-size:1.35rem;">鎖定 ${rn.flat_base_pace}/km</div>
                 <div class="m-desc">進入穩定巡航配速，每過一個補給站就喝水並用冰水/海綿降溫。</div>
             </div>
             <div class="pb-metric-card">
-                <div class="m-tag" style="color:#2DD4BF;">FINAL · 最後衝刺段</div>
+                <div class="m-tag" style="color:#0D9488;">FINAL · 最後衝刺段</div>
                 <div class="m-big" style="font-size:1.35rem;">有餘裕再漸進加速</div>
                 <div class="m-desc">地形校準預估路跑總時間 <strong>${rn.terrain_est_time}</strong>。最後 3 km 視體感決定巡航或加速。</div>
             </div>
@@ -992,22 +1018,22 @@ function renderPlaybookUI(res, course) {
     if (flTopEl) {
         flTopEl.innerHTML = `
             <div class="pb-metric-card">
-                <div class="m-tag" style="color:#FBBF24;">BIKE CARBS · 騎車碳水</div>
+                <div class="m-tag" style="color:#B45309;">BIKE CARBS · 騎車碳水</div>
                 <div class="m-big">${fl.bike_carbs_rate} <span style="font-size:1rem;">g/hr</span></div>
                 <div class="m-desc">單車段總目標約 ${fl.bike_total_g} g（${fl.bike_summary}）。</div>
             </div>
             <div class="pb-metric-card">
-                <div class="m-tag" style="color:#FBBF24;">RUN CARBS · 跑步碳水</div>
+                <div class="m-tag" style="color:#B45309;">RUN CARBS · 跑步碳水</div>
                 <div class="m-big">${fl.run_carbs_rate} <span style="font-size:1rem;">g/hr</span></div>
                 <div class="m-desc">路跑段總目標約 ${fl.run_total_g} g（${fl.run_summary}）。</div>
             </div>
             <div class="pb-metric-card">
-                <div class="m-tag" style="color:#38BDF8;">HYDRATION · 氣象補水</div>
+                <div class="m-tag" style="color:#0284C7;">HYDRATION · 氣象補水</div>
                 <div class="m-big">${fl.water_ml_hr} <span style="font-size:1rem;">ml/hr</span></div>
                 <div class="m-desc">依當日 ${course.temp_c}°C 計算：單車約需 ${fl.total_bike_water_ml} ml、路跑約需 ${fl.total_run_water_ml} ml。</div>
             </div>
             <div class="pb-metric-card">
-                <div class="m-tag" style="color:#34D399;">SODIUM · 防抽筋補鈉</div>
+                <div class="m-tag" style="color:#059669;">SODIUM · 防抽筋補鈉</div>
                 <div class="m-big">${fl.sodium_mg_hr} <span style="font-size:1rem;">mg/hr</span></div>
                 <div class="m-desc">能量膠務必配白開水吞服，避免與高濃度運動飲料同口喝造成胃脹氣。</div>
             </div>
@@ -1019,13 +1045,13 @@ function renderPlaybookUI(res, course) {
         const rows = fl.ledger.map(item => `
             <div class="fuel-ledger-row">
                 <span>${item.item}</span>
-                <strong style="color:#FBBF24;">${item.grams}</strong>
+                <strong style="color:#B45309;">${item.grams}</strong>
             </div>
         `).join('');
         ledgerEl.innerHTML = rows + `
-            <div class="fuel-ledger-row" style="border-color:#F59E0B; background:#1E293B; margin-top:12px;">
+            <div class="fuel-ledger-row" style="border-color:#F59E0B; background:#FFF7ED; margin-top:12px;">
                 <span><strong>總準備碳水量 / 賽事建議目標需求</strong></span>
-                <strong style="color:#34D399; font-size:1rem;">準備 ${fl.total_carried_g} g / 目標 ${fl.total_required_g} g</strong>
+                <strong style="color:#059669; font-size:1rem;">準備 ${fl.total_carried_g} g / 目標 ${fl.total_required_g} g</strong>
             </div>
         `;
     }
@@ -1045,7 +1071,7 @@ function renderPlaybookUI(res, course) {
         runSchedEl.innerHTML = fl.run_schedule.map(s => `
             <div class="fuel-pill">
                 <div class="fp-time">開跑 ${s.time}</div>
-                <div class="fp-val" style="color:#2DD4BF;">${s.carbs_g}</div>
+                <div class="fp-val" style="color:#0D9488;">${s.carbs_g}</div>
             </div>
         `).join('');
     }
@@ -1090,7 +1116,7 @@ function renderBikeInteractiveSegment(bk, course) {
         course.bike_km || 90,
         cur.start_km,
         cur.end_km,
-        '#FB923C',
+        '#EA580C',
         'pbBikeDarkGrad'
     );
 
@@ -1104,14 +1130,14 @@ function renderBikeInteractiveSegment(bk, course) {
         detailEl.innerHTML = `
             <div>
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                    <span style="font-size:0.75rem; font-weight:800; color:#FB923C;">SEGMENT ${activeBikeSegIdx + 1} · ${cur.range_label} KM</span>
-                    <span style="font-size:0.75rem; background:#1E293B; color:#FDBA74; padding:2px 8px; border-radius:99px;">${cur.if_range}</span>
+                    <span style="font-size:0.75rem; font-weight:800; color:#EA580C;">SEGMENT ${activeBikeSegIdx + 1} · ${cur.range_label} KM</span>
+                    <span style="font-size:0.75rem; background:#FFEDD5; color:#9A3412; padding:2px 8px; border-radius:99px;">${cur.if_range}</span>
                 </div>
-                <div style="font-size:1.3rem; font-weight:800; color:#FFFFFF; margin-bottom:10px;">${cur.title}</div>
+                <div style="font-size:1.3rem; font-weight:800; color:#0F172A; margin-bottom:10px;">${cur.title}</div>
                 <div class="seg-stats-row">
                     <div class="seg-stat-mini">
                         <div class="sm-lbl">平路目標功率</div>
-                        <div class="sm-val" style="color:#FB923C;">${cur.flat_watts} W</div>
+                        <div class="sm-val" style="color:#EA580C;">${cur.flat_watts} W</div>
                     </div>
                     <div class="seg-stat-mini">
                         <div class="sm-lbl">佔目標 NP 比例</div>
@@ -1119,7 +1145,7 @@ function renderBikeInteractiveSegment(bk, course) {
                     </div>
                     <div class="seg-stat-mini">
                         <div class="sm-lbl">短坡/爬坡上限</div>
-                        <div class="sm-val" style="color:#F87171;">≤ ${cur.climb_cap_w} W</div>
+                        <div class="sm-val" style="color:#DC2626;">≤ ${cur.climb_cap_w} W</div>
                     </div>
                 </div>
             </div>
@@ -1137,7 +1163,7 @@ function renderBikeInteractiveSegment(bk, course) {
                     <div class="ic-txt">${cur.aid_station}</div>
                 </div>
                 <div class="seg-info-cell" style="border-color:#7F1D1D;">
-                    <div class="ic-lbl" style="color:#FCA5A5;">⚠️ 本段常見失誤</div>
+                    <div class="ic-lbl" style="color:#B91C1C;">⚠️ 本段常見失誤</div>
                     <div class="ic-txt">${cur.common_mistake}</div>
                 </div>
             </div>
@@ -1174,7 +1200,7 @@ function renderRunInteractiveSegment(rn, course) {
         course.run_km || 21.1,
         cur.start_km,
         cur.end_km,
-        '#2DD4BF',
+        '#0D9488',
         'pbRunDarkGrad'
     );
 
@@ -1188,14 +1214,14 @@ function renderRunInteractiveSegment(rn, course) {
         detailEl.innerHTML = `
             <div>
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                    <span style="font-size:0.75rem; font-weight:800; color:#2DD4BF;">RUN SEGMENT ${activeRunSegIdx + 1} · ${cur.range_label} KM</span>
-                    <span style="font-size:0.75rem; background:#1E293B; color:#5EEAD4; padding:2px 8px; border-radius:99px;">${cur.tag}</span>
+                    <span style="font-size:0.75rem; font-weight:800; color:#0D9488;">RUN SEGMENT ${activeRunSegIdx + 1} · ${cur.range_label} KM</span>
+                    <span style="font-size:0.75rem; background:#CCFBF1; color:#0F766E; padding:2px 8px; border-radius:99px;">${cur.tag}</span>
                 </div>
-                <div style="font-size:1.3rem; font-weight:800; color:#FFFFFF; margin-bottom:10px;">${cur.title}</div>
+                <div style="font-size:1.3rem; font-weight:800; color:#0F172A; margin-bottom:10px;">${cur.title}</div>
                 <div class="seg-stats-row">
                     <div class="seg-stat-mini" style="grid-column: span 2;">
                         <div class="sm-lbl">建議配速 / km (${cur.offset_note})</div>
-                        <div class="sm-val" style="color:#2DD4BF;">${cur.pace_range} <span style="font-size:0.8rem;">/km</span></div>
+                        <div class="sm-val" style="color:#0D9488;">${cur.pace_range} <span style="font-size:0.8rem;">/km</span></div>
                     </div>
                     <div class="seg-stat-mini">
                         <div class="sm-lbl">預估本段時間</div>
@@ -1217,7 +1243,7 @@ function renderRunInteractiveSegment(rn, course) {
                     <div class="ic-txt">${cur.aid_station}</div>
                 </div>
                 <div class="seg-info-cell" style="border-color:#7F1D1D;">
-                    <div class="ic-lbl" style="color:#FCA5A5;">⚠️ 本段常見失誤</div>
+                    <div class="ic-lbl" style="color:#B91C1C;">⚠️ 本段常見失誤</div>
                     <div class="ic-txt">${cur.common_mistake}</div>
                 </div>
             </div>
@@ -1260,7 +1286,7 @@ function drawDarkPlaybookElevation(containerId, profileList, totalKm, hlStartKm,
         markersHtml += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${inRange ? 4.5 : 3}" fill="${inRange ? themeColor : '#64748B'}" stroke="#0B1120" stroke-width="1.5"/>`;
         if (p.marker && (cx - lastX >= 42 || inRange)) {
             lastX = cx;
-            markersHtml += `<text x="${cx.toFixed(1)}" y="${Math.max(14, cy - 8).toFixed(1)}" fill="${inRange ? '#FFFFFF' : '#94A3B8'}" font-size="10" font-weight="700" text-anchor="middle">${p.marker}</text>`;
+            markersHtml += `<text x="${cx.toFixed(1)}" y="${Math.max(14, cy - 8).toFixed(1)}" fill="${inRange ? '#0F172A' : '#64748B'}" font-size="10" font-weight="700" text-anchor="middle">${p.marker}</text>`;
         }
     });
 
@@ -1273,7 +1299,7 @@ function drawDarkPlaybookElevation(containerId, profileList, totalKm, hlStartKm,
                 </linearGradient>
             </defs>
             <line x1="${padL}" y1="${toY(rawPeakEle).toFixed(1)}" x2="${width - padR}" y2="${toY(rawPeakEle).toFixed(1)}" stroke="#1E293B" stroke-dasharray="3,3"/>
-            <line x1="${padL}" y1="${(padT + plotH).toFixed(1)}" x2="${width - padR}" y2="${(padT + plotH).toFixed(1)}" stroke="#334155"/>
+            <line x1="${padL}" y1="${(padT + plotH).toFixed(1)}" x2="${width - padR}" y2="${(padT + plotH).toFixed(1)}" stroke="#CBD5E1"/>
 
             <!-- 高亮選取分段背景帶 -->
             <rect x="${hlX1.toFixed(1)}" y="${padT - 8}" width="${hlW.toFixed(1)}" height="${plotH + 8}" fill="${themeColor}" fill-opacity="0.18" stroke="${themeColor}" stroke-opacity="0.6" stroke-width="1" rx="6"/>
@@ -1282,11 +1308,11 @@ function drawDarkPlaybookElevation(containerId, profileList, totalKm, hlStartKm,
             <polyline fill="none" stroke="${themeColor}" stroke-width="2.5" points="${polyPts}"/>
             ${markersHtml}
 
-            <text x="${padL - 6}" y="${(toY(rawPeakEle) + 3).toFixed(1)}" fill="#94A3B8" font-size="9.5" text-anchor="end">${Math.round(rawPeakEle)}m</text>
+            <text x="${padL - 6}" y="${(toY(rawPeakEle) + 3).toFixed(1)}" fill="#64748B" font-size="9.5" text-anchor="end">${Math.round(rawPeakEle)}m</text>
             <text x="${padL - 6}" y="${(padT + plotH + 3).toFixed(1)}" fill="#64748B" font-size="9.5" text-anchor="end">0m</text>
-            <text x="${padL}" y="${height - 6}" fill="#94A3B8" font-size="10" text-anchor="start">0 km</text>
+            <text x="${padL}" y="${height - 6}" fill="#64748B" font-size="10" text-anchor="start">0 km</text>
             <text x="${((hlX1 + hlX2) / 2).toFixed(1)}" y="${height - 6}" fill="${themeColor}" font-size="10.5" font-weight="800" text-anchor="middle">▲ ${hlStartKm}–${hlEndKm} km</text>
-            <text x="${width - padR}" y="${height - 6}" fill="#94A3B8" font-size="10" text-anchor="end">${maxKm} km</text>
+            <text x="${width - padR}" y="${height - 6}" fill="#64748B" font-size="10" text-anchor="end">${maxKm} km</text>
         </svg>
     `;
 }
@@ -1306,7 +1332,7 @@ function renderRaceRisksModule(risks) {
     if (gridEl) {
         gridEl.innerHTML = risks.map((r, i) => `
             <button type="button" class="seg-btn ${i === activeRiskIdx ? 'active' : ''}" onclick="selectRaceRisk(${i})">
-                <div style="font-size:0.72rem; color:${i === activeRiskIdx ? '#FFF' : '#F87171'}; font-weight:800;">RISK ${r.id}</div>
+                <div style="font-size:0.72rem; color:${i === activeRiskIdx ? '#FFF' : '#DC2626'}; font-weight:800;">RISK ${r.id}</div>
                 <div class="s-km" style="font-size:0.9rem; margin-top:2px;">${r.title}</div>
             </button>
         `).join('');
@@ -1316,7 +1342,7 @@ function renderRaceRisksModule(risks) {
     const boardEl = document.getElementById('pbRiskDetailBoard');
     if (boardEl) {
         boardEl.innerHTML = `
-            <div class="pb-dark-card-tag" style="color:#F87171;">RISK ${cur.id} · 實戰危機處理 SOP</div>
+            <div class="pb-dark-card-tag" style="color:#DC2626;">RISK ${cur.id} · 實戰危機處理 SOP</div>
             <div class="pb-dark-card-title" style="font-size:1.3rem; margin-bottom:14px;">${cur.title}</div>
             <div class="risk-four-boxes">
                 <div class="risk-box-card">
@@ -1332,7 +1358,7 @@ function renderRaceRisksModule(risks) {
                     <ul>${cur.respond.map(x => `<li>${x}</li>`).join('')}</ul>
                 </div>
                 <div class="risk-box-card stop-alert">
-                    <h5 style="color:#FCA5A5;">🛑 4. 什麼情況該立即停止 (When to Stop)</h5>
+                    <h5 style="color:#B91C1C;">🛑 4. 什麼情況該立即停止 (When to Stop)</h5>
                     <ul>${cur.stop_when.map(x => `<li>${x}</li>`).join('')}</ul>
                 </div>
             </div>
@@ -1361,7 +1387,7 @@ function renderRaceSummaryAndLineCard(res, course) {
                 </div>
             </div>
             <div class="pb-dark-card">
-                <div class="pb-dark-card-tag" style="color:#FB923C;">BIKE · 單車功率摘要</div>
+                <div class="pb-dark-card-tag" style="color:#EA580C;">BIKE · 單車功率摘要</div>
                 <div class="pb-dark-card-title">目標 ${neu.splits.bike} (NP ${bk.target_np_w}W / IF ${bk.target_if})</div>
                 <div class="pb-dark-card-body">
                     • 基準 FTP ${bk.ftp_w}W，預估 AP ${bk.est_ap_w}W<br>
@@ -1370,7 +1396,7 @@ function renderRaceSummaryAndLineCard(res, course) {
                 </div>
             </div>
             <div class="pb-dark-card">
-                <div class="pb-dark-card-tag" style="color:#2DD4BF;">RUN & FUEL · 路跑與補給摘要</div>
+                <div class="pb-dark-card-tag" style="color:#0D9488;">RUN & FUEL · 路跑與補給摘要</div>
                 <div class="pb-dark-card-title">目標 ${neu.splits.run} (平路 ${rn.flat_base_pace}/km)</div>
                 <div class="pb-dark-card-body">
                     • 前 2 km 保守起跑 (${rn.segments[0]?.pace_range}/km)<br>
@@ -1416,22 +1442,22 @@ function renderRaceSummaryAndLineCard(res, course) {
     if (stickerEl) {
         const segRows = bk.segments.map((s, idx) => `
             <tr>
-                <td style="color:#FBBF24;">${s.range_label}k</td>
+                <td style="color:#B45309;">${s.range_label}k</td>
                 <td>${s.title}</td>
-                <td style="color:#38BDF8;">${s.flat_watts}W</td>
-                <td style="color:#F87171;">≤${s.climb_cap_w}W</td>
-                <td style="color:#34D399; font-size:0.74rem;">${idx % 2 === 1 ? '🍌 膠+水' : '💧 飲水+鈉'}</td>
+                <td style="color:#0284C7;">${s.flat_watts}W</td>
+                <td style="color:#DC2626;">≤${s.climb_cap_w}W</td>
+                <td style="color:#059669; font-size:0.74rem;">${idx % 2 === 1 ? '🍌 膠+水' : '💧 飲水+鈉'}</td>
             </tr>
         `).join('');
         stickerEl.innerHTML = `
             <div class="toptube-header">
                 <div>
-                    <div style="font-size:0.86rem; font-weight:800; color:#FBBF24;">🚴 ${course.name} 上管戰術貼紙</div>
-                    <div style="font-size:0.72rem; color:#94A3B8;">目標 NP ${bk.target_np_w}W (IF ${bk.target_if}) ｜ 逆風守 ${bk.headwind_w}W</div>
+                    <div style="font-size:0.86rem; font-weight:800; color:#B45309;">🚴 ${course.name} 上管戰術貼紙</div>
+                    <div style="font-size:0.72rem; color:#64748B;">目標 NP ${bk.target_np_w}W (IF ${bk.target_if}) ｜ 逆風守 ${bk.headwind_w}W</div>
                 </div>
                 <div style="text-align:right; font-size:0.74rem; color:#E2E8F0; font-weight:700;">
                     <div>預估騎乘 ${neu.splits.bike}</div>
-                    <div style="color:#34D399;">每30分 ${Math.round(fl.bike_carbs_rate / 2)}g碳水 / 每小時 ${fl.water_ml_hr}ml水</div>
+                    <div style="color:#059669;">每30分 ${Math.round(fl.bike_carbs_rate / 2)}g碳水 / 每小時 ${fl.water_ml_hr}ml水</div>
                 </div>
             </div>
             <table class="toptube-table">
@@ -1446,7 +1472,7 @@ function renderRaceSummaryAndLineCard(res, course) {
                 </thead>
                 <tbody>${segRows}</tbody>
             </table>
-            <div style="margin-top:8px; padding-top:6px; border-top:1px dashed #334155; display:flex; justify-content:space-between; font-size:0.74rem; color:#CBD5E1;">
+            <div style="margin-top:8px; padding-top:6px; border-top:1px dashed #E2E8F0; display:flex; justify-content:space-between; font-size:0.74rem; color:#475569;">
                 <span>🏃 下車前2k配速：<strong>${rn.segments[0]?.pace_range}/km</strong></span>
                 <span>🎯 平路巡航：<strong>${rn.flat_base_pace}/km</strong></span>
                 <span>🏁 目標總時：<strong>${neu.mid}</strong></span>

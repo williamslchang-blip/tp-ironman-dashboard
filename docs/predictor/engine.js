@@ -18,6 +18,7 @@ const KNOWN_COURSE_TEMPLATES = {
     "bike_elevation_m": 641,
     "run_elevation_m": 342,
     "run_max_alt_m": 210,
+    "data_note": "2026-12-10 稽核（ironman.com/races/im703-kenting/course）：路線文字與官方 2026 賽道相符（小灣 M 形游泳、rolling start、出水經涵洞；單車台 26＋屏 153 折返；跑步 Ye Lin Villa 與 Howard Beach Resort 間 2 圈）。爬升官方未公布，模板 641m／342m 沿用既有數值；第三方估算單車 315–506m、跑步 242–339m，待選手手冊／賽道圖確認。",
     "lat": 21.9405,
     "lon": 120.806,
     "water_type": "ocean_swell",
@@ -445,6 +446,7 @@ const KNOWN_COURSE_TEMPLATES = {
     "bike_elevation_m": 820,
     "run_elevation_m": 160,
     "run_max_alt_m": 28,
+    "data_note": "2026-12-10 稽核（ironman.com/races/im-penghu/course）：日期 2027-04-11 確認；游泳 Ocean、單車 Rolling、跑步 Flat；歷史高溫 2026 年 29°C；平均水溫官方欄位空白（24°C 為 2025 年實測值）；游泳 2 圈、上岸再下水經 IRONMAN Taiwan 官方 FB 確認。單車總爬升官方未公布，模板 820m 為既有賽道圖估算；第三方量測 1,128–1,251m 不一致，待官方賽道圖確認。",
     "lat": 23.571,
     "lon": 119.563,
     "water_type": "ocean_calm",
@@ -588,6 +590,7 @@ const KNOWN_COURSE_TEMPLATES = {
     "bike_elevation_m": 480,
     "run_elevation_m": 95,
     "run_max_alt_m": 42,
+    "data_note": "2026-12-10 稽核（challenge-taiwan.com 官方簡章，經搜尋快取；官網當下無法開啟）：2027-04-24（226／113）、04-25（51.5）；距離 226（3.8/180/42.2）、113（1.9/90/21.1）、51.5（1.5/40/10）確認；游泳活水湖逆時針繞湖。單車／跑步總爬升官方未公布，模板 480m／95m 沿用既有數值；第三方估算 113 單車 451–773m、226 單車 911–1,546m，待官方賽道圖確認。",
     "lat": 22.761,
     "lon": 121.157,
     "water_type": "calm_lake",
@@ -717,21 +720,22 @@ const KNOWN_COURSE_TEMPLATES = {
   },
   "langkawi": {
     "course_id": "langkawi_226",
-    "name": "IRONMAN Malaysia Langkawi 馬來西亞蘭卡威 (226km)",
+    "name": "IRONMAN Malaysia Langkawi 馬來西亞蘭卡威 (226km，2026 新路線）",
     "distance_type": "226",
     "swim_km": 3.8,
     "bike_km": 180.0,
     "run_km": 42.2,
-    "bike_elevation_m": 1500,
+    "bike_elevation_m": 1761,
     "run_elevation_m": 140,
     "run_max_alt_m": 165,
     "lat": 6.35,
     "lon": 99.73,
     "water_type": "ocean_calm",
-    "water_label": "溫暖平靜海灣（Pantai Kok 雙圈，水溫 29°C 禁防寒衣）",
+    "water_label": "溫暖平靜海灣（Pantai Tengah 新游泳路線，2026 年起）",
     "wetsuit_legal": false,
     "t1_base_mins": 6.0,
     "t2_base_mins": 5.5,
+    "data_note": "2026-12-10 稽核：2026 路線已重新設計（Pantai Tengah → Teluk Baru → Jalan Bukit Malut），不再經過 Datai 與 The Gullet；游泳新路線起點在 Holiday Villa Resort 附近水域（Pantai Tengah）。單車總爬升約 1,761m（2026-11-11 賽事總監說法，Malay Mail／NST 報導；官方賽道頁寫 969m，疑為誤植 70.3 組數字，待官方更正後再定稿）；2027 比賽日 2027-11-20（官方主頁）。等高線 profile 與戰術分段仍為 2026 年前舊路線形狀，2026 新路線剖面待官方賽道圖確認。來源：ironman.com/races/im-malaysia、ironman.com/races/im-malaysia/course、malaymail.com（2026-11-11）。",
     "bike_profile": [
       {
         "km": 0,
@@ -835,11 +839,12 @@ const KNOWN_COURSE_TEMPLATES = {
       }
     ],
     "course_details": {
-      "swim_summary": "Pantai Kok 海灣 3.8km 兩圈制，水溫 29°C 禁止防寒衣。",
-      "bike_summary": "180km 總爬升 1,500m，兩度翻越 Datai 與 The Gullet 陡坡，伴隨 34°C 高溫高濕。",
-      "run_summary": "MIEC 冷氣房出發繞行機場跑道與珍南海灘 2.5 圈，機場段無遮蔭。",
+      "swim_summary": "Pantai Tengah 新游泳路線（2026 年起，起點 Holiday Villa Resort 附近水域），3.8km。",
+      "bike_summary": "180km（總爬升約 1,761m，賽事總監說法）：2026 新路線 Pantai Tengah → Teluk Baru → Jalan Bukit Malut，不再經過 Datai 與 The Gullet，伴隨 34°C 高溫高濕。",
+      "run_summary": "路跑 42.2km（2 圈）：經機場跑道旁與 Cenang 海灘，終點 Pelangi Beach Resort。",
       "key_warnings": [
-        "⚠️ 【The Gullet 陡坡齒比】：務必使用 32T/34T 輕齒比並守住功率上限。",
+        "⚠️ 【2026 路線已改】：單車改走 Pantai Tengah → Teluk Baru → Bukit Malut 新路線，不再經過 Datai；下方等高線圖與戰術分段仍為舊路線形狀，待官方賽道圖確認後更新。",
+        "⚠️ 【新路線爬坡齒比】：新路線爬坡更陡（總爬升約 1,761m），務必使用 32T/34T 輕齒比並守住功率上限。",
         "⚠️ 【極端高溫補鈉】：每小時流汗量極大，每站抓冰塊降溫並補充 800–1000mg 鈉。"
       ]
     }
@@ -997,6 +1002,18 @@ async function fetchRaceDayWeatherClient(lat, lon, raceDateStr) {
     }
 }
 
+// 將 113 剖面複製為第二組（2026-12-10：CT 226 經查為 113 兩圈，見 analyzeCourseClient 註解）。
+// firstEndLabel：第一組終點改寫的標籤；labelMap：第二組標籤的文字對應（如跑步 圈1→圈3）。
+// 第一組終點改為折返標示（marker 清空）；第二組起點（與第一組終點同里程）不重複列入，
+// 第二組其餘點位保留原 marker（同站點第二圈仍會經過），終點保留 T2／🏁 標記。
+function duplicateLapProfile(profile, lapKm, firstEndLabel, labelMap) {
+    const remap = (s) => (labelMap || []).reduce((t, [a, b]) => t.split(a).join(b), s);
+    const firstLap = profile.slice(0, -1);
+    const last = profile[profile.length - 1];
+    const secondLap = profile.slice(1).map(p => ({ ...p, km: Number((p.km + lapKm).toFixed(1)), label: remap(p.label) }));
+    return [...firstLap, { ...last, label: firstEndLabel, marker: "" }, ...secondLap];
+}
+
 async function analyzeCourseClient(url, raceDateStr) {
     const urlLower = (url || "").toLowerCase();
     let matched = null;
@@ -1011,22 +1028,36 @@ async function analyzeCourseClient(url, raceDateStr) {
         matched = JSON.parse(JSON.stringify(KNOWN_COURSE_TEMPLATES.challenge_taiwan));
         if (urlLower.includes("226") && !urlLower.includes("113")) {
             matched.distance_type = "226";
-            // 等高線 profile 仍為 113 賽道版本（226 是否為 113 兩圈未經查證，不編造數據）；
-            // 距離與爬升總數已改為 226（950m／180m），以總數為準。
-            matched.name = "Challenge Taiwan / 台東 226km 超級鐵人賽（等高線為 113 賽道估計值）";
+            // 2026-12-10 稽核：226 為 113 兩圈（賽事心得 travelledtriathlete.com、livebib.com；
+            // triathlonatlas 226／113 爬升 1,546／773m 恰為兩倍）。官方簡章未公布爬升數字，
+            // 第三方估算 226 單車 911–1,546m、113 單車 451–773m，故總爬升以 113 模板數值
+            // 兩倍計（960m／190m），等高線以 113 剖面複製兩圈，待官方賽道圖確認後再定稿。
+            matched.name = "Challenge Taiwan / 台東 226km 超級鐵人賽（單車／跑步為 113 兩圈）";
             matched.swim_km = 3.8;
             matched.bike_km = 180.0;
             matched.run_km = 42.2;
-            matched.bike_elevation_m = 950;
-            matched.run_elevation_m = 180;
+            matched.bike_elevation_m = 960;
+            matched.run_elevation_m = 190;
+            matched.bike_profile = duplicateLapProfile(KNOWN_COURSE_TEMPLATES.challenge_taiwan.bike_profile, 90, "活水湖折返（第一圈結束）");
+            matched.run_profile = duplicateLapProfile(KNOWN_COURSE_TEMPLATES.challenge_taiwan.run_profile, 21.1, "半程點（第三圈起點）", [["圈1", "圈3"], ["圈2", "圈4"], ["Lap 1", "Lap 3"], ["Lap 2", "Lap 4"]]);
         } else if (urlLower.includes("51.5") || urlLower.includes("515")) {
             matched.distance_type = "515";
-            matched.name = "台東 51.5km 標準距離鐵人三項賽";
+            matched.name = "台東 51.5km 標準距離鐵人三項賽（等高線為 113 前段估計值）";
             matched.swim_km = 1.5;
             matched.bike_km = 40.0;
             matched.run_km = 10.0;
             matched.bike_elevation_m = 210;
             matched.run_elevation_m = 45;
+            // 2026-12-10：51.5 單車／跑步剖面取 113 前 40km／前 10km 估計（折返點未經官方確認，
+            // 終點高程沿用前一點數值）；總爬升 210m／45m 為按 113 數值比例推算，官方未公布，待確認。
+            matched.bike_profile = [
+                ...KNOWN_COURSE_TEMPLATES.challenge_taiwan.bike_profile.filter(p => p.km <= 40),
+                { km: 40.0, ele: 32, grade: 0.0, label: "T2 轉換區（估計）", marker: "T2" }
+            ];
+            matched.run_profile = [
+                ...KNOWN_COURSE_TEMPLATES.challenge_taiwan.run_profile.filter(p => p.km <= 10),
+                { km: 10.0, ele: 15, grade: 0.0, label: "終點（估計）", marker: "🏁" }
+            ];
         }
     }
 
@@ -1146,7 +1177,7 @@ function aiSegmentBikeCourseClient(course, bikeKm, windDir, windSpeedKmh, climbC
     // 4. IRONMAN 蘭卡威 226 (180km, 5段)
     if (cid === "langkawi_226") {
         return {
-            rationale: "AI 依蘭卡威 226『兩圈制雨林陡坡（兩度翻越 Datai 與 The Gullet 8% 魔王坡）＋ Kuah 平緩折返區 ＋ 34°C 高溫』地形，將 180km 智慧切割為 5 段，重點隔離兩次魔王陡坡功率紅線與中段補水區。",
+            rationale: "2026 年路線已重新設計（Pantai Tengah → Teluk Baru → Jalan Bukit Malut，總爬升約 1,761m），以下 5 段仍沿用舊路線 Datai／The Gullet 形狀，待官方新路線剖面確認後更新；高溫補鈉與爬坡配瓦原則仍適用。舊路線結構：兩圈制雨林陡坡（兩度翻越 Datai 與 The Gullet 8% 魔王坡）＋ Kuah 平緩折返區 ＋ 34°C 高溫。",
             segs: [
                 { range_label: "0–18", start_km: 0, end_km: 18, title: "Pantai Kok 出發與 Datai 雨林首坡", np_pct_range: [0.88, 0.95], terrain: "由 Pantai Kok T1 出發進入 Datai 雨林爬坡段（海拔升至 95m，坡度約 5.5%）。", tactics: "前 18 km 趁清晨氣溫尚未飆高，以輕齒比順暢爬完 Datai 雨林坡，下坡注意路面猴子與濕滑彎道。", aid_station: "B1 Datai 站 (18 km)", common_mistake: "在第一段 Datai 雨林坡就抽車飆瓦，提早消耗核心肝醣。" },
                 { range_label: "18–50", start_km: 18, end_km: 50, title: "第一圈魔王坡：The Gullet 攻頂與丘陵", np_pct_range: [0.95, 1.03], terrain: "挑戰著名的 The Gullet 魔王陡坡（32 km 處海拔 165m，最大坡度 8%+）與 Tengkorak 連續起伏丘陵。", tactics: `換上最輕齒比 (32T/34T)，爬坡嚴格把瓦數壓在 ${climbCapW} W 附近，寧可慢速高踏頻也絕不硬踩鎖死大腿。`, aid_station: "B2 The Gullet 站 (32 km) ｜ B3 Tengkorak 站 (50 km)", common_mistake: "齒比太重在 The Gullet 陡坡硬頂超過 120% FTP，燒光雙腿。" },
@@ -1240,7 +1271,7 @@ function aiSegmentRunCourseClient(course, runKm) {
     // 4. IRONMAN 蘭卡威 226 (42.2km, 5段)
     if (cid === "langkawi_226") {
         return {
-            rationale: "AI 依蘭卡威全馬『MIEC 冷氣館出發 ＋ 機場外圍無遮蔭暴曬段與珍南海灘 2.5 圈』熱帶結構，將 42.2km 智慧切割為 5 段，特別針對冷氣房溫差轉換與兩次機場暴曬熱浪區制定降溫配速。",
+            rationale: "2026 年路跑改為 42.2km 2 圈（機場跑道旁與 Cenang 海灘，終點 Pelangi Beach Resort）；以下 5 段仍沿用舊路線 MIEC 冷氣館出發／2.5 圈形狀，待官方新路線確認後更新；機場暴曬抗熱與冰水降溫原則仍適用。",
             segs: [
                 { range_label: "0–3", start_km: 0.0, end_km: 3.0, title: "出 MIEC 冷氣館溫差適應起跑", tag: "溫差轉換 · 3.0 km", pace_offset_sec: [12, 20], terrain: "由 MIEC 冷氣展覽館 T2 跑出戶外 33–34°C 熱帶高溫環境。", intensity: "比目標配速慢 15 秒/km，給心血管與排汗系統 15 分鐘適應冷氣房到酷熱戶外的劇烈溫差。", form_tip: "極小步幅、高步頻慢跑，切勿在剛出冷氣房覺得涼爽時衝刺。", aid_station: "出館第一站立刻拿冰水淋濕帽子與三鐵衣。", common_mistake: "在冷氣館換裝後覺得身體很涼，前 3 km 衝太快導致一進機場跑道瞬間熱衰竭。" },
                 { range_label: "3–14", start_km: 3.0, end_km: 14.0, title: "第一圈：機場跑道外圍暴曬與珍南海灘", tag: "Lap 1 抗熱巡航 · 11.0 km", pace_offset_sec: [0, 10], terrain: "繞行蘭卡威機場跑道外圍（全線無遮蔭、柏油熱輻射強）接往珍南海灘 (Cenang Beach)。", intensity: "看心率配速！在機場暴曬段主動放慢 5–10 秒/km，絕不讓心率突破閾值。", form_tip: "放鬆肩膀，每站必拿冰塊塞進衣領、後頸與手中握著降溫。", aid_station: "每 1.5–2 km 補給站必進，每小時補足 800ml+ 水分與 800mg+ 鈉。", common_mistake: "在機場跑道硬撐平路配速且跳過冰塊降溫。" },

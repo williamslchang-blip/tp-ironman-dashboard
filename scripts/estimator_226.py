@@ -584,6 +584,12 @@ def calculate_dynamic_226_estimate(target_monday: date) -> dict:
 
     # -------------------------------------------------------------
     # 8. 🏆 2027 ULTIMATE MAIN TARGET: IRONMAN PENGHU 226KM (2027)
+    # 2026-12-10 稽核（ironman.com/races/im-penghu/course）：日期 2027-04-11 確認；
+    # 游泳 Ocean、單車 Rolling、跑步 Flat；歷史高溫 2026 年 29°C；平均水溫官方欄位空白
+    # （24°C 為 2025 年實測值）；游泳 2 圈、上岸再下水經 IRONMAN Taiwan 官方 FB 確認。
+    # 單車總爬升官方未公布（模板 820m 為既有賽道圖估算；第三方量測 1,128–1,251m 不一致），
+    # 故下方澎湖修正（中性：游泳 +2、單車 +13、跑步 +7 分鐘，合計 +21 分鐘）維持模型假設，
+    # 不以第三方數字改寫；待官方賽道圖確認後再檢討。
     # -------------------------------------------------------------
     # Penghu 226: Shili 2 laps swim with Australian Exit (澳式出水), Great Bridge 3 loops with strong Northeast Monsoon Crosswinds (跨海大橋 3 圈東北季風抗側風), Guanyinting 4 laps run (觀音亭/媽祖神像 4 圈制)
     p_opt_swim = base_swim_mins - 2.0 + (0.20 * swim_fade_mins)
