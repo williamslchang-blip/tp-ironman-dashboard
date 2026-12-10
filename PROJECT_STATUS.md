@@ -435,3 +435,35 @@ e.search(r'(Base|Build)\s*(\d+)-(\d+)')），而歷史快取中每週一皆有 D
     - W52：Base 2 - Week 2
   - 修改 scripts/generate_web_dashboard.py，優先以 config/training_plan_periods.json 作為最高優先級之週期來源，徹底隔絕課表日曆名稱污染。
   - 重新建置儀表板與發布目錄 docs/，全套自動化測試通過並推送到 GitHub main 分支。
+
+## 2026-12-10：當週總覽新區塊與完賽預估實測數據錨定
+
+- **背景與目標**：
+  - 使用者要求完善儀表板，尤其是當週總覽；並要求以詳細數據讓完賽預估更精確。
+  - 既有儀表板資料只來自 TrainingPeaks iCal 串流（時間、距離、速度），無 TSS、心率、功率、RPE 等細部數據；預估器輸入多為手填示範值。
+  - 本次以 TrainingPeaks API（TrainingDojo get_activity_detail，2026-12-10 拉取最近 14 天 17 場）取得實測數據，補上 iCal 缺口。
+- **改善措施（A：當週總覽）**：
+  - 新增中介檔 `data/processed/measured_sessions_2026-12-10.json`（來源：TrainingPeaks API，2026-12-10 拉取；體能快照來自 TrainingPeaks 截圖 2026-12-10），內含場次 TSS／IF／RPE、體能快照（Fitness 91／Fatigue 84／Form -1）、身體警訊。
+  - 修改 `scripts/generate_web_dashboard.py`：新增 `build_week_overview()` 與 `build_week_overview_html()`，每週 `weeks_data` 增加 `week_overview`／`week_overview_html`；在「當週總覽」頁籤最上方渲染總覽區（計畫 vs 實際時間／距離／TSS、達成率、本週總 TSS、近 4 週均量、體能快照、關鍵課表評分、身體警訊、未執行課表）。部分週標「本週累計（尚未結算）」，未來週僅列計畫。
+  - W50（2026-12-07～12-13，Base 1 - Week 4 Recovery）總覽：計畫 644 分鐘／實際 133 分鐘；游泳計畫 200 分鐘／實際 57 分鐘（TSS 77.55）、單車計畫 195 分鐘／實際 8 分鐘（TSS 37.68，含 12/10 尚未同步之 Endurance 45）、跑步計畫 249 分鐘／實際 68 分鐘（TSS 60.7）；本週總 TSS 175.93；近 4 週均量游泳 8.81／單車 146.84／跑步 16.44 km/週。
+  - 注意：時間／距離只含快取已同步場次（快取最後同步 2026-12-09 20:00），TSS 含 12/10 API 實測一筆，區塊內已文字說明此口徑差異。
+- **改善措施（B：完賽預估實測錨定）**：
+  - 修改 `scripts/estimator_226.py`：`ROOT` 由寫死 Windows 路徑改為 `Path(__file__).resolve().parent.parent`（Linux 可攜）；新增 `MEASURED_INPUTS` 具名常數（CSS 113 秒/100m、FTP 205W、長騎 NP 179W／193W、轉換跑 301 秒/km、最長單車 111.08km、最長跑步 11.71km、體能 91／84／-1、4 週均量），回傳 dict 新增 `measured_inputs`；游泳基底 72 分鐘經 CSS 驗證維持不變；預估區間算法未動。
+  - 修正 `active_weeks` 籬笆錯誤：28 天窗口舊寫法以 27/7＝3.857 作除數，高估週均量約 3.7%，與總覽（除以 4 個 ISO 週）不一致；修正為 4.0。修正後週均量 8.81／146.84／16.44 km，run_fade 15.8 分鐘，馬拉松準備度 54.8%。
+  - 澎湖 226 新預估（W50，窗口 2026/11/09–12/06）：樂觀 10:56（10:48–11:04）、中性 11:24（11:12–11:36）、保守 12:19（12:04–12:39）；賽道修正 +21 分鐘。瓶頸為跑量（週均 16.4km，僅達目標 35km 約 47%），Sub-11 目標 10:54 只落在樂觀區間內。
+  - 預估器前端（`docs/predictor/`）新增「📍 套用最新實測數據（2026-12-10）」按鈕（`loadMeasuredScenario()`）：自動切賽道為澎湖 226，填入游泳 113 秒/100m、FTP 205W、週訓練量 8.8／146.8／16.4、最長單車 111km、最長跑步 11.7km、轉換跑 301 秒/km；體重 68kg 標明為既有預設非實測，半馬 PB 留空不編造。前端 client 引擎同一組 payload 驗算：中性 11:48（賽道爬升／風／氣溫修正 +37 分鐘），與 estimator 為不同模型，數字差異屬預期。
+  - 注意：最長跑步 11.71km 來自 12/01 800m 間歇課表總里程（含暖身／組間休息），非連續長跑 LSD。
+- **其他修改**：`scripts/generate_articles_page.py` 僅修正 `ROOT` 路徑（產生器結尾會呼叫它）。
+- **驗證**：`python3 scripts/generate_web_dashboard.py` 成功產生並以 `cp` 同步至 `docs/`；`node --check`（engine.js、app.js、weekly-review.js）通過；`node tests/dashboard_navigation.test.cjs` PASS；`node tests/weekly_review_chart.test.cjs` PASS；`python3 -m unittest tests.test_weekly_review` 7 tests OK；本機靜態伺服器 curl 確認 W50 總覽數字與預估器按鈕皆存在，舊的 9.14／152.28 週均量已消失。
+- **未推送**：本次修改僅留存於本機 clone，未執行 `git push`（無 GitHub 推送權限），部署請使用者自行 push 或由有權限者處理。
+- **待確認**：`measured_inputs` 已進 estimator 回傳 dict，但儀表板模板尚未渲染該欄位（預估卡片仍只顯示三版本時間與分段）；`estimator_226.py` 的 `__main__` 仍用 `date(2026, 8, 10)` 示範日期。
+
+## 2026-12-10：白底淺色主題改版（版面／功能不變，只換顏色）
+
+- **背景與目標**：使用者要求把網站改成白底淺色主題（比較清楚）；版面結構、功能、按鈕位置全部不變，只換顏色。改在原始碼／產生器源頭，不只改產出檔，以免每日自動更新蓋掉。
+- **修改檔案**：
+  - 主儀表板源頭 `scripts/generate_web_dashboard.py`（CSS 樣板在產生器內，非僅 `docs/index.html`）：`:root` 改為白底（`--bg-primary #FFFFFF`、`--bg-sidebar #F8FAFC`、`--bg-card #FFFFFF`、`--bg-card-hover #E2E8F0`、`--text-main #0F172A`、`--text-muted #64748B`、`--border-color #E2E8F0`）；強調色改深版（cyan `#06B6D4`→`#0891B2`、blue `#3B82F6`→`#2563EB`、green `#10B981`→`#059669`、orange `#F59E0B`→`#D97706`、red `#EF4444`→`#DC2626`）；文字用淺色系全數改深（`#38BDF8`→`#0284C7`、`#22D3EE`→`#0891B2`、`#34D399`→`#059669`、`#FBBF24`／`#FCD34D`→`#B45309`、`#F87171`→`#DC2626`、`#CBD5E1`→`#475569`、`#F8FAFC`→`#0F172A`、`#94A3B8`→`#64748B`、`#F43F5E`→`#E11D48`）；深色 rgba 填充改淺灰（`rgba(15,23,42,…)`→`rgba(226,232,240,…)`、`rgba(30,41,59,…)`→`rgba(241,245,249,…)`、`rgba(51,65,85,…)`→`rgba(226,232,240,…)`）；側欄標頭漸層改淺藍（`#EFF6FF`→`#E0F2FE`）、摘要盒改淺琥珀漸層；手機側欄遮罩保留深色半透明（`rgba(15,23,42,0.45)`）作遮 dim 用。重新產生 `outputs/index.html` 並 `cp` 同步至 `docs/index.html`（驗證：與改版前相比僅顏色差異，零非顏色差異）。
+  - `scripts/assets/weekly-review.js`（weekly-review.js 源頭，產生器會複製到 `outputs/`，再同步至 `docs/`）：折線色改深（游泳 `#22d3ee`→`#0891b2`、騎車 `#60a5fa`→`#2563eb`、跑步 `#fbbf24`→`#b45309`、總時間 `#34d399`→`#059669`）；注入樣式改淺（卡片／圖表區白底、邊框 `#E2E8F0`、次要文字 `#64748B`、教練標題 `#0284C7`）；當週標示虛線改 `#94A3B8` 以便在白底可見。
+  - 預估器 `docs/predictor/styles.css`（原本多為淺色，僅 header／Step 4 戰術手冊／放大視窗標頭為深色）：header、放大視窗標頭改白底深字；Step 4 戰術手冊整區改淺（模組白底、卡片 `#F8FAFC`、分段按鈕白底、風險卡白底、LINE 小抄 `#F8FAFC`、上管貼紙白底＋琥珀虛線框保留）；`docs/predictor/index.html` inline 樣式同步改淺（返回連結改淺藍 pill、圖表標題／備註／kicker／按鈕全數改深色版）；`docs/predictor/app.js` 動態產生內容同步改淺（分段明細標題白字→`#0F172A`、標記文字白字→`#0F172A`、補給帳本／分段 pill 深底→淺色 tint、主題色 `#FB923C`→`#EA580C`、`#2DD4BF`→`#0D9488` 等）。
+- **驗證**：`node --check`（weekly-review.js、app.js、engine.js）全數通過；`node tests/dashboard_navigation.test.cjs` PASS；`node tests/weekly_review_chart.test.cjs` PASS；`python3 -m unittest tests.test_weekly_review` 7 tests OK；本機靜態伺服器主頁與預估器皆 HTTP 200，`--bg-primary: #FFFFFF` 已套用，頁面已無深色 hex 底色（僅剩遮罩 rgba dim 與深色文字）；當週總覽（`weekOverviewBox`／「本週總覽」52 處）與「📍 套用最新實測數據（2026-12-10）」按鈕皆仍在。
+- **限制／未做**：未改 `data/raw/`、未改 `.github/workflows/daily_update.yml`、未執行 sync／daily_update／package_for_web、未呼叫外部 API、未 git push／未提交。Headless 截圖未做：本機 Chromium（`/opt/meta-chromium/chrome`）因 Hatch WebGL domain policy 無法直接啟動，故以 curl＋內容檢查驗證，未目視截圖確認。`docs/weekly_articles.html`（`scripts/generate_articles_page.py` 產生）仍為深色主題，本次範圍未含，需另行處理；另 `app.js` 內 `drawDarkPlaybookElevation` 函式名稱仍含 Dark（僅名稱，功能與顏色已改淺）。

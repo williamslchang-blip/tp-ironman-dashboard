@@ -17,9 +17,9 @@
             </div>
             <div>
                 <a href="https://williamslchang-blip.github.io/tp-ironman-dashboard/index.html"
-                   style="display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,0.14); color:#F8FAFC; border:1px solid rgba(255,255,255,0.28); padding:8px 14px; border-radius:999px; font-size:0.84rem; font-weight:700; text-decoration:none; transition:all 0.2s;"
-                   onmouseover="this.style.background='rgba(255,255,255,0.25)'"
-                   onmouseout="this.style.background='rgba(255,255,255,0.14)'">
+                   style="display:inline-flex; align-items:center; gap:6px; background:#EFF6FF; color:#0369A1; border:1px solid #BFDBFE; padding:8px 14px; border-radius:999px; font-size:0.84rem; font-weight:700; text-decoration:none; transition:all 0.2s;"
+                   onmouseover="this.style.background='#DBEAFE'"
+                   onmouseout="this.style.background='#EFF6FF'">
                    ⬅ 返回 TP 52週訓練儀表板
                 </a>
             </div>
@@ -82,7 +82,7 @@
                 <input type="url" id="courseUrlInput" class="url-input"
                        placeholder="請貼上比賽官網賽道網址（例如 https://www.ironman.com/races/im703-kenting/course）..."
                        value="https://www.ironman.com/races/im703-kenting/course">
-                <div style="display:flex; align-items:center; gap:6px; background:#F1F5F9; padding:0 12px; border-radius:10px; border:1px solid #CBD5E1;">
+                <div style="display:flex; align-items:center; gap:6px; background:#F1F5F9; padding:0 12px; border-radius:10px; border:1px solid #E2E8F0;">
                     <label for="raceDateInput" style="font-size:0.82rem; font-weight:700; color:#334155; white-space:nowrap;">📅 比賽日期：</label>
                     <input type="date" id="raceDateInput" style="border:none; background:transparent; font-size:0.9rem; font-weight:700; color:#0F172A; padding:10px 4px; outline:none;">
                 </div>
@@ -205,11 +205,15 @@
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
                     <button class="quick-chip" onclick="clearAllBlocks()">🧹 清空重填 (預設 TP 標竿基準)</button>
-                    <button class="quick-chip" style="border-color:#38BDF8; background:#EFF6FF; color:#0369A1;" onclick="loadDemoScenario('tp_dashboard')">🎯 套用 TP 儀表板數據 (FTP 205W + 4週均量)</button>
+                    <button type="button" id="btnApplyMeasured" class="btn-analyze" style="padding:10px 18px; font-size:0.92rem;" onclick="loadMeasuredScenario()">📍 套用最新實測數據（2026-12-10）</button>
+                    <button class="quick-chip" style="border-color:#0284C7; background:#EFF6FF; color:#0369A1;" onclick="loadDemoScenario('tp_dashboard')">🎯 套用 TP 儀表板數據 (FTP 205W + 4週均量)</button>
                     <button class="quick-chip" onclick="loadDemoScenario('pb_only')">測試情境 1：只填過往總成績</button>
                     <button class="quick-chip" onclick="loadDemoScenario('speed_only')">測試情境 2：無功率計（填泳速+時速+跑速）</button>
                     <button class="quick-chip" onclick="loadDemoScenario('all_blocks')">測試情境 3：A+B+C 完整填寫</button>
                 </div>
+            </div>
+            <div id="measuredDataNote" style="margin:10px 2px 0; padding:10px 14px; background:#F0FDF4; border:1px solid #BBF7D0; border-radius:8px; font-size:0.82rem; color:#166534; line-height:1.7;">
+                📍 <strong>「套用最新實測數據（2026-12-10）」填入內容與來源：</strong>賽道為 IRONMAN 澎湖 226（2027-04-11）；游泳 113 秒/100m（CSS，2026-12-10 TrainingPeaks 活動細部分析：甜甜課表自由式主項實游配速約 1:53/100m）；FTP 205W（既有基底）；體重 68kg 為既有預設，<strong>非實測體重</strong>；週訓練量游泳 8.8／單車 146.8／跑步 16.4 km（2026-11-09～12-06 快取實算 4 週均量）；最長單車 111km（2026-12-05 長騎 111.08km）、最長跑步 11.7km（2026-12-01 間歇跑 11.71km）；跑步配速 301 秒/km（2026-12-03 轉換跑實測 5:01/km）；轉換跑頻率 regular。半馬 PB 欄留空——無實測半馬成績，不編造。
             </div>
 
             <div class="blocks-grid">
@@ -500,7 +504,7 @@
                 <div class="pb-subnote">開放水域把游泳拆成五個明確任務段落，先求呼吸穩定，再求定位準確，最後平順轉換進 T1。</div>
 
                 <div class="swim-stage-track">
-                    <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:#94A3B8; font-weight:700;">
+                    <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:#64748B; font-weight:700;">
                         <span>出發下水拱門 (0m)</span>
                         <span>第一折返浮標</span>
                         <span>中段巡航區</span>
@@ -508,13 +512,13 @@
                         <span>上岸進 T1 轉換區</span>
                     </div>
                     <div class="swim-bar-Grid">
-                        <div class="swim-bar-seg" style="background:#38BDF8;"></div>
+                        <div class="swim-bar-seg" style="background:#0284C7;"></div>
                         <div class="swim-bar-seg" style="background:#0EA5E9;"></div>
                         <div class="swim-bar-seg" style="background:#0284C7;"></div>
                         <div class="swim-bar-seg" style="background:#14B8A6;"></div>
                         <div class="swim-bar-seg" style="background:#F59E0B;"></div>
                     </div>
-                    <div id="pbSwimWaterNote" style="font-size:0.82rem; color:#CBD5E1; margin-top:6px;"></div>
+                    <div id="pbSwimWaterNote" style="font-size:0.82rem; color:#475569; margin-top:6px;"></div>
                 </div>
 
                 <!-- 五段任務卡 -->
@@ -527,7 +531,7 @@
                             <div class="pb-dark-card-tag">BUOY PASSING CALCULATOR</div>
                             <div class="pb-dark-card-title" style="margin-bottom:0;">個人游泳配速與各浮標預計通過時間</div>
                         </div>
-                        <div style="font-size:0.78rem; color:#94A3B8;">自動根據 Step 2 泳速/PB 與當日海況推算</div>
+                        <div style="font-size:0.78rem; color:#64748B;">自動根據 Step 2 泳速/PB 與當日海況推算</div>
                     </div>
                     <div id="pbSwimBuoyGrid" class="buoy-grid"></div>
                 </div>
@@ -537,7 +541,7 @@
                  MODULE 02: 🚴 單車騎法與功率（AI 賽道智慧分段）
                  ===================================================== -->
             <div id="pbMod2" class="playbook-module">
-                <div class="pb-kicker" style="color:#FB923C;">02 · AI BIKE COURSE SEGMENTATION & POWER STRATEGY</div>
+                <div class="pb-kicker" style="color:#EA580C;">02 · AI BIKE COURSE SEGMENTATION & POWER STRATEGY</div>
                 <div id="pbBikeHeadline" class="pb-headline">依賽道地形動態配瓦，前段暖身與末段排酸都要收。</div>
                 <div class="pb-subnote">自行車不是比誰最會衝坡，而是由 AI 依賽道起伏、圈數與折返風向智慧切割區段，用最平穩的標準化功率 (NP) 把雙腿留給路跑。</div>
 
@@ -545,27 +549,27 @@
                 <div id="pbBikeFourMetrics" class="pb-four-metrics"></div>
 
                 <!-- AI 賽道切割邏輯說明 -->
-                <div id="pbBikeAiSegRationale" style="background:rgba(251,146,60,0.12); border:1px solid rgba(251,146,60,0.35); border-radius:10px; padding:10px 14px; font-size:0.84rem; color:#FDE68A; margin-bottom:12px; line-height:1.55;"></div>
+                <div id="pbBikeAiSegRationale" style="background:rgba(251,146,60,0.12); border:1px solid rgba(251,146,60,0.35); border-radius:10px; padding:10px 14px; font-size:0.84rem; color:#92400E; margin-bottom:12px; line-height:1.55;"></div>
 
                 <!-- 動態分段按鈕切換器 -->
-                <div style="font-size:0.82rem; font-weight:700; color:#FB923C;">👇 點擊下方 AI 切割之賽道分段，即時連動等高線高亮區間與該段配瓦攻略：</div>
+                <div style="font-size:0.82rem; font-weight:700; color:#EA580C;">👇 點擊下方 AI 切割之賽道分段，即時連動等高線高亮區間與該段配瓦攻略：</div>
                 <div id="pbBikeSegButtons" class="seg-selector-bar"></div>
 
                 <!-- 左：互動等高線高亮圖 / 右：該段戰術明細卡 -->
                 <div class="seg-interactive-layout">
                     <div class="seg-chart-box">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                            <span style="font-size:0.86rem; font-weight:800; color:#F8FAFC;">🚴 單車賽道等高線剖面與目前選取分段</span>
-                            <button type="button" class="quick-chip" style="background:#1E293B; color:#38BDF8; border-color:#334155;" onclick="openZoomModal('bike')">🔍 全螢幕放大檢視</button>
+                            <span style="font-size:0.86rem; font-weight:800; color:#0F172A;">🚴 單車賽道等高線剖面與目前選取分段</span>
+                            <button type="button" class="quick-chip" style="background:#F1F5F9; color:#0284C7; border-color:#E2E8F0;" onclick="openZoomModal('bike')">🔍 全螢幕放大檢視</button>
                         </div>
                         <div id="pbBikeInteractiveSvg" style="width:100%; height:210px;"></div>
-                        <div id="pbBikeChartCaption" style="font-size:0.78rem; color:#94A3B8; margin-top:8px;"></div>
+                        <div id="pbBikeChartCaption" style="font-size:0.78rem; color:#64748B; margin-top:8px;"></div>
                     </div>
                     <div id="pbBikeSegDetailCard" class="seg-detail-box"></div>
                 </div>
 
                 <!-- 風向與坡度調整法則 + 車錶設定 -->
-                <div class="pb-Headline" style="font-size:1.25rem; font-weight:800; margin: 18px 0 10px; color:#FFFFFF;">
+                <div class="pb-Headline" style="font-size:1.25rem; font-weight:800; margin: 18px 0 10px; color:#0F172A;">
                     🌬️ 環境變了，守住功率，不守速度（當日風力連動法則 ＆ 車錶設定）
                 </div>
                 <div id="pbBikeWindAndComputerGrid" class="swim-stages-cards" style="grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-bottom:0;"></div>
@@ -575,7 +579,7 @@
                  MODULE 03: 🏃 路跑地形與配速（AI 賽道智慧分段）
                  ===================================================== -->
             <div id="pbMod3" class="playbook-module">
-                <div class="pb-kicker" style="color:#2DD4BF;">03 · AI RUN TERRAIN SEGMENTATION & PACING</div>
+                <div class="pb-kicker" style="color:#0D9488;">03 · AI RUN TERRAIN SEGMENTATION & PACING</div>
                 <div id="pbRunHeadline" class="pb-headline">把平路配速，換成賽道每一段的配速。</div>
                 <div class="pb-subnote">由 AI 依據賽道爬坡、下坡、折返與圈數動態切割配速區間；前段保守轉換、上下坡護腿，最後一段才有本錢加速。</div>
 
@@ -583,21 +587,21 @@
                 <div id="pbRunFourRules" class="pb-four-metrics"></div>
 
                 <!-- AI 路跑切割邏輯說明 -->
-                <div id="pbRunAiSegRationale" style="background:rgba(45,212,191,0.12); border:1px solid rgba(45,212,191,0.35); border-radius:10px; padding:10px 14px; font-size:0.84rem; color:#99F6E4; margin-bottom:12px; line-height:1.55;"></div>
+                <div id="pbRunAiSegRationale" style="background:rgba(45,212,191,0.12); border:1px solid rgba(45,212,191,0.35); border-radius:10px; padding:10px 14px; font-size:0.84rem; color:#0F766E; margin-bottom:12px; line-height:1.55;"></div>
 
                 <!-- 路跑動態分段按鈕切換器 -->
-                <div style="font-size:0.82rem; font-weight:700; color:#2DD4BF;">👇 點擊下方 AI 切割之路跑分段，查看對應海拔剖面與每公里目標配速：</div>
+                <div style="font-size:0.82rem; font-weight:700; color:#0D9488;">👇 點擊下方 AI 切割之路跑分段，查看對應海拔剖面與每公里目標配速：</div>
                 <div id="pbRunSegButtons" class="seg-selector-bar"></div>
 
                 <!-- 左：互動路跑等高線圖 / 右：該段配速明細卡 -->
                 <div class="seg-interactive-layout" style="margin-bottom:0;">
                     <div class="seg-chart-box">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                            <span style="font-size:0.86rem; font-weight:800; color:#F8FAFC;">🏃 路跑賽道等高線剖面與目前選取分段</span>
-                            <button type="button" class="quick-chip" style="background:#1E293B; color:#2DD4BF; border-color:#334155;" onclick="openZoomModal('run')">🔍 全螢幕放大檢視</button>
+                            <span style="font-size:0.86rem; font-weight:800; color:#0F172A;">🏃 路跑賽道等高線剖面與目前選取分段</span>
+                            <button type="button" class="quick-chip" style="background:#F1F5F9; color:#0D9488; border-color:#E2E8F0;" onclick="openZoomModal('run')">🔍 全螢幕放大檢視</button>
                         </div>
                         <div id="pbRunInteractiveSvg" style="width:100%; height:210px;"></div>
-                        <div id="pbRunChartCaption" style="font-size:0.78rem; color:#94A3B8; margin-top:8px;"></div>
+                        <div id="pbRunChartCaption" style="font-size:0.78rem; color:#64748B; margin-top:8px;"></div>
                     </div>
                     <div id="pbRunSegDetailCard" class="seg-detail-box"></div>
                 </div>
@@ -607,7 +611,7 @@
                  MODULE 04: 🍌 照時鐘吃：氣象連動補給帳本與每 30 分鐘提醒表
                  ===================================================== -->
             <div id="pbMod4" class="playbook-module">
-                <div class="pb-kicker" style="color:#FBBF24;">04 · CLOCK-BASED NUTRITION & WEATHER HYDRATION</div>
+                <div class="pb-kicker" style="color:#B45309;">04 · CLOCK-BASED NUTRITION & WEATHER HYDRATION</div>
                 <div class="pb-headline">照時鐘吃，不照感覺吃。</div>
                 <div id="pbFuelSubnote" class="pb-subnote">根據您的預估騎乘與路跑時間，以及比賽當日溫濕度預報自動精算每小時碳水、水量與鈉補給。</div>
 
@@ -615,16 +619,16 @@
 
                 <div class="fuel-two-col">
                     <div class="pb-dark-card">
-                        <div class="pb-dark-card-tag" style="color:#FBBF24;">CARB LEDGER · 補給品攜帶帳本</div>
+                        <div class="pb-dark-card-tag" style="color:#B45309;">CARB LEDGER · 補給品攜帶帳本</div>
                         <div class="pb-dark-card-title">建議隨車與路跑準備清單</div>
                         <div id="pbFuelLedgerList"></div>
                     </div>
                     <div class="pb-dark-card">
-                        <div class="pb-dark-card-tag" style="color:#38BDF8;">EVERY 30 MIN REMINDER · 定時補給鬧鐘</div>
+                        <div class="pb-dark-card-tag" style="color:#0284C7;">EVERY 30 MIN REMINDER · 定時補給鬧鐘</div>
                         <div class="pb-dark-card-title">每 30 分鐘碳水與水分提醒時間表</div>
-                        <div style="font-size:0.8rem; font-weight:700; color:#FB923C; margin-top:6px;">🚴 單車每 30 分鐘提醒點：</div>
+                        <div style="font-size:0.8rem; font-weight:700; color:#EA580C; margin-top:6px;">🚴 單車每 30 分鐘提醒點：</div>
                         <div id="pbBikeSchedulePills" class="fuel-timeline-pills"></div>
-                        <div style="font-size:0.8rem; font-weight:700; color:#2DD4BF; margin-top:14px;">🏃 路跑每 30 分鐘提醒點：</div>
+                        <div style="font-size:0.8rem; font-weight:700; color:#0D9488; margin-top:14px;">🏃 路跑每 30 分鐘提醒點：</div>
                         <div id="pbRunSchedulePills" class="fuel-timeline-pills"></div>
                     </div>
                 </div>
@@ -634,7 +638,7 @@
                  MODULE 05: 🚨 八大比賽風險辨識與應對指南
                  ===================================================== -->
             <div id="pbMod5" class="playbook-module">
-                <div class="pb-kicker" style="color:#F87171;">05 · 8 RACE RISKS & EMERGENCY RESPONSE</div>
+                <div class="pb-kicker" style="color:#DC2626;">05 · 8 RACE RISKS & EMERGENCY RESPONSE</div>
                 <div class="pb-headline">身體警訊，永遠比 PB 重要。</div>
                 <div class="pb-subnote">點選下方八種鐵人賽最常發生的實戰危機，查看「如何辨識、如何預防、當下如何處理、什麼情況該立即停止」。</div>
 
@@ -646,7 +650,7 @@
                  MODULE 06: 📋 個人專屬比賽戰術總卡 ＆ 一鍵複製 LINE 版
                  ===================================================== -->
             <div id="pbMod6" class="playbook-module">
-                <div class="pb-kicker" style="color:#A78BFA;">06 · MY RACE PLAN SUMMARY & LINE CARD</div>
+                <div class="pb-kicker" style="color:#7C3AED;">06 · MY RACE PLAN SUMMARY & LINE CARD</div>
                 <div class="pb-headline">把整場比賽濃縮成一張隨時可看的個人戰術卡。</div>
                 <div class="pb-subnote">可一鍵複製文字貼到 LINE 記事本或傳給補給親友團，賽前一天不再焦慮。</div>
 
@@ -657,10 +661,10 @@
                     <div class="pb-dark-card">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
                             <div>
-                                <div class="pb-dark-card-tag" style="color:#FBBF24;">TOP-TUBE STICKER · 單車上管貼紙</div>
+                                <div class="pb-dark-card-tag" style="color:#B45309;">TOP-TUBE STICKER · 單車上管貼紙</div>
                                 <div class="pb-dark-card-title" style="margin-bottom:0;">🏷️ 單車上管配瓦與定時補給貼紙 (可截圖/列印貼上管)</div>
                             </div>
-                            <button type="button" class="quick-chip" style="background:#1E293B; color:#FBBF24; border-color:#475569;" onclick="window.print()">🖨️ 列印貼紙</button>
+                            <button type="button" class="quick-chip" style="background:#F1F5F9; color:#B45309; border-color:#E2E8F0;" onclick="window.print()">🖨️ 列印貼紙</button>
                         </div>
                         <div id="pbTopTubeStickerBox" class="toptube-sticker-wrap"></div>
                     </div>
@@ -669,7 +673,7 @@
                     <div class="pb-dark-card">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
                             <div>
-                                <div class="pb-dark-card-tag" style="color:#34D399;">ONE-CLICK EXPORT</div>
+                                <div class="pb-dark-card-tag" style="color:#059669;">ONE-CLICK EXPORT</div>
                                 <div class="pb-dark-card-title" style="margin-bottom:0;">📱 LINE 隨身版個人比賽計畫小抄</div>
                             </div>
                             <button type="button" id="btnCopyLineCard" class="btn-analyze" style="background:#EA580C; padding:8px 14px; font-size:0.84rem;" onclick="copyLineTacticalCard()">
@@ -697,10 +701,10 @@
             <div class="zoom-modal-header">
                 <div>
                     <div id="zoomModalTitle" style="font-size:1.05rem; font-weight:800;">🔍 賽道等高線高度剖面放大檢視</div>
-                    <div id="zoomModalSub" style="font-size:0.78rem; color:#94A3B8;">可切換放大倍率或橫向捲動檢視每一處地標與坡度</div>
+                    <div id="zoomModalSub" style="font-size:0.78rem; color:#64748B;">可切換放大倍率或橫向捲動檢視每一處地標與坡度</div>
                 </div>
                 <div class="zoom-controls-group">
-                    <span style="font-size:0.78rem; color:#CBD5E1;">縮放倍率：</span>
+                    <span style="font-size:0.78rem; color:#475569;">縮放倍率：</span>
                     <button type="button" id="btnZoom1x" class="btn-zoom-scale active" onclick="setModalZoomScale(1)">100% 適應視窗</button>
                     <button type="button" id="btnZoom15x" class="btn-zoom-scale" onclick="setModalZoomScale(1.6)">160% 放大</button>
                     <button type="button" id="btnZoom25x" class="btn-zoom-scale" onclick="setModalZoomScale(2.4)">240% 超展開</button>

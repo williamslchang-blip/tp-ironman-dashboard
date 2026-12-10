@@ -5,7 +5,7 @@ import re
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\User\Desktop\TP")
+ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = ROOT / "outputs"
 WEEKLY_DIR = OUTPUT_DIR / "weekly"
 OUT_ARTICLES_HTML = OUTPUT_DIR / "weekly_articles.html"

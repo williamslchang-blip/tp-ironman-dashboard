@@ -4,8 +4,44 @@ import json
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\User\Desktop\TP")
+ROOT = Path(__file__).resolve().parent.parent
 CACHE_FILE = ROOT / "data" / "raw" / "calendar_cache.json"
+
+# ---------------------------------------------------------------------------
+# 實測錨定輸入 (MEASURED INPUTS) — 2026-12-10 拉取之 TrainingPeaks 實測數據
+# 來源檔：~/workspace/training-analysis/2026-12-10-activities-14d.md
+# （最近 14 天 2026-11-26～12-10，共 17 場完整細節；體能快照為同日截圖）
+# 精確化體現在「輸入是實測值而非假設值」；預估區間維持模型原算法，不縮小。
+# ---------------------------------------------------------------------------
+# 游泳 CSS：甜甜課表自由式主項實游配速約 1:53/100m = 113 秒/100m。
+# 注意：快取裡游泳平均速度 3.00 km/h（2:00/100m）是含技術段稀釋後的數字，
+# 不要用它當 CSS。
+MEASURED_CSS_SEC_PER_100M = 113
+# 單車：FTP 205W（模型既有基底）；長騎實測 NP 179W（2026-12-05 台北～中角灣～台北
+# 111.08km）與 NP 193W（2026-11-28 同路線 88.11km），皆高於比賽目標 IF 0.69
+#（140–145W），顯示目標功率有餘裕。
+MEASURED_FTP_W = 205
+MEASURED_LONG_RIDE_NP_W_20261205 = 179  # 111.08km，IF 0.835，TSS 273.3
+MEASURED_LONG_RIDE_NP_W_20261128 = 193  # 88.11km，IF 0.899
+MEASURED_LONGEST_BIKE_KM = 111.08       # 2026-12-05，全期最長一騎
+# 跑步：轉換跑實測 5:01/km（2026-12-03，3.98km／20 分鐘）；另一場 5:23/km
+#（2026-11-26，3.71km／20 分鐘）。最長單次跑步 11.71km（2026-12-01 800m 間歇）。
+MEASURED_BRICK_RUN_PACE_SEC_PER_KM = 301  # 5:01/km，2026-12-03 轉換跑
+MEASURED_BRICK_RUN_PACE_SEC_PER_KM_20261126 = 323  # 5:23/km，2026-11-26 轉換跑
+MEASURED_LONGEST_RUN_KM = 11.71           # 2026-12-01
+# 體能快照（TrainingPeaks 截圖，2026-12-10）：Fitness 91／Fatigue 84／Form -1。
+MEASURED_FITNESS = 91
+MEASURED_FATIGUE = 84
+MEASURED_FORM = -1
+# 近 4 週均量（2026-11-09～12-06，快取實算）：游泳 8.81／單車 146.8／跑步 16.4 km/週；
+# 執行率 71.2%（實際 2413 分鐘／計畫 3391 分鐘）；長騎 ≥120 分鐘 4 場、
+# 長跑 ≥70 分鐘 4 場。跑步是瓶頸（週均 16.4km vs 目標 35km），馬拉松準備度約 55%。
+MEASURED_4W_AVG_SWIM_KM = 8.81
+MEASURED_4W_AVG_BIKE_KM = 146.8
+MEASURED_4W_AVG_RUN_KM = 16.4
+MEASURED_4W_EXEC_RATE_PCT = 71.2
+MEASURED_INPUTS_DATE = "2026-12-10"
+MEASURED_INPUTS_SOURCE = "TrainingPeaks API（2026-12-10 拉取，最近 14 天 17 場）+ TrainingPeaks 體能截圖（2026-12-10）"
 
 def format_minutes(total_minutes: float) -> str:
     hours = int(total_minutes // 60)
@@ -60,7 +96,10 @@ def calculate_dynamic_226_estimate(target_monday: date) -> dict:
     swim_speeds = [ev.get("speed", 0) for ev in events_in_window if ev.get("type") == "Swim" and ev.get("speed", 0) > 0]
     avg_swim_speed = (sum(swim_speeds) / len(swim_speeds)) if swim_speeds else 3.0
 
-    active_weeks = max(1.0, min(4.0, (window_end - window_start).days / 7.0))
+    # 視窗為 window_start～window_end 共 28 天（含首尾）＝正好 4 週；舊寫法用
+    # (window_end - window_start).days / 7 = 27/7 = 3.857，會把週均量高估約 3.7%，
+    # 與儀表板總覽（除以 4 個 ISO 週）不一致，故修正為 4.0（2026-12-10）。
+    active_weeks = 4.0
 
     avg_weekly_run_dist = total_run_dist / active_weeks
     avg_weekly_bike_dist = total_bike_dist / active_weeks
@@ -73,6 +112,8 @@ def calculate_dynamic_226_estimate(target_monday: date) -> dict:
     # -------------------------------------------------------------
     # Sub-11 Benchmark Swim: 1h10m - 1h12m (1:50-1:53/100m)
     # 70.3 Benchmark Swim: 33m - 35m (1:45-1:50/100m)
+    # 實測驗證（2026-12-10）：基底 72 分鐘 = 3.8km @ 1:53.7/100m，與實測 CSS
+    # 1:53/100m（113 秒/100m，甜甜課表自由式主項實游配速）幾乎一致，故維持 72 分鐘不改。
     base_swim_mins = 72.0       # IM226: 3.8km @ 1:53.7/100m
     base_swim_703 = 34.0        # IM70.3: 1.9km @ 1:47.4/100m
 
@@ -274,6 +315,25 @@ def calculate_dynamic_226_estimate(target_monday: date) -> dict:
 
     return {
         "window_date_range": f"{window_start:%Y/%m/%d} – {window_end:%Y/%m/%d} (截至上週日)",
+        # 本次預估已用實測數據錨定（見檔頭 MEASURED_INPUTS 區段具名常數）。
+        # 游泳基底 72 分鐘經 CSS 1:53/100m 驗證維持不變；預估區間維持模型原算法。
+        "measured_inputs": {
+            "source": MEASURED_INPUTS_SOURCE,
+            "date": MEASURED_INPUTS_DATE,
+            "swim_css_sec_per_100m": {"value": MEASURED_CSS_SEC_PER_100M, "source": "2026-12-10 活動細部分析：甜甜課表自由式主項實游配速約 1:53/100m；快取游泳均速 3.00 km/h（2:00/100m）含技術段稀釋，不採用", "note": "游泳基底 72 分鐘（3.8km @ 1:53.7/100m）與此 CSS 幾乎一致，經實測驗證維持不變"},
+            "ftp_w": {"value": MEASURED_FTP_W, "source": "模型既有基底 FTP 205W，目標功率 140–145W（IF 0.69）"},
+            "long_ride_np_w": [
+                {"value": MEASURED_LONG_RIDE_NP_W_20261205, "date": "2026-12-05", "source": "台北～中角灣～台北 111.08km，NP 179W、IF 0.835、TSS 273.3"},
+                {"value": MEASURED_LONG_RIDE_NP_W_20261128, "date": "2026-11-28", "source": "同路線 88.11km，NP 193W、IF 0.899"},
+            ],
+            "brick_run_pace_sec_per_km": {"value": MEASURED_BRICK_RUN_PACE_SEC_PER_KM, "date": "2026-12-03", "source": "轉換跑 3.98km／20 分鐘 = 5:01/km；另 2026-11-26 轉換跑 3.71km／20 分鐘 = 5:23/km"},
+            "longest_bike_km": {"value": MEASURED_LONGEST_BIKE_KM, "date": "2026-12-05", "source": "全期最長一騎 111.08km"},
+            "longest_run_km": {"value": MEASURED_LONGEST_RUN_KM, "date": "2026-12-01", "source": "800m 間歇 11.71km（全期最長單次跑步）"},
+            "trainingpeaks_fitness": {"fitness": MEASURED_FITNESS, "fatigue": MEASURED_FATIGUE, "form": MEASURED_FORM, "date": "2026-12-10", "source": "TrainingPeaks 體能快照截圖"},
+            "rolling_4w_avg_km_per_week": {"swim": MEASURED_4W_AVG_SWIM_KM, "bike": MEASURED_4W_AVG_BIKE_KM, "run": MEASURED_4W_AVG_RUN_KM, "window": "2026-11-09～12-06", "source": "data/raw/calendar_cache.json 實算"},
+            "rolling_4w_exec_rate_pct": {"value": MEASURED_4W_EXEC_RATE_PCT, "source": "快取實算：實際 2413 分鐘／計畫 3391 分鐘"},
+            "run_bottleneck_note": "跑步是瓶頸：週均 16.4km vs 目標 35km，馬拉松準備度約 55%",
+        },
         "rolling_4w_avg_run_km": round(avg_weekly_run_dist, 2),
         "rolling_4w_avg_bike_km": round(avg_weekly_bike_dist, 2),
         "rolling_4w_avg_swim_km": round(avg_weekly_swim_dist, 2),

@@ -49,6 +49,7 @@
 ## 已確認事項與現行做法
 
 - **TrainingPeaks 資料取得**：已採用自動擷取 (經由 Webcal iCal 串流串接，使用穩定鍵名 `YYYY-MM-DD_{type}_{idx}` 原地更新與去重，徹底避免重複數據)
+- **TrainingPeaks 實測細部數據（2026-12-10 起）**：iCal 無 TSS、心率、功率、RPE 等細部數據，必要時以 TrainingPeaks API（TrainingDojo `get_activity_detail`）拉取實測值，存入 `data/processed/measured_sessions_YYYY-MM-DD.json`（標註來源與拉取日期），供產生器合併至當週總覽（TSS、體能快照、身體警訊）與預估模型錨定（`estimator_226.py` 的 `MEASURED_INPUTS`）。原始快取 `data/raw/` 絕不覆寫；中介檔缺檔時產生器顯示「—」而非報錯。
 - **自動化排程**：每週一 9:00 AM (TP_Monday_Schedule_Fetch) 下載課表預測、肌力計畫與鐵人新知中譯；每週日 8:00 PM (TP_Sunday_Execution_Report) 產出當週執行率回顧報告；每日 8:00 PM (TP_Daily_8PM_Update) 執行即時同步與資料庫稽核。
 - **雙 Agent 互相監督機制 (Antigravity & Codex)**：
   - 每次數據更新後（包含 Codex 背景排程與 Antigravity 手動更新），系統自動執行 `verify_cache_integrity()` 資料庫完整性稽核。
