@@ -11,7 +11,12 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "scripts") not in sys.path:
     sys.path.append(str(ROOT / "scripts"))
 
-from estimator_226 import calculate_dynamic_226_estimate
+from estimator_226 import (
+    attach_recorded_long_ride_if,
+    benchmark_metrics_from_result,
+    build_benchmark_advice,
+    calculate_dynamic_226_estimate,
+)
 from generate_articles_page import parse_articles_md_to_body_html
 from weekly_review import build_weekly_training_reviews, build_weekly_coach_html
 from activity_coach import (
@@ -228,6 +233,49 @@ def load_all_measured():
     if latest_fitness:
         merged["fitness_snapshot"] = latest_fitness
     return merged
+
+
+VALIDATED_LONG_RIDES_FILE = ROOT / "data" / "processed" / "validated_long_rides.json"
+
+
+def _refresh_benchmark_advice(est_snap):
+    """Rebuild the Sub-11 benchmark advice with the freshest long-ride NP
+    list from validated_long_rides.json (cron-maintained: new outdoor long
+    rides are appended there; see validate_bike_exponent.py).
+
+    Returns a new benchmark_comparison dict, or None to keep the
+    estimator's version when the file is missing or has no usable rides.
+    Recorded IFs are attached by date from the estimator's measured
+    constants; rides without a recorded IF are judged on NP alone
+    (never computed as NP/FTP, which would contradict TrainingPeaks).
+    """
+    try:
+        with open(VALIDATED_LONG_RIDES_FILE, "r", encoding="utf-8") as f:
+            db = json.load(f)
+        rides = []
+        for r in (db.get("rides") or []):
+            if not isinstance(r, dict) or r.get("np_w") is None:
+                continue
+            rides.append({
+                "date": str(r.get("date", "")),
+                "np_w": r.get("np_w"),
+                "distance_km": r.get("distance_km"),
+                "flags": list(r.get("flags") or []),
+            })
+        if not rides:
+            return None
+        metrics = benchmark_metrics_from_result(est_snap)
+        metrics["long_rides"] = attach_recorded_long_ride_if(rides)
+        advice = build_benchmark_advice(metrics)
+        bench = dict((est_snap or {}).get("benchmark_comparison") or {})
+        bench["swim_advice"] = advice["swim_advice"]
+        bench["bike_advice"] = advice["bike_advice"]
+        bench["run_advice"] = advice["run_advice"]
+        bench["sub11_coach_advice"] = advice["summary"]
+        return bench
+    except Exception as e:
+        print("Warning refreshing benchmark advice:", e)
+        return None
 
 
 def _fmt_num(value):
@@ -735,6 +783,9 @@ def generate_52_week_dashboard():
             curr_d += timedelta(days=1)
 
         est_snap = calculate_dynamic_226_estimate(w_monday)
+        refreshed_bench = _refresh_benchmark_advice(est_snap)
+        if refreshed_bench is not None:
+            est_snap["benchmark_comparison"] = refreshed_bench
         daily_feedback_html = build_daily_feedback_cards(events, measured)
         coach_insights_box_html = build_weekly_coach_html(
             weekly_reviews[w], phase, measured_all)
@@ -1436,6 +1487,16 @@ def generate_52_week_dashboard():
                 `;
             }});
 
+            // Sub-11 benchmark advice: generated from measured data by the
+            // estimator (2026-12-10); escape before embedding in HTML.
+            const escBench = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const benchListHtml = list => (Array.isArray(list) ? list : []).map(a => `• ${{escBench(a)}}<br>`).join('');
+            const benchAdviceHtml = {{
+                swim_advice: benchListHtml(bench.swim_advice),
+                bike_advice: benchListHtml(bench.bike_advice),
+                run_advice: benchListHtml(bench.run_advice),
+            }};
+
             const sidebar = document.getElementById('sidebar');
             const isDesktopCollapsed = sidebar ? sidebar.classList.contains('desktop-collapsed') : false;
 
@@ -1577,27 +1638,24 @@ def generate_52_week_dashboard():
                         <div class="section-title">🎯 Sub-11 完賽目標基準對比與教練關鍵訓練提醒</div>
                         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 16px;">
                             <div style="background: rgba(226, 232, 240, 0.6); padding: 14px 18px; border-radius: 10px; border: 1px solid var(--border-color);">
-                                <div style="font-weight: 700; color: #0891B2; margin-bottom: 6px;">🏊‍♂️ 游泳項目 (Sub-11 標竿：1h05m – 1h10m)</div>
+                                <div style="font-weight: 700; color: #0891B2; margin-bottom: 6px;">🏊‍♂️ 游泳項目 (Sub-11 藍圖：1h12m)</div>
                                 <div style="font-size: 0.88rem; color: #475569;">
                                     • 您目前 4 週滾動均量：<strong style="color:var(--accent-cyan);">${{est.rolling_4w_avg_swim_km}} km/週</strong> (達標率 ${{Math.min(100, Math.round(est.rolling_4w_avg_swim_km / 7.0 * 100))}}%，標竿 7.0–9.0km/週)<br>
-                                    • 配速目標：維持 1:42 – 1:50 / 100m 定速划水，定位 (Sighting) 動作保持流暢。<br>
-                                    • 比賽策略：保持輕鬆有氧游，勿急躁拼出水，保留核心體力予單車與全馬。
+                                    ${{benchAdviceHtml.swim_advice}}
                                 </div>
                             </div>
                             <div style="background: rgba(226, 232, 240, 0.6); padding: 14px 18px; border-radius: 10px; border: 1px solid var(--border-color);">
                                 <div style="font-weight: 700; color: #0284C7; margin-bottom: 6px;">🚴‍♂️ 單車項目 (Sub-11 標竿：5h20m – 5h30m)</div>
                                 <div style="font-size: 0.88rem; color: #475569;">
                                     • 您目前 4 週滾動均量：<strong style="color:var(--accent-green);">${{est.rolling_4w_avg_bike_km}} km/週</strong> (達標率 ${{Math.min(100, Math.round(est.rolling_4w_avg_bike_km / 120.0 * 100))}}%，標竿 120–150km/週)<br>
-                                    • 建議配速：FTP 205W 之 68%–70% Target Power (<strong>140W–145W</strong>)，丘陵/逆風爬坡嚴格上限 174W (85% FTP)。<br>
-                                    • 下車前最後 10–15km 主動降瓦至 123W–133W 進行雙腿有氧冷卻。
+                                    ${{benchAdviceHtml.bike_advice}}
                                 </div>
                             </div>
                             <div style="background: rgba(226, 232, 240, 0.6); padding: 14px 18px; border-radius: 10px; border: 1px solid var(--border-color);">
                                 <div style="font-weight: 700; color: #D97706; margin-bottom: 6px;">🏃‍♂️ 跑步項目 (Sub-11 標竿：3h45m – 4h00m)</div>
                                 <div style="font-size: 0.88rem; color: #475569;">
                                     • 您目前 4 週滾動均量：<strong style="color:var(--accent-orange);">${{est.rolling_4w_avg_run_km}} km/週</strong> (達標率 ${{Math.min(100, Math.round(est.rolling_4w_avg_run_km / 35.0 * 100))}}%，標竿 35–40km/週)<br>
-                                    • 核心補強點：衝擊剛性與耐受力。建議週末 LSD 與 90 分鐘 Brick Run 務必穩健完成。<br>
-                                    • 週跑量若穩定拉升至 35km 以上，全馬將有機會推進至 Sub-4 邊緣！
+                                    ${{benchAdviceHtml.run_advice}}
                                 </div>
                             </div>
                         </div>

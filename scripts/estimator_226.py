@@ -30,6 +30,21 @@ MEASURED_LONGEST_BIKE_KM = 111.08       # 2026-12-05，全期最長一騎
 MEASURED_BRICK_RUN_PACE_SEC_PER_KM = 301  # 5:01/km，2026-12-03 轉換跑
 MEASURED_BRICK_RUN_PACE_SEC_PER_KM_20261126 = 323  # 5:23/km，2026-11-26 轉換跑
 MEASURED_LONGEST_RUN_KM = 11.71           # 2026-12-01
+# 長騎實測 IF（TrainingPeaks 記錄，2026-12-10 逐場分析）：注意 IF 以
+# TrainingPeaks 內的 FTP 設定計算，不等於 NP / 模型 FTP 205W，引用時
+# 用記錄值，不要自行用 NP / 205W 重算。
+MEASURED_LONG_RIDE_IF_20261205 = 0.835  # 2026-12-05，NP 179W
+MEASURED_LONG_RIDE_IF_20261128 = 0.899  # 2026-11-28，NP 193W
+MEASURED_LONG_RIDE_PLANNED_IF = 0.78    # 兩場長騎課表計畫 IF 皆為 0.78
+MEASURED_LONGEST_RUN_NOTE = "800m 間歇課總里程（含暖身與休息），非連續長跑"
+# 長騎實測清單（與 validated_long_rides.json 內容一致；產生器會以該檔
+# 的最新內容覆寫，見 generate_web_dashboard._refresh_benchmark_advice）。
+MEASURED_LONG_RIDES = [
+    {"date": "2026-12-05", "np_w": 179, "if_value": 0.835,
+     "planned_if": 0.78, "distance_km": 111.08, "flags": []},
+    {"date": "2026-11-28", "np_w": 193, "if_value": 0.899,
+     "planned_if": 0.78, "distance_km": 88.11, "flags": ["low_tire"]},
+]
 # 體能快照（TrainingPeaks 截圖，2026-12-10）：Fitness 91／Fatigue 84／Form -1。
 MEASURED_FITNESS = 91
 MEASURED_FATIGUE = 84
@@ -51,6 +66,323 @@ def format_minutes(total_minutes: float) -> str:
         hours += 1
         mins = 0
     return f"{hours:02d}:{mins:02d}"
+
+
+# ---------------------------------------------------------------------------
+# Sub-11 基準對比建議（2026-12-10 起改用實測數據生成，取代寫死文字）
+# 藍圖（AGENTS.md 賽事體系）：游泳 1h12m｜單車 5h30m / 140–145W｜全馬 4h00m。
+# 游泳標竿以藍圖 1h12m 為準（3.8km 約 1:54/100m）；舊儀表板卡片寫
+# 1h05m–1h10m 與藍圖不符，已對齊（見 generate_web_dashboard.py）。
+# 建議只用已算出的數字與實測錨定值；沒數據就誠實少寫，不編造。
+# 生成的文字不含 '<'、'>'、'&'，可直接嵌進儀表板 HTML。
+# ---------------------------------------------------------------------------
+BLUEPRINT_SWIM_MINS = 72.0
+BLUEPRINT_SWIM_PACE_SEC_PER_100M = BLUEPRINT_SWIM_MINS * 60.0 / 38.0  # ≈113.7
+BLUEPRINT_BIKE_TARGET_W = (140, 145)
+BLUEPRINT_BIKE_TARGET_IF = 0.69
+BENCH_SWIM_KM_PER_WEEK = (7.0, 9.0)
+BENCH_BIKE_KM_PER_WEEK = (120.0, 150.0)
+BENCH_RUN_KM_PER_WEEK = 35.0
+
+
+def _fmt_pace_100m(seconds: float) -> str:
+    """113 -> '1:53'."""
+    total = int(round(seconds))
+    return f"{total // 60}:{total % 60:02d}"
+
+
+def _fmt_pace_km(seconds: float) -> str:
+    """301 -> '5:01'."""
+    total = int(round(seconds))
+    return f"{total // 60}:{total % 60:02d}"
+
+
+def _flag_text(flag: str) -> str:
+    return {"low_tire": "低胎壓"}.get(flag, flag)
+
+
+def attach_recorded_long_ride_if(rides):
+    """Attach recorded TrainingPeaks IFs to long rides by date.
+
+    The recorded IF comes from the estimator's measured constants (e.g.
+    2026-12-05 IF 0.835). Rides without a recorded IF keep if_value None
+    and are judged on NP alone — never compute IF as NP / 205W, because
+    TrainingPeaks uses its own FTP setting and the result would
+    contradict the recorded IF.
+    """
+    by_date = {r.get("date", ""): r for r in MEASURED_LONG_RIDES}
+    out = []
+    for ride in rides or []:
+        if not isinstance(ride, dict):
+            continue
+        row = dict(ride)
+        known = by_date.get(str(row.get("date", "")))
+        if known is not None:
+            row.setdefault("if_value", known.get("if_value"))
+            row.setdefault("planned_if", known.get("planned_if"))
+        out.append(row)
+    return out
+
+
+def benchmark_metrics_from_result(result: dict) -> dict:
+    """Extract build_benchmark_advice inputs from a
+    calculate_dynamic_226_estimate return value."""
+    result = result or {}
+    mi = result.get("measured_inputs") or {}
+
+    def _val(container, key):
+        v = (container or {}).get(key)
+        return v.get("value") if isinstance(v, dict) else v
+
+    rides = []
+    for r in (mi.get("long_ride_np_w") or []):
+        if isinstance(r, dict) and r.get("value") is not None:
+            rides.append({"date": r.get("date", ""), "np_w": r.get("value"),
+                          "distance_km": None, "flags": []})
+    rides = attach_recorded_long_ride_if(rides)
+    return {
+        "css_sec_per_100m": _val(mi, "swim_css_sec_per_100m"),
+        "swim_avg_km": result.get("rolling_4w_avg_swim_km"),
+        "bike_avg_km": result.get("rolling_4w_avg_bike_km"),
+        "run_avg_km": result.get("rolling_4w_avg_run_km"),
+        "swim_fade_mins": result.get("swim_fade_penalty_mins"),
+        "bike_fade_mins": result.get("bike_fade_penalty_mins"),
+        "run_fade_mins": result.get("run_fade_penalty_mins"),
+        "marathon_shape_score": result.get("marathon_shape_score"),
+        "long_rides": rides,
+        "brick_pace_sec_per_km": _val(mi, "brick_run_pace_sec_per_km"),
+        "longest_run_km": _val(mi, "longest_run_km"),
+        "longest_run_note": MEASURED_LONGEST_RUN_NOTE,
+    }
+
+
+def build_benchmark_advice(metrics: dict) -> dict:
+    """Generate data-driven Sub-11 benchmark advice from computed metrics.
+
+    metrics keys (all optional; missing values fall back to neutral wording):
+      css_sec_per_100m, swim_avg_km, bike_avg_km, run_avg_km,
+      swim_fade_mins, bike_fade_mins, run_fade_mins,
+      marathon_shape_score,
+      long_rides: [{date, np_w, if_value?, planned_if?, distance_km?, flags?}],
+      brick_pace_sec_per_km, longest_run_km, longest_run_note.
+    Returns {"swim_advice": [...], "bike_advice": [...], "run_advice": [...],
+             "summary": "..."}.
+    """
+    def _num(value, default=0.0):
+        try:
+            return float(value)
+        except (TypeError, ValueError):
+            return default
+
+    css = metrics.get("css_sec_per_100m")
+    css = float(css) if css is not None else None
+    swim_avg = _num(metrics.get("swim_avg_km"))
+    bike_avg = _num(metrics.get("bike_avg_km"))
+    run_avg = _num(metrics.get("run_avg_km"))
+    swim_fade = _num(metrics.get("swim_fade_mins"))
+    bike_fade = _num(metrics.get("bike_fade_mins"))
+    run_fade = _num(metrics.get("run_fade_mins"))
+    shape = metrics.get("marathon_shape_score")
+    shape = float(shape) if shape is not None else None
+    rides = [r for r in (metrics.get("long_rides") or [])
+             if isinstance(r, dict) and r.get("np_w") is not None]
+    brick = metrics.get("brick_pace_sec_per_km")
+    brick = float(brick) if brick is not None else None
+    longest_run = metrics.get("longest_run_km")
+    longest_run = float(longest_run) if longest_run is not None else None
+    longest_note = str(metrics.get("longest_run_note") or "")
+
+    has_data = (swim_avg > 0 or bike_avg > 0 or run_avg > 0
+                or css is not None or bool(rides))
+    if not has_data:
+        neutral = ["尚無 4 週滾動數據，待數據累積後再判讀。"]
+        return {
+            "swim_advice": list(neutral),
+            "bike_advice": list(neutral),
+            "run_advice": list(neutral),
+            "summary": "尚無 4 週滾動數據，無法判定瓶頸；先依課表執行並累積紀錄。",
+        }
+
+    # ---- Swim: measured CSS vs blueprint pace, volume vs 7.0–9.0km ----
+    swim_advice = []
+    bp_pace = _fmt_pace_100m(BLUEPRINT_SWIM_PACE_SEC_PER_100M)
+    if css is None:
+        swim_advice.append("尚無實測 CSS，游泳配速待實測數據確認；先以體感輕鬆有氧游、定位動作保持流暢。")
+    else:
+        css_text = _fmt_pace_100m(css)
+        predicted = 38.0 * css / 60.0
+        gap = css - BLUEPRINT_SWIM_PACE_SEC_PER_100M
+        if gap <= 0.5:
+            swim_advice.append(
+                f"實測 CSS {css_text}/100m，已達藍圖配速（3.8km 1h12m 約 {bp_pace}/100m）；"
+                f"以此推算 3.8km 約 {predicted:.0f} 分。")
+        elif gap <= 5:
+            swim_advice.append(
+                f"實測 CSS {css_text}/100m，比藍圖配速 {bp_pace}/100m 慢約 {gap:.0f} 秒/100m；"
+                f"3.8km 約 {predicted:.0f} 分，優先穩住划水效率再追速度。")
+        else:
+            swim_advice.append(
+                f"實測 CSS {css_text}/100m，比藍圖配速 {bp_pace}/100m 慢約 {gap:.0f} 秒/100m；"
+                f"3.8km 約 {predicted:.0f} 分，游泳是目前落差較大的一項。")
+    lo_s, hi_s = BENCH_SWIM_KM_PER_WEEK
+    if swim_avg > 0:
+        if lo_s <= swim_avg <= hi_s:
+            vol = f"週均 {swim_avg:.2f}km，在標竿區間 {lo_s:.1f}–{hi_s:.1f}km 內。"
+        elif swim_avg < lo_s:
+            vol = f"週均 {swim_avg:.2f}km，低於標竿下限 {lo_s:.1f}km；先把量補到區間內。"
+        else:
+            vol = f"週均 {swim_avg:.2f}km，已超過標竿區間上限 {hi_s:.1f}km；量已足夠，重點轉為配速與開放水域定位。"
+        if swim_fade > 0:
+            vol += f"游泳衰退約 {swim_fade:.1f} 分。"
+        elif css is not None:
+            vol += "游泳衰退 0 分；比賽照藍圖配速游、定位動作保持流暢，保留體力給單車與全馬。"
+        swim_advice.append(vol)
+
+    # ---- Bike: long-ride NP/IF vs 140–145W, volume vs 120–150km ----
+    bike_advice = []
+    if rides:
+        ordered = sorted(rides, key=lambda r: str(r.get("date", "")), reverse=True)
+        shown = ordered[:2]
+        np_text = "與 ".join(
+            f"{int(round(float(r['np_w'])))}W（{str(r.get('date', ''))[5:].replace('-', '/')}）"
+            for r in shown)
+        lo_w, hi_w = BLUEPRINT_BIKE_TARGET_W
+        if all(float(r["np_w"]) > hi_w for r in shown):
+            bullet = f"長騎實測 NP {np_text}，皆高於比賽目標 {lo_w}–{hi_w}W，目標瓦數有餘裕。"
+        elif any(float(r["np_w"]) > hi_w for r in shown):
+            bullet = f"長騎實測 NP {np_text}，部分高於比賽目標 {lo_w}–{hi_w}W。"
+        else:
+            bullet = f"長騎實測 NP {np_text}，尚未達到比賽目標 {lo_w}–{hi_w}W。"
+        ifs = [float(r["if_value"]) for r in shown if r.get("if_value") is not None]
+        if ifs:
+            if_text = "／".join(f"{v:.2f}" for v in ifs)
+            if all(v > BLUEPRINT_BIKE_TARGET_IF for v in ifs):
+                bullet += f"長騎實際 IF {if_text}，高於比賽目標 IF {BLUEPRINT_BIKE_TARGET_IF:.2f}。"
+            else:
+                bullet += f"長騎實際 IF {if_text}，約當比賽目標 IF {BLUEPRINT_BIKE_TARGET_IF:.2f}。"
+            planned = [float(r["planned_if"]) for r in shown
+                       if r.get("planned_if") is not None]
+            if planned and all(v > p for v, p in zip(ifs, planned)):
+                bullet += f"也高於課表計畫 IF {planned[0]:.2f}，留意長騎是否每次都騎過頭。"
+            bullet += "比賽日仍以 140–145W 為目標，不要照長騎的強度騎。"
+        flag_notes = []
+        for r in shown:
+            for flag in (r.get("flags") or []):
+                flag_notes.append(
+                    f"{str(r.get('date', ''))[5:].replace('-', '/')} 場次有{_flag_text(flag)}干擾")
+        if flag_notes:
+            bullet += "（註：" + "；".join(flag_notes) + "，該場數值僅供參考）"
+        bike_advice.append(bullet)
+    else:
+        bike_advice.append("尚無長騎實測 NP，比賽目標 140–145W 的餘裕待長騎數據確認。")
+    lo_b, hi_b = BENCH_BIKE_KM_PER_WEEK
+    if bike_avg > 0:
+        if lo_b <= bike_avg <= hi_b:
+            vol_b = f"週均 {bike_avg:.1f}km，在標竿區間 {lo_b:.0f}–{hi_b:.0f}km 內。"
+        elif bike_avg < lo_b:
+            vol_b = f"週均 {bike_avg:.1f}km，低於標竿下限 {lo_b:.0f}km；先把量補到區間內。"
+        else:
+            vol_b = f"週均 {bike_avg:.1f}km，已超過標竿區間上限 {hi_b:.0f}km。"
+        if bike_fade > 0:
+            vol_b += f"單車衰退約 {bike_fade:.1f} 分。"
+        else:
+            vol_b += "單車衰退 0 分。"
+        bike_advice.append(vol_b)
+
+    # ---- Run: volume vs 35km, shape + fade, longest run + brick pace ----
+    run_advice = []
+    target_run = BENCH_RUN_KM_PER_WEEK
+    if run_avg > 0:
+        pct = run_avg / target_run * 100
+        if run_avg >= target_run:
+            bullet_r = f"週均 {run_avg:.1f}km，已達標竿 {target_run:.0f}km"
+        else:
+            bullet_r = f"週均 {run_avg:.1f}km，僅達標竿 {target_run:.0f}km 的 {pct:.0f}%"
+        bits = []
+        if shape is not None:
+            bits.append(f"馬拉松準備度 {shape:.1f}%")
+        if run_fade > 0:
+            bits.append(f"後段衰退約 {run_fade:.1f} 分")
+        if bits:
+            bullet_r += "；" + "、".join(bits)
+        bullet_r += "。"
+        run_advice.append(bullet_r)
+    else:
+        run_advice.append("本週尚無跑步里程數據，無法評估跑量落差。")
+    second = []
+    if longest_run is not None:
+        if longest_note:
+            second.append(f"最長單次跑步 {longest_run:.1f}km 還是 {longest_note}，長距離衝擊剛性尚未建立")
+        else:
+            second.append(f"最長單次跑步 {longest_run:.1f}km")
+    if brick is not None:
+        second.append(
+            f"轉換跑實測 {_fmt_pace_km(brick)}/km，快於比賽目標配速 5:41/km，短程強度足夠")
+    if second:
+        run_advice.append("；".join(second) + "。優先把週跑量穩步拉升，避免一次補足差額。")
+    else:
+        run_advice.append("待跑步數據累積後再判讀長距離剛性；優先把週跑量穩步拉升，避免一次補足差額。")
+
+    # ---- Summary: bottleneck follows the computed gaps/fades ----
+    def _gap(avg, target):
+        if avg <= 0:
+            return None
+        return max(0.0, 1.0 - avg / target)
+
+    gaps = {
+        "swim": _gap(swim_avg, BENCH_SWIM_KM_PER_WEEK[0]),
+        "bike": _gap(bike_avg, BENCH_BIKE_KM_PER_WEEK[0]),
+        "run": _gap(run_avg, BENCH_RUN_KM_PER_WEEK),
+    }
+    fades = {"swim": swim_fade, "bike": bike_fade, "run": run_fade}
+    if css is None:
+        swim_frag = "游泳尚無實測 CSS"
+    elif css <= BLUEPRINT_SWIM_PACE_SEC_PER_100M + 0.5:
+        swim_frag = f"游泳 CSS {_fmt_pace_100m(css)} 已達藍圖配速"
+    else:
+        swim_frag = f"游泳 CSS {_fmt_pace_100m(css)} 未達藍圖配速"
+    if bike_avg <= 0:
+        bike_frag = "單車尚無週均數據"
+    elif bike_avg >= BENCH_BIKE_KM_PER_WEEK[0]:
+        bike_frag = f"單車週均 {bike_avg:.1f}km 已達標竿"
+        if rides and all(float(r["np_w"]) > BLUEPRINT_BIKE_TARGET_W[1] for r in rides):
+            np_all = "/".join(str(int(round(float(r["np_w"])))) for r in
+                              sorted(rides, key=lambda r: str(r.get("date", "")), reverse=True)[:2])
+            bike_frag += f"，長騎 NP {np_all}W 顯示目標瓦數有餘裕"
+    else:
+        bike_frag = f"單車週均 {bike_avg:.1f}km，未達標竿 {BENCH_BIKE_KM_PER_WEEK[0]:.0f}km"
+    if run_avg <= 0:
+        run_frag = "跑步尚無週均數據"
+    elif run_avg >= BENCH_RUN_KM_PER_WEEK:
+        run_frag = f"跑步週均 {run_avg:.1f}km 已達標竿"
+    else:
+        run_frag = f"跑步週均 {run_avg:.1f}km 僅 {run_avg / BENCH_RUN_KM_PER_WEEK * 100:.0f}%"
+    known_gaps = {k: v for k, v in gaps.items() if v is not None}
+    bottleneck = None
+    if known_gaps and max(known_gaps.values()) > 0:
+        bottleneck = max(known_gaps, key=lambda k: (known_gaps[k], {"run": 2, "bike": 1, "swim": 0}[k]))
+    elif max(fades.values()) > 5:
+        bottleneck = max(fades, key=lambda k: (fades[k], {"run": 2, "bike": 1, "swim": 0}[k]))
+    if bottleneck == "run":
+        shape_txt = f"馬拉松準備度 {shape:.1f}%" if shape is not None else ""
+        fade_txt = f"衰退約 {run_fade:.1f} 分" if run_fade > 0 else ""
+        detail = "、".join(t for t in [shape_txt, fade_txt] if t)
+        tail = f"全馬仍是 Sub-11 的最關鍵瓶頸——{detail}，優先穩步拉升跑量、建立長距離衝擊剛性。" if detail else \
+            "全馬仍是 Sub-11 的最關鍵瓶頸——優先穩步拉升跑量、建立長距離衝擊剛性。"
+    elif bottleneck == "bike":
+        tail = "單車是目前最關鍵瓶頸——優先把量與長騎次數補到標竿區間。"
+    elif bottleneck == "swim":
+        tail = "游泳是目前最關鍵瓶頸——優先穩住划水效率並把量補到標竿區間。"
+    else:
+        tail = "三項皆已達標竿，重點轉為維持狀態與比賽執行（配速紀律、補給、轉換）。"
+    summary = f"{swim_frag}；{bike_frag}；{run_frag}。{tail}"
+    return {
+        "swim_advice": swim_advice,
+        "bike_advice": bike_advice,
+        "run_advice": run_advice,
+        "summary": summary,
+    }
+
 
 def calculate_dynamic_226_estimate(target_monday: date) -> dict:
     """
@@ -311,6 +643,25 @@ def calculate_dynamic_226_estimate(target_monday: date) -> dict:
     mult_neu = ref_703_mins * 2.20
     mult_con = ref_703_mins * 2.28
 
+    # 基準對比提醒與總結由實測數據生成（2026-12-10 起，取代寫死文字）：
+    # 游泳看實測 CSS 對藍圖配速、單車看長騎 NP／IF 對目標瓦數、跑步看
+    # 跑量趨勢／衰退／準備度；總結由算出的瓶頸自動生成。
+    bench_metrics = {
+        "css_sec_per_100m": MEASURED_CSS_SEC_PER_100M,
+        "swim_avg_km": avg_weekly_swim_dist,
+        "bike_avg_km": avg_weekly_bike_dist,
+        "run_avg_km": avg_weekly_run_dist,
+        "swim_fade_mins": swim_fade_mins,
+        "bike_fade_mins": bike_fade_penalty_mins,
+        "run_fade_mins": run_fade_penalty_mins,
+        "marathon_shape_score": marathon_shape_score,
+        "long_rides": MEASURED_LONG_RIDES,
+        "brick_pace_sec_per_km": MEASURED_BRICK_RUN_PACE_SEC_PER_KM,
+        "longest_run_km": MEASURED_LONGEST_RUN_KM,
+        "longest_run_note": MEASURED_LONGEST_RUN_NOTE,
+    }
+    bench_advice = build_benchmark_advice(bench_metrics)
+
     return {
         "window_date_range": f"{window_start:%Y/%m/%d} – {window_end:%Y/%m/%d} (截至上週日)",
         # 實測錨定誠實說明（2026-12-10 修）：真正進計算的實測值只有游泳 CSS
@@ -395,7 +746,12 @@ def calculate_dynamic_226_estimate(target_monday: date) -> dict:
             "user_run_status": f"您目前 4 週均量 {avg_weekly_run_dist:.1f} km / 週 (達標率 {run_vol_ratio*100:.0f}%)",
             "user_bike_status": f"您目前 4 週均量 {avg_weekly_bike_dist:.1f} km / 週 (達標率 {bike_vol_ratio*100:.0f}%)",
             "marathon_fade_risk": "高 (需補足長距離衝擊剛性)" if run_fade_penalty_mins > 15 else "低 (肌肉適應良好)",
-            "sub11_coach_advice": "單車有氧基礎相當優異，請保持 140W-145W 配速紀律；全馬為突破 Sub-11 門檻的最關鍵瓶頸，請把握週末 90 分鐘轉換跑與 LSD 補足跑量與衝擊剛性。"
+            # 提醒與總結由 build_benchmark_advice() 以實測數據生成（2026-12-10 起）；
+            # 舊版寫死句「單車有氧基礎相當優異……」已移除，瓶頸變了句子跟著變。
+            "sub11_coach_advice": bench_advice["summary"],
+            "swim_advice": bench_advice["swim_advice"],
+            "bike_advice": bench_advice["bike_advice"],
+            "run_advice": bench_advice["run_advice"],
         }
     }
 

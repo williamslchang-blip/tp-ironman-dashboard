@@ -66,6 +66,7 @@
 - tests/dashboard_navigation.test.cjs：文章錨點、主分頁、分享連結及產生程式一致性測試。
 - tests/test_weekly_review.py：時間單位、缺漏、未來資料、ISO 週次及教練建議測試。
 - tests/test_estimator_splits.py：226／70.3／澎湖三情境「分項和＝總數」測試（2026-12-10 新增）。
+- tests/test_benchmark_advice.py：Sub-11 基準對比提醒與總結由實測數據生成測試（2026-12-10 新增）。
 - tests/weekly_review_chart.test.cjs：折線分段與缺資料測試。
 - 驗證：node tests/dashboard_navigation.test.cjs；node tests/weekly_review_chart.test.cjs；python -m unittest discover -s tests -p test_weekly_review.py。
 - 圖表總時間是三項合計，不含其他活動；缺資料不補零，週次可點選、圖例可切換。原始詳細回顧可展開。
