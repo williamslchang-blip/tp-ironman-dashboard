@@ -13,6 +13,7 @@
 - `scripts/fetch_weekly_articles.py`：每週自動擷取五大鐵人權威網站新文章、進行中文翻譯並產出英文與中文版報告的腳本
 - `scripts/generate_execution_report.py`：每週日自動讀取快取數據並產出當週訓練執行率回顧報告 (Markdown 與 Word 格式) 的腳本
 - `scripts/generate_web_dashboard.py`：每週自動匯總訓練數據、226 動態預估與文章摘要並產出地端網頁版儀表板 HTML 的腳本
+- `scripts/activity_coach.py`：每日精簡回顧用的教練建議引擎——按（日期、運動項目）合併實測檔、每場產出一句數據驅動的教練建議（缺數據時只用達成率寫一般性建議），供 `scripts/generate_web_dashboard.py` 的 `build_daily_feedback_cards()` 使用
 - `data/processed/measured_sessions_2026-12-10.json`：TrainingPeaks API 實測中介檔（2026-12-10 拉取最近 14 天 17 場，含場次 TSS／IF／RPE、體能快照 Fitness 91／Fatigue 84／Form -1、身體警訊），供當週總覽合併 TSS 與警訊；產生器缺檔時 TSS 顯示「—」
 - `scripts/estimator_226.py`：226 滾動完賽預估模型（近 4 週窗口，輸出樂觀／中性／保守三版本與澎湖 226 特化版；2026-12-10 起內含實測錨定常數 `MEASURED_INPUTS` 與回傳 `measured_inputs`）
 - `docs/predictor/`：AI 賽道與完賽預估系統（Step 2 有「📍 套用最新實測數據（2026-12-10）」按鈕，可一鍵填入澎湖 226 實測輸入）
