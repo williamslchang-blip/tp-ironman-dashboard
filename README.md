@@ -14,6 +14,8 @@
 - `scripts/generate_execution_report.py`：每週日自動讀取快取數據並產出當週訓練執行率回顧報告 (Markdown 與 Word 格式) 的腳本
 - `scripts/generate_web_dashboard.py`：每週自動匯總訓練數據、226 動態預估與文章摘要並產出地端網頁版儀表板 HTML 的腳本
 - `scripts/activity_coach.py`：每日精簡回顧用的教練建議引擎——按（日期、運動項目）合併實測檔、每場產出一句數據驅動的教練建議（缺數據時只用達成率寫一般性建議），供 `scripts/generate_web_dashboard.py` 的 `build_daily_feedback_cards()` 使用
+- `scripts/validate_bike_exponent.py`：單車速度↔FTP 指數回代驗證腳本——讀取 `data/processed/validated_long_rides.json` 與實測檔，計算成對隱含指數（NP 法為主）、敏感度區間，依保守門檻（至少 4 場有效戶外長騎、IQR ≤ 0.15、敏感度區間排除現行值、中位數差距 ≥ 0.05）輸出 KEEP／CHANGE 建議；每次新活動更新時由 tp-new-activity-watch 排程執行
+- `data/processed/validated_long_rides.json`：單車指數驗證用的有效戶外長騎資料庫（2026-12-10 種子：11/28 與 12/05 兩場中角灣長騎，另記 3 筆排除的虛擬騎乘）
 - `data/processed/measured_sessions_2026-12-10.json`：TrainingPeaks API 實測中介檔（2026-12-10 拉取最近 14 天 17 場，含場次 TSS／IF／RPE、體能快照 Fitness 91／Fatigue 84／Form -1、身體警訊），供當週總覽合併 TSS 與警訊；產生器缺檔時 TSS 顯示「—」
 - `scripts/estimator_226.py`：226 滾動完賽預估模型（近 4 週窗口，輸出樂觀／中性／保守三版本與澎湖 226 特化版；2026-12-10 起內含實測錨定常數 `MEASURED_INPUTS` 與回傳 `measured_inputs`）
 - `docs/predictor/`：AI 賽道與完賽預估系統（Step 2 有「📍 套用最新實測數據（2026-12-10）」按鈕，可一鍵填入澎湖 226 實測輸入）

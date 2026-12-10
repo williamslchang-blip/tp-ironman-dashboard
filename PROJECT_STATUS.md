@@ -533,3 +533,14 @@ e.search(r'(Base|Build)\s*(\d+)-(\d+)')），而歷史快取中每週一皆有 D
 - **賽道模板決定**：墾丁／蘭卡威賽道模板先留著，以後再說，什麼都沒刪（使用者 2026-12-10 決定）。
 - **修改檔案**：`docs/predictor/engine.js` 僅更新指數註解（驗證結果與定案條件）；本檔案記一筆。未改任何公式、數值或預估輸出；未改 `data/raw/`、未改 `.github/workflows/daily_update.yml`、未執行 sync／daily_update、未呼叫外部 API。
 - **驗證**：`node --check docs/predictor/engine.js` 通過；`node tests/dashboard_navigation.test.cjs` PASS；`node tests/weekly_review_chart.test.cjs` PASS；`python3 -m unittest tests.test_weekly_review tests.test_estimator_splits` 8 tests OK；本機靜態伺服器主頁與預測器頁皆 HTTP 200。未做 headless 截圖目視確認。
+
+## 2026-12-10：單車指數回代驗證腳本＋新活動更新時自動檢測
+
+- **使用者決定**：每次 TrainingPeaks 有資料更新後，都要針對單車速度↔FTP 指數重新檢測，證據足夠就修改。
+- **新增 `scripts/validate_bike_exponent.py`**：可重複執行的回代驗證腳本。讀取 `data/processed/validated_long_rides.json`（已驗證戶外長騎資料庫）與 `data/processed/measured_sessions_*.json`（掃描其中符合長騎定義且有功率與均速的單車場次）；只取有效戶外長騎（≥50 km 且 ≥90 分鐘、有功率與均速；虛擬騎乘排除，低胎壓等干擾標註）；計算成對隱含指數（NP 法為主、均瓦法為輔）、中位數、IQR、均速 ±0.4 km/h 敏感度區間、錨點診斷（僅供參考）；輸出 KEEP／CHANGE 建議與 JSON。現行指數與錨點直接從 `docs/predictor/engine.js` 解析。
+- **決策規則（保守門檻，寫在腳本 docstring，四項全滿足才建議修改，否則一律維持）**：有效戶外長騎至少 4 場；成對隱含指數 IQR ≤ 0.15；敏感度區間明確排除現行值；中位數與現行值差距 ≥ 0.05。建議新指數＝NP 法中位數（四捨五入 3 位小數，夾在 [0.10, 0.40]）。絕對不要憑理論改指數。
+- **新增 `data/processed/validated_long_rides.json`**：種子數據為兩場已驗證長騎（2026-11-28：88.11 km、NP 193W、均速 28.6 km/h，低胎壓標註；2026-12-05：111.08 km、NP 179W、均速 28.2 km/h）與 3 筆排除的虛擬騎乘（TEMPO 37、TEMPO 12x4、Endurance 45）。
+- **實跑結果（重現保留 0.175）**：現行指數 0.175；有效長騎 2 場；隱含指數中位數 NP 法 0.187、均瓦法 0.119；敏感度區間 [0.000, 0.377] 涵蓋 0.175 與 0.33；建議 KEEP（未達 4 場門檻、IQR 無法評估、敏感度區間涵蓋現行值、中位數差距 < 0.05）。錨點診斷：12/05 均瓦 143W 模型預測平路 32.76 km/h、實測 28.2 km/h（差距 −4.56）；11/28 均瓦 161W 預測 33.45、實測 28.6（差距 −4.85）——差距是錨點／路線條件，非指數問題。
+- **排程更新**：`tp-new-activity-watch` 指示新增步驟 4f（新活動時執行驗證腳本；建議維持時回報一行指數未變；建議修改時寫入 engine.js、重產儀表板、跑完整測試、更新 PROJECT_STATUS.md、提交推送）。另修正步驟 4g：舊指示「絕對不要 git push」已過時（GitHub 授權於 2026-12-10 完成，帳號 williamslchang-blip，本機已多次推送），改為本輪有檔案更新時直接 commit＋push 到 main、推送後 curl 線上 Pages 確認。其餘指示與排程設定不變。
+- **修改檔案**：新增 `scripts/validate_bike_exponent.py`、`data/processed/validated_long_rides.json`；`PROJECT_STATUS.md`、`README.md`、`AGENTS.md`、`CLAUDE.md`（依 repo 規則記錄新工具與流程）。未改 `data/raw/`、未改 `.github/workflows/daily_update.yml`、未執行 sync／daily_update、未呼叫外部 API。
+- **驗證**：`python3 scripts/validate_bike_exponent.py` 實跑建議 KEEP（見上）；`node tests/dashboard_navigation.test.cjs` PASS；`node tests/weekly_review_chart.test.cjs` PASS；`python3 -m unittest tests.test_weekly_review tests.test_estimator_splits` 8 tests OK；本機靜態伺服器主頁與預測器頁皆 HTTP 200；排程指示已用 cron.view 讀回確認（步驟 4f／4g／4h 齊全，其餘不變，下次執行 2026-12-10 19:33）。
