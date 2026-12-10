@@ -1614,8 +1614,10 @@ function runAdaptivePredictionClient(payload) {
         activeModels.push("🚴 積木 B：BBS 功率空氣力學與 W/kg 爬坡模型");
         effFtp = ftpWatts;
         targetWatts = effFtp * ifRatio;
-        // 指數 0.175 為保守經驗係數：空氣動力立方定律理論約 0.33，但改動會大幅移動所有預估，
-        // 需使用者決定＋以實測長騎 NP 179/193W 驗證後再議，勿逕改（2026-12-10 註記）。
+        // 指數 0.175 為保守經驗係數：空氣動力立方定律理論約 0.33。2026-12-10 已用兩場長騎實測回代驗證：
+        // 隱含指數 NP 法 0.187、均瓦法 0.119，點估計靠近 0.175；但 n=2 且 11/28 低胎壓干擾、兩場路線長度不同，
+        // 均速 ±0.4 km/h 誤差即讓隱含指數在 0.00–0.55 間擺動，無法區分 0.175 與 0.33，故保留 0.175 不改。
+        // 定案尚需：2–3 場以上同路線、不同目標功率的戶外長騎（胎壓正常、記錄風向與裝置爬升），或平路往返計時。
         estFlatKmh = 32.7 * Math.pow(targetWatts / 141.5, 0.175) * Math.pow(68.0 / Math.max(42.0, weightKg), 0.06) * aeroFactor;
         bikeSource = `FTP ${Math.round(effFtp)}W (${(effFtp / Math.max(42.0, weightKg)).toFixed(2)} W/kg)`;
     } else if (flatSpeedKmh >= 15) {

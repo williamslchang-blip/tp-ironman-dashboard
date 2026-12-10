@@ -514,3 +514,22 @@ e.search(r'(Base|Build)\s*(\d+)-(\d+)')），而歷史快取中每週一皆有 D
   - 12/10 單車 Endurance 45（A+，快取未同步但仍出現）：計畫 45 分 → 實際 45.6 分（101.3%）｜距離 20.59 km｜TSS 32.26（達成率 99.6%）；建議「時間達成率 101.3%、TSS 達成率 99.6%、RPE 2，精準達標且體感輕鬆，強度控制得宜。」
 - **驗證**：`python3 scripts/generate_web_dashboard.py` 成功產生並 `cp` 同步至 `docs/`（`outputs/weekly_articles.html` 與 `docs/` 一致，無異動）；`node tests/dashboard_navigation.test.cjs` PASS；`node tests/weekly_review_chart.test.cjs` PASS；`python3 -m unittest tests.test_weekly_review` 7 tests OK；本機靜態伺服器主頁 HTTP 200，舊標題／`daily-workout-card`／`metric-chip`／`badge-grade`／`progress-track` 皆已消失，新標題、`.daily-compact-list` CSS、W50 四場精簡行與建議皆出現，每週教練解析盒與當週總覽仍在。實作中修了兩個 bug：`activity_coach.py` 變數名 `ad` 應為 `_ad`；同日身體警訊去重後只掛在當日最長場次。
 - **限制／未做**：未改 `data/raw/`、未改 `.github/workflows/daily_update.yml`、未執行 sync／daily_update、未呼叫外部 API。未做 headless 截圖目視確認（無可用截圖工具），以 curl＋內容檢查驗證。
+
+## 2026-12-10：單車速度↔FTP 指數回代驗證（保留 0.175）＋賽道模板保留決定
+
+- **背景**：上一輪稽核發現前端預測器 `docs/predictor/engine.js` 用速度 ∝ 功率^0.175，物理上平路空力主導時指數應約 0.33，但改動會大幅移動所有預估，故只加註解未改。使用者決定用長騎實測數據回代驗證再定案；墾丁／蘭卡威賽道模板先留著，以後再說。
+- **指數在程式裡的用法**：僅前端 `engine.js` 使用，Python `scripts/estimator_226.py` 沒有用此換算（單車基底固定 330 分＋澎湖 +21 分 lump sum），故無前後端同一換算不一致的問題。公式 `estFlatKmh = 32.7 * Math.pow(targetWatts / 141.5, 0.175) * Math.pow(68.0 / 體重, 0.06) * aeroFactor`（68kg、road_clipon）；錨點 141.5W → 32.7 km/h 即 Sub-11 藍圖（180km／5.5h＝32.73 km/h）。反算 `targetWatts = 164.0 * Math.pow(estFlatKmh / 33.54, 1.0 / 0.175)` 與正算同一曲線（164W 正算得 33.56 km/h ≈ 33.54），無不一致。
+- **回代驗證數據（戶外長騎，台北～中角灣～台北，FTP 205W）**：
+  - 2026-12-05：111.08 km、3h56m、均瓦 143W、NP 179W、均速 28.2 km/h、IF 0.83。
+  - 2026-11-28：88.11 km、3h04m47s、均瓦 161W、NP 193W、均速 28.6 km/h、IF 0.90；**干擾因子：低胎壓，教練「沒氣所以踩比較用力」**；兩場路線長度不同，非完全同一路線。
+  - 14 天內其餘騎乘皆為虛擬騎乘（Zwift 模擬速度，不可當實測速度用，已排除）：TEMPO 37（37.14 km、均瓦 141W、NP 158W、29.6 km/h）、TEMPO 12x4（38.96 km、均瓦 143W、NP 157W、29.8 km/h）、Endurance 45（20.59 km、均瓦 135W、NP 141W、27.1 km/h）。
+- **驗證結果（決定：保留 0.175，不改）**：
+  - 兩點隱含指數 α＝ln(v2/v1)/ln(P2/P1)：NP 法 0.187、均瓦法 0.119——點估計靠近 0.175、遠離 0.33。
+  - 但敏感度極高：11/28 均速 ±0.4 km/h 的風／胎壓／路況誤差，即讓 NP 法隱含指數在 0.00–0.55 間擺動（v2=28.2→0.000、28.3→0.047、28.6→0.187、29.0→0.371、29.4→0.553），n=2 的數據完全無法區分 0.175 與 0.33。
+  - 絕對值交叉檢查：模型在 143W 均瓦預測平路 32.76 km/h；12/05 實測 28.2 km/h 在起伏海岸路線，即使假設路線爬升 800m（引擎每 100m 加 1.85 分），平路等效速度也只有約 30.1 km/h，仍低約 2.6 km/h。**但這測試的是錨點（藍圖 141.5W→32.7 km/h），不是指數**：在錨點處任何指數都給出相同速度，且訓練騎乘有紅綠燈、跟騎、風向，與比賽日平坦澎湖＋空力姿勢條件不同；改指數修不了錨點差距。
+  - 若改 0.33 的影響幅度（錨點不變）：120W 時 180km 由 339.9 分→348.7 分（+8.8 分）；164W 時由 321.9 分→314.6 分（−7.3 分）。
+  - 前後端一致性：Python 估算器不用此換算，兩邊定義不同已於上一輪加註「不可直接比較」，本次無新增不一致。
+- **還缺哪些數據才能定案**：2–3 場以上同路線、不同目標功率的戶外長騎（單人或固定跟騎位置、胎壓正常、記錄風向、裝置記錄爬升以便算平路等效速度），或一段平路往返計時（兩個功率各騎一次）。等有數據再議。
+- **賽道模板決定**：墾丁／蘭卡威賽道模板先留著，以後再說，什麼都沒刪（使用者 2026-12-10 決定）。
+- **修改檔案**：`docs/predictor/engine.js` 僅更新指數註解（驗證結果與定案條件）；本檔案記一筆。未改任何公式、數值或預估輸出；未改 `data/raw/`、未改 `.github/workflows/daily_update.yml`、未執行 sync／daily_update、未呼叫外部 API。
+- **驗證**：`node --check docs/predictor/engine.js` 通過；`node tests/dashboard_navigation.test.cjs` PASS；`node tests/weekly_review_chart.test.cjs` PASS；`python3 -m unittest tests.test_weekly_review tests.test_estimator_splits` 8 tests OK；本機靜態伺服器主頁與預測器頁皆 HTTP 200。未做 headless 截圖目視確認。
