@@ -18,10 +18,10 @@ CACHE_FILE = ROOT / "data" / "raw" / "calendar_cache.json"
 # 注意：快取裡游泳平均速度 3.00 km/h（2:00/100m）是含技術段稀釋後的數字，
 # 不要用它當 CSS。
 MEASURED_CSS_SEC_PER_100M = 113
-# 單車：FTP 205W（模型既有基底）；長騎實測 NP 179W（2026-12-05 台北～中角灣～台北
+# 單車：FTP 215W（模型既有基底）；長騎實測 NP 179W（2026-12-05 台北～中角灣～台北
 # 111.08km）與 NP 193W（2026-11-28 同路線 88.11km），皆高於比賽目標 IF 0.69
 #（140–145W），顯示目標功率有餘裕。
-MEASURED_FTP_W = 205
+MEASURED_FTP_W = 215
 MEASURED_LONG_RIDE_NP_W_20261205 = 179  # 111.08km，IF 0.835，TSS 273.3
 MEASURED_LONG_RIDE_NP_W_20261128 = 193  # 88.11km，IF 0.899
 MEASURED_LONGEST_BIKE_KM = 111.08       # 2026-12-05，全期最長一騎
@@ -31,8 +31,8 @@ MEASURED_BRICK_RUN_PACE_SEC_PER_KM = 301  # 5:01/km，2026-12-03 轉換跑
 MEASURED_BRICK_RUN_PACE_SEC_PER_KM_20261126 = 323  # 5:23/km，2026-11-26 轉換跑
 MEASURED_LONGEST_RUN_KM = 11.71           # 2026-12-01
 # 長騎實測 IF（TrainingPeaks 記錄，2026-12-10 逐場分析）：注意 IF 以
-# TrainingPeaks 內的 FTP 設定計算，不等於 NP / 模型 FTP 205W，引用時
-# 用記錄值，不要自行用 NP / 205W 重算。
+# TrainingPeaks 內的 FTP 設定計算，不等於 NP / 模型 FTP 215W，引用時
+# 用記錄值，不要自行用 NP / 215W 重算。
 MEASURED_LONG_RIDE_IF_20261205 = 0.835  # 2026-12-05，NP 179W
 MEASURED_LONG_RIDE_IF_20261128 = 0.899  # 2026-11-28，NP 193W
 MEASURED_LONG_RIDE_PLANNED_IF = 0.78    # 兩場長騎課表計畫 IF 皆為 0.78
@@ -106,7 +106,7 @@ def attach_recorded_long_ride_if(rides):
 
     The recorded IF comes from the estimator's measured constants (e.g.
     2026-12-05 IF 0.835). Rides without a recorded IF keep if_value None
-    and are judged on NP alone — never compute IF as NP / 205W, because
+    and are judged on NP alone — never compute IF as NP / 215W, because
     TrainingPeaks uses its own FTP setting and the result would
     contradict the recorded IF.
     """
@@ -388,7 +388,7 @@ def calculate_dynamic_226_estimate(target_monday: date) -> dict:
     """
     Calculates dynamic IM226 & IM70.3 finish time predictions using a Multi-Model Hybrid Engine:
     1. Critical Swim Speed (CSS) & Open-Water / Wetsuit Dynamics
-    2. Best Bike Split (BBS) Aerodynamic Pacing & Couzens/Friel FTP Cohort (FTP 205W)
+    2. Best Bike Split (BBS) Aerodynamic Pacing & Couzens/Friel FTP Cohort (FTP 215W)
     3. Jack Daniels VDOT & Bike-to-Run Fatigue + Runalyze/Vickers Marathon Shape Penalty
     4. Rolling 4-week TrainingPeaks Load & Execution Rate Dynamic Bonus/Penalty
     5. TriRating Course Rating & Extreme Heat Modifier (e.g. Langkawi Tropical Hills)
@@ -456,9 +456,9 @@ def calculate_dynamic_226_estimate(target_monday: date) -> dict:
     swim_fade_mins = 6.0 * (1.0 - swim_vol_ratio)
 
     # -------------------------------------------------------------
-    # 2. 🚴 BIKE MODEL (Best Bike Split Physics & Couzens FTP 205W Pacing)
+    # 2. 🚴 BIKE MODEL (Best Bike Split Physics & Couzens FTP 215W Pacing)
     # -------------------------------------------------------------
-    # FTP = 205W
+    # FTP = 215W
     # IM226: Target 0.69 IF (140W-145W) -> BBS Flat Speed ~32.7 km/h -> 5h30m (330 mins)
     # IM70.3: Target 0.80 IF (162W-166W) -> BBS Flat Speed ~33.5 km/h -> 2h41m (161 mins)
     base_bike_mins = 330.0      # IM226 180km @ 32.7 km/h
@@ -672,13 +672,13 @@ def calculate_dynamic_226_estimate(target_monday: date) -> dict:
         "window_date_range": f"{window_start:%Y/%m/%d} – {window_end:%Y/%m/%d} (截至上週日)",
         # 實測錨定誠實說明（2026-12-10 修）：真正進計算的實測值只有游泳 CSS
         #（推游泳基底 71.6 分）與 4 週滾動均量／執行率（推各項衰退與執行獎懲）。
-        # FTP 205W 與磚跑配速 5:01/km 僅供對照，未直接進入單車／跑步基底計算
+        # FTP 215W 與磚跑配速 5:01/km 僅供對照，未直接進入單車／跑步基底計算
         #（單車基底 330 分、跑步基底 240 分維持原模型設定）；體能快照僅供對照。
         "measured_inputs": {
             "source": MEASURED_INPUTS_SOURCE,
             "date": MEASURED_INPUTS_DATE,
             "swim_css_sec_per_100m": {"value": MEASURED_CSS_SEC_PER_100M, "source": "2026-12-10 活動細部分析：甜甜課表自由式主項實游配速約 1:53/100m；快取游泳均速 3.00 km/h（2:00/100m）含技術段稀釋，不採用", "note": "游泳基底由本 CSS 直接推導：3.8km @ 113 秒/100m = 71.6 分鐘"},
-            "ftp_w": {"value": MEASURED_FTP_W, "source": "模型既有基底 FTP 205W，目標功率 140–145W（IF 0.69）", "note": "僅供對照：未直接進入單車基底計算（基底 330 分為 FTP 205W 目標配速既有設定）"},
+            "ftp_w": {"value": MEASURED_FTP_W, "source": "模型既有基底 FTP 215W，目標功率 140–145W（IF 0.69）", "note": "僅供對照：未直接進入單車基底計算（基底 330 分為 FTP 215W 目標配速既有設定）"},
             "long_ride_np_w": [
                 {"value": MEASURED_LONG_RIDE_NP_W_20261205, "date": "2026-12-05", "source": "台北～中角灣～台北 111.08km，NP 179W、IF 0.835、TSS 273.3"},
                 {"value": MEASURED_LONG_RIDE_NP_W_20261128, "date": "2026-11-28", "source": "同路線 88.11km，NP 193W、IF 0.899"},
@@ -740,10 +740,10 @@ def calculate_dynamic_226_estimate(target_monday: date) -> dict:
             "hybrid_engine": "結合 CSS 臨界水速 + BBS 物理力學 + Couzens 功率區間 + VDOT/Runalyze 馬拉松準備度 + TP 執行率",
             "riegel_power_law": f"樂觀 {format_minutes(riegel_opt)} | 中性 {format_minutes(riegel_neu)} | 保守 {format_minutes(riegel_con)} (指數 1.06–1.11)",
             "multiplier_703": f"樂觀 {format_minutes(mult_opt)} (2.12x) | 中性 {format_minutes(mult_neu)} (2.20x) | 保守 {format_minutes(mult_con)} (2.28x)",
-            "couzens_pacing": f"FTP 205W (目標 140W-145W) | 單車 {format_minutes(base_bike_mins)} | 馬拉松 {format_minutes(base_run_mins + run_fade_penalty_mins)}"
+            "couzens_pacing": f"FTP 215W (目標 140W-145W) | 單車 {format_minutes(base_bike_mins)} | 馬拉松 {format_minutes(base_run_mins + run_fade_penalty_mins)}"
         },
         "benchmark_comparison": {
-            "cohort_ftp": "205 W (68-70% 功率出巡: 140W-145W)",
+            "cohort_ftp": "215 W (65-67% 功率出巡: 140W-145W)",
             "marathon_shape_status": f"Runalyze 馬拉松準備度指數：{marathon_shape_score}%",
             "benchmark_run_volume": "35–40 km / 週 (Sub-11 標竿)",
             "benchmark_bike_volume": "120–150 km / 週 (Sub-11 標竿)",

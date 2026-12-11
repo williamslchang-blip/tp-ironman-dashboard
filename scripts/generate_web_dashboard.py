@@ -1738,7 +1738,7 @@ def generate_52_week_dashboard():
                                     </div>
                                     <div style="background:rgba(241, 245, 249,0.5); padding:8px 10px; border-radius:6px; border-left:3px solid #B45309;">
                                         <div style="font-weight:700; color:#0F172A; margin-bottom:2px;">🚴 跨海大橋 180km (東北季風 3 圈折返＋西嶼西臺特需袋)</div>
-                                        <div style="font-size:0.77rem; color:#64748B;">由蒔裡出發走縣道 201/204，接縣道 203 一路北上通過「澎湖跨海大橋」，在折返點 A (白沙) 與折返點 B (西嶼西臺停車場，特需袋 Special Needs 站) 進行 3 圈高強度抗風折返，共經過 10 次補給站！戰術：FTP 205W 設定目標 140W–145W。大橋橫風段下沉重心防側風陣風晃動；北向逆風段踏頻拉高 85–90rpm、瓦數上限壓在 165W 內防乳酸堆積；南向順風段保持空力低風阻以 135W 高速滑行。下車前最後 10km 降瓦排酸。</div>
+                                        <div style="font-size:0.77rem; color:#64748B;">由蒔裡出發走縣道 201/204，接縣道 203 一路北上通過「澎湖跨海大橋」，在折返點 A (白沙) 與折返點 B (西嶼西臺停車場，特需袋 Special Needs 站) 進行 3 圈高強度抗風折返，共經過 10 次補給站！戰術：FTP 215W 設定目標 140W–145W。大橋橫風段下沉重心防側風陣風晃動；北向逆風段踏頻拉高 85–90rpm、瓦數上限壓在 165W 內防乳酸堆積；南向順風段保持空力低風阻以 135W 高速滑行。下車前最後 10km 降瓦排酸。</div>
                                     </div>
                                     <div style="background:rgba(241, 245, 249,0.5); padding:8px 10px; border-radius:6px; border-left:3px solid #DC2626;">
                                         <div style="font-weight:700; color:#0F172A; margin-bottom:2px;">🏃 觀音亭休閒園區＋媽祖神像 42.2km 全馬 (4 圈信物手環制)</div>

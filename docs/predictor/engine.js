@@ -1638,7 +1638,7 @@ function runAdaptivePredictionClient(payload) {
 
     const ifRatio = benchmarks.if_pct / 100.0;
     const aeroFactor = ({ tt_aero: 1.02, road_clipon: 1.00, road_drop: 0.95 }[bikeType]) || 1.00;
-    let effFtp = 205.0, targetWatts = 164.0, estFlatKmh = 33.54, bikeSource = "";
+    let effFtp = 215.0, targetWatts = 164.0, estFlatKmh = 33.54, bikeSource = "";
 
     if (ftpWatts >= 70) {
         confidenceScore += 12;
@@ -1667,10 +1667,10 @@ function runAdaptivePredictionClient(payload) {
         bikeSource = `由歷史單車 PB 反推 (等效 FTP ~${Math.round(effFtp)}W)`;
         missingHints.push("可選填【積木 B：單車 FTP 或平路時速】精算六段騎法瓦數");
     } else {
-        effFtp = 205.0;
+        effFtp = 215.0;
         targetWatts = effFtp * ifRatio;
         estFlatKmh = 32.7 * Math.pow(targetWatts / 141.5, 0.175) * aeroFactor;
-        bikeSource = "TP 標竿選手基準 (FTP 205W ➔ 70.3 平路 02:41 / 226 平路 05:30)";
+        bikeSource = "TP 標竿選手基準 (FTP 215W ➔ 70.3 平路 02:41 / 226 平路 05:30)";
         missingHints.push("可選填【積木 B：單車 FTP 或平路時速】改依您的個人輸出計算");
     }
 
@@ -1680,7 +1680,7 @@ function runAdaptivePredictionClient(payload) {
         flatBikeMins = (ftpWatts >= 70 || flatSpeedKmh >= 15) ? (0.68 * flatBikeMins + 0.32 * pbFlatEquiv) : pbFlatEquiv;
     }
 
-    const wkgFactor = (205.0 / 68.0) / Math.max(1.6, effFtp / Math.max(42.0, weightKg));
+    const wkgFactor = (215.0 / 68.0) / Math.max(1.6, effFtp / Math.max(42.0, weightKg));
     const eleBikeNeuMins = (bikeEleM / 100.0) * 1.85 * Math.pow(wkgFactor, 0.65);
     let windBikeNeuMins = Math.max(0.0, (windSpeedKmh - 12.0) * 0.48 + Math.max(0.0, windGustKmh - 26.0) * 0.22) * (bikeKm / 90.0);
     if (rainProbPct >= 60) windBikeNeuMins += 2.5 * (bikeKm / 90.0);

@@ -401,7 +401,7 @@ function loadDemoScenario(type) {
         setBikeMode('ftp');
         document.getElementById('swimSecPer100m').value = '105';
         document.getElementById('weightKg').value = '68';
-        document.getElementById('ftpWatts').value = '205';
+        document.getElementById('ftpWatts').value = '215';
         document.getElementById('hmPb').value = '01:44';
         document.getElementById('weeklySwimKm').value = '8.5';
         document.getElementById('weeklyBikeKm').value = '167.5';
@@ -428,7 +428,7 @@ function loadDemoScenario(type) {
         document.getElementById('pbTotal').value = '05:15';
         document.getElementById('swimSecPer100m').value = '105';
         document.getElementById('weightKg').value = '68';
-        document.getElementById('ftpWatts').value = '205';
+        document.getElementById('ftpWatts').value = '215';
         document.getElementById('hmPb').value = '01:44';
         document.getElementById('weeklySwimKm').value = '8.5';
         document.getElementById('weeklyBikeKm').value = '167.5';
@@ -442,7 +442,7 @@ function loadDemoScenario(type) {
 
 /**
  * 套用最新實測數據（2026-12-10，TrainingPeaks 實測錨定）：
- * 賽道切為 IRONMAN 澎湖 226；游泳 CSS 113 秒/100m、FTP 205W、
+ * 賽道切為 IRONMAN 澎湖 226；游泳 CSS 113 秒/100m、FTP 215W、
  * 週訓練量 8.8／146.8／16.4 km、最長單車 111km、最長跑步 11.7km、
  * 跑步配速 301 秒/km（2026-12-03 轉換跑實測 5:01/km）、轉換跑 regular。
  * 體重 68kg 為既有預設（非實測體重）；半馬 PB 欄留空（無實測半馬成績，不編造）。
@@ -454,7 +454,7 @@ function loadMeasuredScenario() {
     setBikeMode('ftp');
     document.getElementById('swimSecPer100m').value = '113';
     document.getElementById('weightKg').value = '68';
-    document.getElementById('ftpWatts').value = '205';
+    document.getElementById('ftpWatts').value = '215';
     document.getElementById('hmPb').value = '';
     document.getElementById('runPaceSecPerKm').value = '301';
     document.getElementById('weeklySwimKm').value = '8.8';

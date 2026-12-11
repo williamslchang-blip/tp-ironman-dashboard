@@ -1,10 +1,21 @@
+## 2026-12-11：FTP 基準 205W → 215W 對齊（TrainingPeaks 運動員檔案）
+
+- **原因**：使用者 2026-12-11 確認 TrainingPeaks 運動員檔案功率閾值為 215W，儀表板模型基底 205W 已過時。模型計算本身不吃 FTP（單車基底 330 分為既有設定、游泳基底為 CSS 113 秒/100m），故預估數字不變，只改基準標示與預估器預設。
+- **修改檔案**：`scripts/estimator_226.py`（MEASURED_FTP_W 205→215、註解與 cohort_ftp「215 W (65-67% 功率出巡: 140W-145W)」）；`docs/predictor/engine.js` 與 `outputs/predictor/engine.js`（預設 effFtp 205.0→215.0、TP 標竿文字、W/kg 基準 215.0/68）；`docs/predictor/app.js` 與 `outputs/predictor/app.js`（三處預設 ftpWatts '205'→'215'）；`docs/predictor/index.html` 與 `outputs/predictor/index.html`（按鈕文案）；`scripts/generate_web_dashboard.py`（戰術文案「FTP 215W 設定目標 140W–145W」）；`scripts/validate_bike_exponent.py`（掃描 rides 的預設 ftp_w 205→215，僅 metadata）；`data/processed/validated_long_rides.json`（兩場長騎 ftp_w 205→215；TP 的 IF 0.835／0.899 與 NP/215 一致，證實 TP 本來就用 215W）；`AGENTS.md`、`CLAUDE.md`（現行規則句「不以 NP／FTP 215W 自行重算」）；`PROJECT_STATUS.md` 現行狀態敘述（實測 IF 規則、FTP 與磚跑配速對照、預估器按鈕說明）與「觀察」條目（改為已處理）。12/11 游泳更新條目的交叉驗算 payload 維持 FTP 205W 原文（當時實際用值），本次 215W 重驗結果見本條。
+- **未改**：比賽目標瓦數 140–145W、IF 0.69、單車基底 330 分、速度–功率錨點 141.5W→32.7 km/h、單車指數 0.175、預估器預設 targetWatts 164W／estFlatKmh 33.54（FTP 205 衍生校準值，留待後續決定是否重校）；五支一次性計畫／策略腳本（build_daily_plan.py 等，內含 FTP 205W 區間表，使用者已說先這樣）；歷史 dated 條目。
+- **完賽預估（未變）**：`estimator_226.py --date 2026-12-11`（視窗 2026/11/13–12/10），澎湖 226 樂觀 10:56／中性 11:33／保守 12:27，與 watch run 相同；通用 226 10:53／11:12／11:37。儀表板重產後主頁關鍵數字 10:56／11:33／12:27 命中。
+- **其他賽道交叉驗算（client 引擎，FTP 215W 預設重驗）**：Challenge Taiwan 226 樂觀 11:10／中性 11:37／保守 12:26；蘭卡威 226 樂觀 11:22／中性 11:58／保守 13:00；信心 74%。與 12/11 watch run 的 FTP 205W 驗算（11:13／11:40／12:30；11:25／12:02／13:04）相比各快約 2–3 分鐘（目標瓦數 141.5W→148.35W，平路均速 32.7→約 33.0 km/h）。驗算腳本為一次性臨時檔，已刪除，未進 repo。
+- **單車指數驗證**：`python3 scripts/validate_bike_exponent.py` 建議 KEEP：維持 0.175，有效長騎 2 場，隱含指數中位數 NP 法 0.187（與現行值差距 < 0.05），敏感度區間 [0.000, 0.377] 涵蓋現行值。FTP 不進驗證計算，結果不受本次變更影響。
+- **待決定（未處理）**：目標瓦數 140–145W 在 FTP 215W 下對應 IF 約 0.65–0.67（原 0.69）；是否把比賽目標瓦數上調至 IF 0.69 對應的約 148W，留待使用者／Antigravity／Codex 決定。本次未動目標瓦數與單車基底。
+- **驗證**：`node tests/dashboard_navigation.test.cjs` PASS；`node tests/weekly_review_chart.test.cjs` PASS；`python3 -m unittest tests.test_weekly_review tests.test_estimator_splits` 11 tests OK；本機靜態伺服器主頁與預估器頁皆 HTTP 200。
+
 ## 2026-12-11：新活動 甜甜課表（游泳）更新
 
 - **新活動**：2026-12-11 甜甜課表（游泳，activity 4091147933），2800m／56 分鐘（計畫 75 分，時間達成率 74.6%），TSS 82.24／計畫 91.1（達成率 90.3%），IF 0.959／計畫 0.9，均心率 124，RPE 3、感覺 3。技術練習（Drill）＋自由式混合共 26 趟，後段自由式趟次心率升至 146–151；無計畫課表結構可比對間歇達標，無教練留言、無使用者備註、無身體警訊。來源：TrainingPeaks API（TrainingDojo get_activity_detail，2026-12-11 拉取）。
 - **完賽預估（estimator_226.py，--date 2026-12-11）**：估算窗口截至上週日（2026/11/13–12/10），今日游泳尚未進入窗口，數字與上一輪相同。澎湖 226：樂觀 10:56／中性 11:33／保守 12:27（賽道修正 +21 分鐘）；通用 226：10:53／11:12／11:37；墾丁 70.3（乘數法）：05:14／05:24／05:36。4 週均量 游 9.51／單車 136.2／跑 16.3 km，執行率 69.9%，馬拉松準備度 47.9%、跑步衰退 18.2 分。
 - **其他賽道交叉驗算（方法不同：docs/predictor 前端 client 引擎 runAdaptivePredictionClient，node 帶入實測 payload：CSS 113 秒/100m、FTP 205W、4 週均量 9.51／136.2／16.3 km、最長單騎 111.08km、最長單跑 11.71km、轉換跑 301 秒/km；體重無實測值採預設 68kg）**：Challenge Taiwan 226 樂觀 11:13／中性 11:40／保守 12:30；蘭卡威 226 樂觀 11:25／中性 12:02／保守 13:04；信心 74%（皆缺積木 A 歷史 PB）。驗算腳本為一次性臨時檔，已刪除，未進 repo。
 - **單車指數驗證**：新活動為游泳，非戶外長騎，未追加 validated_long_rides.json。`python3 scripts/validate_bike_exponent.py` 建議 KEEP：維持 0.175，有效長騎 2 場，隱含指數中位數 NP 法 0.187（與現行值差距 < 0.05），敏感度區間 [0.000, 0.377] 涵蓋現行值。未改 engine.js。
-- **觀察（未處理）**：TrainingPeaks 運動員檔案的功率閾值為 215W，與儀表板模型基底 FTP 205W 不同。未改模型，留待使用者／Antigravity／Codex 決定是否對齊。
+- **觀察（已處理，2026-12-11）**：TrainingPeaks 運動員檔案的功率閾值為 215W，儀表板模型基底已於 2026-12-11 由 FTP 205W 對齊為 215W（使用者確認）。模型計算本身不吃 FTP（單車基底 330 分為既有設定、游泳基底為 CSS 113 秒/100m），澎湖 226 三版預估未變；預估器預設 FTP 改為 215W 後，目標瓦數 140W–145W 對應 IF 由 0.69 降為約 0.65–0.67——是否把比賽目標瓦數上調至 IF 0.69 對應的約 148W，留待使用者／Antigravity／Codex 決定。
 - **修改檔案**：新增 `data/processed/measured_sessions_2026-12-11.json`；更新 `data/processed/seen_activities.json`（18 筆）；重產 `outputs/index.html` 並同步 `docs/index.html`（W50 納入今日游泳：游泳 2.8km、執行率 20.7%）。未改 `data/raw/`、未改 `.github/workflows/daily_update.yml`、未提交 `data/processed/seen_activities.json`（排程水位檔）。
 - **驗證**：`node tests/dashboard_navigation.test.cjs` PASS；`node tests/weekly_review_chart.test.cjs` PASS；`python3 -m unittest tests.test_weekly_review` 10 tests OK；本機靜態伺服器主頁與預估器頁皆 HTTP 200，關鍵數字 10:56／11:33／12:27 命中。
 
@@ -26,7 +37,7 @@
 - **改動（`scripts/generate_web_dashboard.py`）**：新增 `_refresh_benchmark_advice()`，每次產生儀表板時以 `data/processed/validated_long_rides.json` 的最新長騎清單重刷提醒與總結（新長騎出現時提醒跟著更新；無該檔或無可用長騎時保留估算器版本）；模板三張卡片的寫死提醒改為 `${benchAdviceHtml.*}`（產生時以 `escBench` 轉義後嵌進 HTML），總結沿用 `${bench.sub11_coach_advice}`；游泳卡片標題由「Sub-11 標竿：1h05m – 1h10m」改為「Sub-11 藍圖：1h12m」（藍圖本身未改；單車 5h20m–5h30m、跑步 3h45m–4h00m 的區間上緣本就與藍圖一致，未動）。
 - **游泳標竿對齊**：以藍圖 1h12m 為準（3.8km 約 1:54/100m）；實測 CSS 1:53/100m 已達藍圖配速，建議寫「以此推算 3.8km 約 72 分」；若 CSS 慢於藍圖，建議改寫落差秒數與推算時間（測試覆蓋 CSS 2:00 的情況）。
 - **W50 新版提醒與總結（2026-12-07 視窗，4 週均量 8.81／146.8／16.4 km）**：游泳——「實測 CSS 1:53/100m，已達藍圖配速（3.8km 1h12m 約 1:54/100m）；以此推算 3.8km 約 72 分。」「週均 8.81km，在標竿區間 7.0–9.0km 內。游泳衰退 0 分；比賽照藍圖配速游、定位動作保持流暢，保留體力給單車與全馬。」單車——「長騎實測 NP 179W（12/05）與 193W（11/28），皆高於比賽目標 140–145W，目標瓦數有餘裕。長騎實際 IF 0.83／0.90，高於比賽目標 IF 0.69。也高於課表計畫 IF 0.78，留意長騎是否每次都騎過頭。比賽日仍以 140–145W 為目標，不要照長騎的強度騎。（註：11/28 場次有低胎壓干擾，該場數值僅供參考）」「週均 146.8km，在標竿區間 120–150km 內。單車衰退 0 分。」跑步——「週均 16.4km，僅達標竿 35km 的 47%；馬拉松準備度 54.8%、後段衰退約 15.8 分。」「最長單次跑步 11.7km 還是 800m 間歇課總里程（含暖身與休息），非連續長跑，長距離衝擊剛性尚未建立；轉換跑實測 5:01/km，快於比賽目標配速 5:41/km，短程強度足夠。優先把週跑量穩步拉升，避免一次補足差額。」總結——「游泳 CSS 1:53 已達藍圖配速；單車週均 146.8km 已達標竿，長騎 NP 179/193W 顯示目標瓦數有餘裕；跑步週均 16.4km 僅 47%。全馬仍是 Sub-11 的最關鍵瓶頸——馬拉松準備度 54.8%、衰退約 15.8 分，優先穩步拉升跑量、建立長距離衝擊剛性。」
-- **誠實限制**：實測 IF 以 TrainingPeaks 記錄值引用（0.835／0.899，顯示為 0.83／0.90），不以 NP／FTP 205W 自行重算（TP 以自家 FTP 設定計 IF，重算會與記錄值矛盾）。各週的 `measured_inputs` 皆為最新實測快照（2026-12-10），故各週基準對比建議目前相同（與既有估算器行為一致）；無實測數據時退回中性說法，不編造。
+- **誠實限制**：實測 IF 以 TrainingPeaks 記錄值引用（0.835／0.899，顯示為 0.83／0.90），不以 NP／FTP 215W 自行重算（TP 以自家 FTP 設定計 IF，重算會與記錄值矛盾）。各週的 `measured_inputs` 皆為最新實測快照（2026-12-10），故各週基準對比建議目前相同（與既有估算器行為一致）；無實測數據時退回中性說法，不編造。
 - **驗證**：新增 `tests/test_benchmark_advice.py`（7 項：當週視窗對照實測數據、CSS 低於藍圖、瓶頸隨數據翻轉、無數據退回中性、無長騎誠實說明、IF 依日期掛接、metrics 往返）；`python3 -m unittest tests.test_benchmark_advice tests.test_weekly_review tests.test_estimator_splits` 18 tests OK；`node tests/dashboard_navigation.test.cjs` PASS；`node tests/weekly_review_chart.test.cjs` PASS；本機靜態伺服器 curl 主頁與預測器頁皆 HTTP 200；解析 `outputs/index.html` 與 `docs/index.html` 內嵌 WEEKS_DATA 驗證 W50 提醒與總結一致、舊寫死字串（1:42–1:50、1h05m、寫死總結句）已清（「1:42」殘留皆為 11:42 等完賽時間，無關）；`AGENTS.md`、`CLAUDE.md`、`README.md` 已同步更新。
 - **未改**：計算數字（4 週均量、達標率、衰退、準備度）；藍圖本身（游泳 1h12m／單車 5h30m／全馬 4h00m）；單車 0.175 指數；賽道模板；未動 `data/raw/`、未改 `.github/workflows/daily_update.yml`；未提交 `data/processed/seen_activities.json`（排程水位檔）。
 
@@ -60,7 +71,7 @@
   - B3：226／70.3 總數改由同一組分項加總（順序護欄同步調跑步分項）；新增 `tests/test_estimator_splits.py`（分項和＝總數，允差 2 分鐘）。
   - B4：前端 `engine.js` 缺訓練量欄位以 0 計衰退（舊 1.0＝滿分），移除跑步 0.3 下限；未填任何訓練量時不扣衰退但不加信心分、列入 missingHints。
   - B5：當週總覽近 4 週距離均量改以 ISO 週歸屬加總 `prior_weeks` 各週（分子分母同一週集合）。
-  - B6：游泳基底由實測 CSS 直接推導（3.8km @ 113 秒/100m＝71.6 分，舊寫死 72 分）；`measured_inputs` 改誠實文案：只有 CSS 與 4 週均量／執行率進計算，FTP 205W 與磚跑配速僅供對照，跑步基底維持 240 分。
+  - B6：游泳基底由實測 CSS 直接推導（3.8km @ 113 秒/100m＝71.6 分，舊寫死 72 分）；`measured_inputs` 改誠實文案：只有 CSS 與 4 週均量／執行率進計算，FTP 215W 與磚跑配速僅供對照，跑步基底維持 240 分。
   - B7：預測器 Step 3 與儀表板預估區加註「前後端衰退／執行率定義不同，不可直接比較」。
   - B8：`fmtPaceKm`／`fmtSwimPace100m` 改總秒數換算（`fmtPaceKm(59.93, 10)` 現為 6:00/km）。
   - B9：VI 改標「僅供參考，不進預估」；0.175 指數加註解（保守經驗係數，理論約 0.33，改動需使用者決定＋實測長騎驗證），數值未改。
@@ -524,7 +535,7 @@ e.search(r'(Base|Build)\s*(\d+)-(\d+)')），而歷史快取中每週一皆有 D
   - 修改 `scripts/estimator_226.py`：`ROOT` 由寫死 Windows 路徑改為 `Path(__file__).resolve().parent.parent`（Linux 可攜）；新增 `MEASURED_INPUTS` 具名常數（CSS 113 秒/100m、FTP 205W、長騎 NP 179W／193W、轉換跑 301 秒/km、最長單車 111.08km、最長跑步 11.71km、體能 91／84／-1、4 週均量），回傳 dict 新增 `measured_inputs`；游泳基底 72 分鐘經 CSS 驗證維持不變；預估區間算法未動。
   - 修正 `active_weeks` 籬笆錯誤：28 天窗口舊寫法以 27/7＝3.857 作除數，高估週均量約 3.7%，與總覽（除以 4 個 ISO 週）不一致；修正為 4.0。修正後週均量 8.81／146.84／16.44 km，run_fade 15.8 分鐘，馬拉松準備度 54.8%。
   - 澎湖 226 新預估（W50，窗口 2026/11/09–12/06）：樂觀 10:56（10:48–11:04）、中性 11:24（11:12–11:36）、保守 12:19（12:04–12:39）；賽道修正 +21 分鐘。瓶頸為跑量（週均 16.4km，僅達目標 35km 約 47%），Sub-11 目標 10:54 只落在樂觀區間內。
-  - 預估器前端（`docs/predictor/`）新增「📍 套用最新實測數據（2026-12-10）」按鈕（`loadMeasuredScenario()`）：自動切賽道為澎湖 226，填入游泳 113 秒/100m、FTP 205W、週訓練量 8.8／146.8／16.4、最長單車 111km、最長跑步 11.7km、轉換跑 301 秒/km；體重 68kg 標明為既有預設非實測，半馬 PB 留空不編造。前端 client 引擎同一組 payload 驗算：中性 11:48（賽道爬升／風／氣溫修正 +37 分鐘），與 estimator 為不同模型，數字差異屬預期。
+  - 預估器前端（`docs/predictor/`）新增「📍 套用最新實測數據（2026-12-10）」按鈕（`loadMeasuredScenario()`）：自動切賽道為澎湖 226，填入游泳 113 秒/100m、FTP 215W、週訓練量 8.8／146.8／16.4、最長單車 111km、最長跑步 11.7km、轉換跑 301 秒/km；體重 68kg 標明為既有預設非實測，半馬 PB 留空不編造。前端 client 引擎同一組 payload 驗算：中性 11:48（賽道爬升／風／氣溫修正 +37 分鐘），與 estimator 為不同模型，數字差異屬預期。
   - 注意：最長跑步 11.71km 來自 12/01 800m 間歇課表總里程（含暖身／組間休息），非連續長跑 LSD。
 - **其他修改**：`scripts/generate_articles_page.py` 僅修正 `ROOT` 路徑（產生器結尾會呼叫它）。
 - **驗證**：`python3 scripts/generate_web_dashboard.py` 成功產生並以 `cp` 同步至 `docs/`；`node --check`（engine.js、app.js、weekly-review.js）通過；`node tests/dashboard_navigation.test.cjs` PASS；`node tests/weekly_review_chart.test.cjs` PASS；`python3 -m unittest tests.test_weekly_review` 7 tests OK；本機靜態伺服器 curl 確認 W50 總覽數字與預估器按鈕皆存在，舊的 9.14／152.28 週均量已消失。

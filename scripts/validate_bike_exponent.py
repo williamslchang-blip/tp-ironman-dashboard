@@ -109,7 +109,7 @@ def load_rides():
                 "avg_power_w": avg_w,
                 "np_w": np_w,
                 "avg_speed_kmh": speed,
-                "ftp_w": s.get("ftp_w", 205),
+                "ftp_w": s.get("ftp_w", 215),
                 "flags": s.get("flags", []),
                 "source": f"{path.name}",
             })
