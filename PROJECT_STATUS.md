@@ -1,3 +1,11 @@
+## 2026-12-11：新增本機 19:50 輕量遠端觸發器 (`TP_Daily_1950_RemoteTrigger`) 解決 GitHub Actions 排程延遲
+
+- **原因**：實測確認 GitHub Actions 公開 repo 內建 `on: schedule` 佇列經常延遲 6–17 小時（20:41 仍未觸發 19:50 排程），而 `workflow_dispatch` 可於 3 秒內即時啟動。
+- **變更內容**：
+  - 新增 `scripts/trigger_gh_daily_update.ps1`：僅呼叫 `gh workflow run daily_update.yml -R williamslchang-blip/tp-ironman-dashboard --ref main` 並寫入本機 `logs/gh_remote_trigger.log`，完全不動本機 git（零搶推衝突）。
+  - 本機 Windows 工作排程註冊 **`TP_Daily_1950_RemoteTrigger`**（每日 19:50、`StartWhenAvailable`、`AllowStartIfOnBatteries`）。
+  - 同步更新 `AGENTS.md`、`CLAUDE.md`、`README.md`。
+
 ## 2026-12-11：納入「Muse 上傳更新由 Antigravity ＋ Codex 雙邊校對」永久規範
 
 - **原因**：使用者確認三方分工後，明確指定網頁版 Muse（點點）上傳更新後，由本機 Antigravity ＋ 本地端 Codex 負責校對把關。
