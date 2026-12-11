@@ -16,7 +16,7 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 
 import sys
-ROOT = Path(r"C:\Users\User\Desktop\TP")
+ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "scripts") not in sys.path:
     sys.path.append(str(ROOT / "scripts"))
 from estimator_226 import calculate_dynamic_226_estimate

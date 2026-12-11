@@ -1,3 +1,20 @@
+## 2026-12-11：修復每日自動更新 GitHub Actions（403／跨平台／Pages 自動部署）並打通網頁版 Muse 雙路徑更新與推送
+
+- **原因**：每日自動更新 workflow（`.github/workflows/daily_update.yml`）自 2026-11-20 起連續失敗（含今日 13:08 UTC+8 run `48718385828`）。經 Antigravity 與本地端 Codex 協同審查，發現除 repo 預設 `default_workflow_permissions: read` 導致 `github-actions[bot]` 推送 403 外，還存在四項隱藏問題：(1) `scripts/sync_calendar.py` 寫死 Windows 路徑 `C:\Users\User\Desktop\TP`，在 Linux runner 與網頁版 Muse VM 上找不到設定檔而跳過同步（`fetch_weekly_articles.py`、`tp_weekly_strength.py` 亦同）；(2) `daily_update.yml` 未安裝 `pandas`/`python-docx` 且 `daily_update.py` 吞掉錯誤碼；(3) Legacy branch-based GitHub Pages 不會被 `GITHUB_TOKEN` 推送自動觸發重建；(4) 未設定 `TZ: Asia/Taipei`、無資料變化仍因 `last_synced`/生成時間戳產生無意義 diff、以及整點 cron (`0 12 * * *`) 易遇排程擁塞延遲。
+- **修改檔案**：
+  - `requirements.txt`（新增）：固定依賴範圍 `pandas>=2.0,<4`、`python-docx>=1.1,<2`，供 GitHub Actions 與網頁版 Muse Linux VM 共用。
+  - `scripts/sync_calendar.py`：改為動態推導 `ROOT = Path(__file__).resolve().parent.parent`、支援 `TRAININGPEAKS_CALENDAR_URL` 環境變數覆寫、缺設定／損毀快取／網路失敗／空 feed 改為 fail-fast 非零退出、內容未變時保留既有 `last_synced` 並略過重寫、變更時採暫存檔原子寫入。
+  - `scripts/daily_update.py`：各步驟與 `verify_cache_integrity()` 改為 fail-fast 非零退出；呼叫 `generate_execution_report.py` 時帶 `--no-sync` 避免重複拉取 iCal。
+  - `scripts/generate_execution_report.py`：新增 `--no-sync`、快取缺失／損毀 fail-fast；比對排除時間戳後的 Markdown 內容，無實質變動時略過重寫 `.md` 與 `.docx` 避免無意義二進位 diff。
+  - `scripts/generate_web_dashboard.py`：`load_cache()` 與 `generate_current_articles_page()` 改為 fail-fast（`measured_sessions_*.json` 缺檔仍維持誠實顯示「—」不報錯）。
+  - `scripts/package_for_web.py`：移除舊 Windows 外部 predictor 路徑覆寫分支，統一以 `docs/predictor/` 為正式來源鏡像至 `outputs/predictor/`；驗證核心產出存在並僅在位元組變動時複製。
+  - `scripts/fetch_weekly_articles.py`、`scripts/tp_weekly_strength.py`：修正硬編碼 Windows 路徑為 `Path(__file__).resolve().parent.parent`。
+  - `.github/workflows/daily_update.yml`：宣告最小必要權限（`contents: write`、`pages: write`、`id-token: write`，維持 repo 預設權限為 `read`）、升級至 `checkout@v4`／`setup-python@v5`、設定 `TZ: Asia/Taipei`、安裝 `requirements.txt`、排程微調為 `7 12 * * *`（台灣 20:07 避開整點擁塞；保留 `workflow_dispatch`）、加上 `concurrency`、僅 stage `data/raw/calendar_cache.json outputs/ docs/` 並於遠端先行推進時自動重新抓取重產重試（不強推），推送後同流程直接執行 `deploy-pages` job（指定 checkout 剛推送之 `head_sha`）部署至 GitHub Pages。
+  - `.github/workflows/deploy-pages.yml`（新增）：監聽 `push` 至 `main` 的 `docs/**`（及 `workflow_dispatch`），讓網頁版 Muse 或本機直接 `git push origin main` 時自動部署至 GitHub Pages。
+  - `tests/test_daily_update_safety.py`（新增）：驗證動態根目錄、缺設定／空 feed fail-fast、無變化保留 `last_synced`、與 `package_for_web.py` 必備檔檢查與 predictor 鏡像。
+  - `README.md`、`AGENTS.md`、`CLAUDE.md`：同步記錄 `requirements.txt`、GitHub Pages Actions 雙工作流與網頁版 Muse 雙路徑更新規則。
+- **驗證**：`python -m unittest tests.test_weekly_review tests.test_estimator_splits tests.test_benchmark_advice tests.test_daily_update_safety` 23 tests OK；`node tests/dashboard_navigation.test.cjs` PASS；`node tests/weekly_review_chart.test.cjs` PASS；`node tests/predictor_course_templates.test.cjs` PASS；`generate_execution_report.py --current-week --no-sync` 連續執行兩次驗證第二次跳過重寫。後續將切換 GitHub Pages 為 GitHub Actions 模式、推送 `main` 並以 `gh workflow run daily_update.yml --ref main` 實測推送、部署與無變更冪等性。
+
 ## 2026-12-11：70.3 目標瓦數 162–166W → 約 172W、週報模板爬坡上限 174W → 約 183W（FTP 215W 衍生數字一併修正）
 
 - **原因**：使用者 2026-12-11 決定把上一輪留下的兩個待決定項一併修正：70.3 目標瓦數 162–166W 為 FTP 205W 下 0.80 IF 的衍生值，FTP 215W 下 0.80 IF 約為 172W；週報模板「爬坡嚴守 174W (85% FTP) 上限」的 174W 為 205W 的 85%，FTP 215W 下應為約 183W。

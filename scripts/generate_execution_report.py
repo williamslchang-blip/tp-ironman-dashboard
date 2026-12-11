@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import io
 import re
 import json
 import argparse
+import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -74,6 +76,14 @@ def table_geometry(table, widths):
             tcpr.append(margins)
             cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
 
+def _normalize_md_for_diff(text: str) -> str:
+    return re.sub(
+        r"\*\*生成時間\*\*：\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}",
+        "**生成時間**：<TIMESTAMP>",
+        text,
+    )
+
+
 def build_report(target_date: date):
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     
@@ -82,14 +92,13 @@ def build_report(target_date: date):
     sunday = monday + timedelta(days=6)
     week_num = monday.isocalendar().week
     
-    # Load cache
-    cache = {}
-    if CACHE_FILE.exists():
-        try:
-            with open(CACHE_FILE, "r", encoding="utf-8") as f:
-                cache = json.load(f)
-        except Exception as e:
-            print("Error loading cache:", e)
+    # Load cache (fail fast if missing or corrupt)
+    if not CACHE_FILE.exists():
+        raise FileNotFoundError(f"Calendar cache file not found: {CACHE_FILE}")
+    with open(CACHE_FILE, "r", encoding="utf-8") as f:
+        cache = json.load(f)
+    if not isinstance(cache, dict):
+        raise ValueError(f"Invalid calendar cache format in {CACHE_FILE}: expected JSON object.")
             
     # Group cached events by date
     week_events = []
@@ -139,9 +148,10 @@ def build_report(target_date: date):
         
     overall_completion = (total_actual_time / total_planned_time * 100) if total_planned_time > 0 else 0
     
-    # --- 1. Write Markdown Report ---
+    # --- 1. Build Markdown Report in memory ---
     md_path = OUT_DIR / f"{monday.year}-W{week_num:02d}_當週執行率回顧報告.md"
-    with open(md_path, "w", encoding="utf-8") as f:
+    docx_path = OUT_DIR / f"{monday.year}-W{week_num:02d}_當週執行率回顧報告.docx"
+    with io.StringIO() as f:
         f.write(f"# 鐵人三項當週訓練執行率回顧報告 (W{week_num:02d})\n\n")
         f.write(f"本報告回顧了當週 (**{monday:%Y-%m-%d}** 至 **{sunday:%Y-%m-%d}**) 的 TrainingPeaks 計畫執行狀況。\n")
         f.write(f"**生成時間**：{datetime.now().strftime('%Y-%m-%d %H:%M:%S')} | **整體時間執行率**：{overall_completion:.1f}%\n\n")
@@ -282,11 +292,18 @@ def build_report(target_date: date):
         f.write("- **補水與電解質補充**：高溫與大消耗訓練後，持續每 1–2 小時補充含電解質飲品，直至尿液顏色恢復清澈淡黃。\n")
         f.write("- **醣類與蛋白質黃金窗口**：課表後 30 分鐘內充足補充碳水化合物與每公斤體重 1.5–2.0g 優質蛋白質，促進肌糖原快速回補與肌纖維修復。\n")
         f.write("- **睡眠管理與超補償**：維持每晚 8 小時優質深層睡眠，促進生長激素分泌以利神經系統吸收本週超補償效益。\n\n")
-            
+        md_content = f.getvalue()
+
+    if md_path.exists() and docx_path.exists():
+        existing_md = md_path.read_text(encoding="utf-8")
+        if _normalize_md_for_diff(existing_md) == _normalize_md_for_diff(md_content):
+            print(f"Execution report unchanged; skipping rewrite: {md_path}")
+            return
+
+    md_path.write_text(md_content, encoding="utf-8")
     print(f"Markdown report generated: {md_path}")
     
     # --- 2. Write DOCX Report ---
-    docx_path = OUT_DIR / f"{monday.year}-W{week_num:02d}_當週執行率回顧報告.docx"
     doc = Document()
     section = doc.sections[0]
     section.page_width, section.page_height = Inches(8.5), Inches(11)
@@ -514,6 +531,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--date", help="指定日期 YYYY-MM-DD，預設為今日")
     parser.add_argument("--current-week", action="store_true", help="強制以今日所在的當週計算執行率")
+    parser.add_argument("--no-sync", action="store_true", help="略過內建 calendar sync（由上游流程已完成同步時使用）")
     args = parser.parse_args()
     
     if args.current_week:
@@ -525,15 +543,17 @@ def main():
         if anchor.weekday() in (0, 1, 2):  # Mon, Tue, Wed
             anchor = anchor - timedelta(days=anchor.weekday() + 1)  # Target last Sunday
 
-    # Automatically sync first
-    try:
+    # Automatically sync first unless caller already synced
+    if not args.no_sync:
         from sync_calendar import sync
         print("Syncing calendar before generating report...")
         sync()
-    except Exception as e:
-        print("Calendar sync skipped or failed:", e)
         
     build_report(anchor)
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as exc:
+        print(f"ERROR: Execution report generation failed: {exc}", file=sys.stderr)
+        sys.exit(1)

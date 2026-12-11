@@ -9,7 +9,10 @@
 - `CLAUDE.md`：Claude Code 需要遵守的專案規則
 - `2026_07_strength_schedule.docx`：七月肌力課表 Word 版本
 - `build_july_strength_doc.py`：生成七月肌力課表的腳本
-- `scripts/sync_calendar.py`：下載並使用穩定複合式 Key (`stable_id`) 去重快取 TrainingPeaks ical 行事曆事件的腳本
+- `requirements.txt`：每日更新鏈與網頁版 Muse Linux VM 共用之 Python 依賴清單（`pandas`、`python-docx`）
+- `.github/workflows/daily_update.yml`：每日自動更新（`7 12 * * *`＝台灣 20:07，避開整點擁塞；支援 `workflow_dispatch`）與同流程 GitHub Pages 部署
+- `.github/workflows/deploy-pages.yml`：監聽 `main` 分支 `docs/**` 推送之 GitHub Pages 自動部署（支援網頁版 Muse 與本機直接 `git push origin main`）
+- `scripts/sync_calendar.py`：下載並使用穩定複合式 Key (`stable_id`) 去重快取 TrainingPeaks ical 行事曆事件的腳本（跨平台動態路徑、支援 `TRAININGPEAKS_CALENDAR_URL` 環境變數、fail-fast 與原子寫入）
 - `scripts/fetch_weekly_articles.py`：每週自動擷取五大鐵人權威網站新文章、進行中文翻譯並產出英文與中文版報告的腳本（2026-12-10 起：若該週已有人工綜合結論 JSON，section 五就用它，絕不以標題拼貼覆蓋；無 JSON 時 fallback 先濾罐頭句）
 - `scripts/weekly_synthesis.py`：鐵人新知「綜合結論＋建議」共用模組（讀取／渲染 `data/processed/weekly_synthesis/<YYYY>-W<ww>.json`、過濾罐頭句與斷句）
 - `data/processed/weekly_synthesis/`：每週人工撰寫的綜合結論＋建議資料檔（2026-12-10 起，每條含結論、建議、來源文章標題與原文連結；本台 VM 無 Gemini key，無法由腳本自動產出）
@@ -69,5 +72,6 @@
 - tests/test_benchmark_advice.py：Sub-11 基準對比提醒與總結由實測數據生成測試（2026-12-10 新增）。
 - tests/predictor_course_templates.test.cjs：預測器賽道模板稽核測試（CT 226 兩圈複製、51.5 前段估計、蘭卡威 2026 新路線、各模板 data_note）（2026-12-10 新增）。
 - tests/weekly_review_chart.test.cjs：折線分段與缺資料測試。
-- 驗證：node tests/dashboard_navigation.test.cjs；node tests/weekly_review_chart.test.cjs；python -m unittest discover -s tests -p test_weekly_review.py。
+- tests/test_daily_update_safety.py：跨平台根目錄、缺設定／空 feed fail-fast、無變更保留時間戳與打包安全測試（2026-12-11 新增）。
+- 驗證：node tests/dashboard_navigation.test.cjs；node tests/weekly_review_chart.test.cjs；node tests/predictor_course_templates.test.cjs；python -m unittest tests.test_weekly_review tests.test_estimator_splits tests.test_benchmark_advice tests.test_daily_update_safety。
 - 圖表總時間是三項合計，不含其他活動；缺資料不補零，週次可點選、圖例可切換。原始詳細回顧可展開。

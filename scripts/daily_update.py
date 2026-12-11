@@ -14,18 +14,26 @@ def run_step(cmd_args: list[str], desc: str) -> bool:
     print(f"=== {desc} ===")
     res = subprocess.run(cmd_args, cwd=ROOT)
     if res.returncode != 0:
-        print(f"Warning: {desc} exited with code {res.returncode}")
+        print(f"ERROR: {desc} exited with code {res.returncode}", file=sys.stderr)
         return False
     return True
 
 def verify_cache_integrity() -> bool:
     print("=== 1.5 Verifying Data Integrity & Checking Anomalies ===")
     if not CACHE_FILE.exists():
-        print("Cache file does not exist!")
+        print("ERROR: Cache file does not exist!", file=sys.stderr)
         return False
-        
-    with open(CACHE_FILE, "r", encoding="utf-8") as f:
-        cache = json.load(f)
+
+    try:
+        with open(CACHE_FILE, "r", encoding="utf-8") as f:
+            cache = json.load(f)
+    except Exception as exc:
+        print(f"ERROR: Failed to parse cache file: {exc}", file=sys.stderr)
+        return False
+
+    if not isinstance(cache, dict) or not cache:
+        print("ERROR: Cache file is empty or malformed!", file=sys.stderr)
+        return False
         
     print(f"[Verification] Total active events in cache: {len(cache)}")
     
@@ -60,22 +68,20 @@ def verify_cache_integrity() -> bool:
 
 def main():
     print(f"Starting Daily 8:00 PM Automation Update: {datetime.now().isoformat()}")
-    
-    # 1. Sync TrainingPeaks iCal calendar
-    run_step([sys.executable, "scripts/sync_calendar.py"], "1. Syncing TrainingPeaks Calendar")
-    
-    # 1.5 Verify Data Integrity
-    verify_cache_integrity()
-    
-    # 2. Update Current Week Execution Rate Report
-    run_step([sys.executable, "scripts/generate_execution_report.py", "--current-week"], "2. Updating Current Week Execution Rate Report")
-    
-    # 3. Regenerate 52-Week Web Dashboard & Merged Articles
-    run_step([sys.executable, "scripts/generate_web_dashboard.py"], "3. Regenerating Web Dashboard & Articles")
-    
-    # 4. Package outputs to docs/ deployment folder
-    run_step([sys.executable, "scripts/package_for_web.py"], "4. Packaging to docs/ Deployment Directory")
-    
+
+    steps = [
+        ("1. Syncing TrainingPeaks Calendar", lambda: run_step([sys.executable, "scripts/sync_calendar.py"], "1. Syncing TrainingPeaks Calendar")),
+        ("1.5 Verifying Data Integrity", verify_cache_integrity),
+        ("2. Updating Current Week Execution Rate Report", lambda: run_step([sys.executable, "scripts/generate_execution_report.py", "--current-week", "--no-sync"], "2. Updating Current Week Execution Rate Report")),
+        ("3. Regenerating Web Dashboard & Articles", lambda: run_step([sys.executable, "scripts/generate_web_dashboard.py"], "3. Regenerating Web Dashboard & Articles")),
+        ("4. Packaging to docs/ Deployment Directory", lambda: run_step([sys.executable, "scripts/package_for_web.py"], "4. Packaging to docs/ Deployment Directory")),
+    ]
+
+    for desc, fn in steps:
+        if not fn():
+            print(f"ABORTED: Daily Update failed at step: {desc}", file=sys.stderr)
+            sys.exit(1)
+
     print("Daily Update Finished Successfully!")
 
 if __name__ == "__main__":

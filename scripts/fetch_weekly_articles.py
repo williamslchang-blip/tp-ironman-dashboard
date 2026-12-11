@@ -26,7 +26,7 @@ HEADERS = {
     "Accept-Language": "en-US,en;q=0.5",
 }
 
-ROOT_DIR = Path(r"C:\Users\User\Desktop\TP")
+ROOT_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = ROOT_DIR / "outputs" / "weekly"
 
 def parse_pub_date(pub_date_str):

@@ -110,13 +110,13 @@ def simple_md_to_html(md_text: str) -> str:
 
 
 def load_cache():
-    if CACHE_FILE.exists():
-        try:
-            with open(CACHE_FILE, "r", encoding="utf-8") as f:
-                return json.load(f)
-        except Exception as e:
-            print("Error loading cache:", e)
-    return {}
+    if not CACHE_FILE.exists():
+        raise FileNotFoundError(f"Calendar cache file not found: {CACHE_FILE}")
+    with open(CACHE_FILE, "r", encoding="utf-8") as f:
+        cache = json.load(f)
+    if not isinstance(cache, dict):
+        raise ValueError(f"Invalid calendar cache format in {CACHE_FILE}: expected JSON object.")
+    return cache
 
 
 def build_daily_feedback_cards(events, measured=None):
@@ -1834,11 +1834,8 @@ def generate_52_week_dashboard():
     OUT_INDEX.write_text(html, encoding="utf-8")
     print("Full Web-Native 52-Week Dashboard generated successfully at:", OUT_INDEX)
 
-    try:
-        from generate_articles_page import generate_current_articles_page
-        generate_current_articles_page()
-    except Exception as e:
-        print("Could not generate standalone articles page:", e)
+    from generate_articles_page import generate_current_articles_page
+    generate_current_articles_page()
 
 if __name__ == "__main__":
     generate_52_week_dashboard()

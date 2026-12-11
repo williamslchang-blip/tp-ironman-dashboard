@@ -1,3 +1,5 @@
+import os
+import sys
 import urllib.request
 import re
 import json
@@ -5,9 +7,24 @@ from datetime import datetime, date, timedelta
 from pathlib import Path
 from collections import defaultdict
 
-ROOT = Path(r"C:\Users\User\Desktop\TP")
+ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config" / "trainingpeaks_calendar_url.txt"
 CACHE_FILE = ROOT / "data" / "raw" / "calendar_cache.json"
+
+SEMANTIC_FIELDS = (
+    "date",
+    "summary",
+    "uid",
+    "tp_uid",
+    "type",
+    "planned_time",
+    "actual_time",
+    "planned_dist",
+    "actual_dist",
+    "speed",
+    "pace",
+    "original_plan",
+)
 
 def unfold(text):
     result = []
@@ -35,32 +52,41 @@ def parse_time_str(time_str):
         except:
             return 0
 
-def sync():
+def _semantic_equal(a: dict, b: dict) -> bool:
+    return all(a.get(k) == b.get(k) for k in SEMANTIC_FIELDS)
+
+
+def _load_calendar_url() -> str:
+    env_url = os.environ.get("TRAININGPEAKS_CALENDAR_URL", "").strip()
+    if env_url:
+        return re.sub(r"^webcal://", "https://", env_url, flags=re.I)
     if not CONFIG.exists():
-        print("Config file not found.")
-        return
-        
+        raise FileNotFoundError(f"Config file not found: {CONFIG}")
     url = CONFIG.read_text(encoding="utf-8").strip()
-    url = re.sub(r"^webcal://", "https://", url, flags=re.I)
-    
-    # Load existing cache
+    if not url:
+        raise ValueError(f"Config file is empty: {CONFIG}")
+    return re.sub(r"^webcal://", "https://", url, flags=re.I)
+
+
+def sync():
+    url = _load_calendar_url()
+
+    # Load existing cache (fail fast if corrupt so historical data is never wiped)
     cache = {}
     if CACHE_FILE.exists():
-        try:
-            with open(CACHE_FILE, "r", encoding="utf-8") as f:
-                cache = json.load(f)
-        except Exception as e:
-            print("Error reading cache, initializing empty:", e)
-            
+        with open(CACHE_FILE, "r", encoding="utf-8") as f:
+            cache = json.load(f)
+        if not isinstance(cache, dict):
+            raise ValueError(f"Invalid calendar cache format in {CACHE_FILE}: expected JSON object.")
+
     # Fetch calendar
-    try:
-        request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(request, timeout=30) as response:
-            text = response.read().decode("utf-8")
-    except Exception as e:
-        print("Error fetching calendar:", e)
-        return
-        
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        text = response.read().decode("utf-8")
+
+    if "BEGIN:VCALENDAR" not in text:
+        raise ValueError("Fetched calendar payload is missing BEGIN:VCALENDAR header.")
+
     events = []
     current = None
     for line in unfold(text):
@@ -73,7 +99,10 @@ def sync():
             key = line.split(":", 1)[0].split(";", 1)[0]
             if key in {"DTSTART", "SUMMARY", "DESCRIPTION", "UID"}:
                 current[key] = clean(line.split(":", 1)[1])
-                
+
+    if not events:
+        raise ValueError("Fetched TP live feed returned 0 VEVENT entries; aborting to protect existing cache.")
+
     print(f"Fetched {len(events)} events from TP live feed.")
     
     # Parse live events
@@ -256,6 +285,10 @@ def sync():
                     "planned_dist": orig_pd
                 }
             }
+            existing_slot = cache.get(stable_key)
+            prev_match = existing_slot if isinstance(existing_slot, dict) else candidate
+            if isinstance(prev_match, dict) and prev_match.get("last_synced") and _semantic_equal(event_data, prev_match):
+                event_data["last_synced"] = prev_match["last_synced"]
             new_cache[stable_key] = event_data
 
     # 2. Process non-live historical/future events from old cache
@@ -293,14 +326,24 @@ def sync():
             ev["uid"] = stable_key
             new_cache[stable_key] = ev
 
-    # Save cache
+    # Save cache atomically only if content actually changed
+    if new_cache == cache:
+        print(f"Sync complete. No changes detected in cache ({len(new_cache)} events).")
+        return
+
     CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
-    with open(CACHE_FILE, "w", encoding="utf-8") as f:
+    tmp_file = CACHE_FILE.with_suffix(".json.tmp")
+    with open(tmp_file, "w", encoding="utf-8") as f:
         json.dump(new_cache, f, ensure_ascii=False, indent=2)
-        
+    os.replace(tmp_file, CACHE_FILE)
+
     print(f"Sync complete. Total clean events in cache: {len(new_cache)}.")
 
 if __name__ == "__main__":
-    sync()
+    try:
+        sync()
+    except Exception as exc:
+        print(f"ERROR: Calendar sync failed: {exc}", file=sys.stderr)
+        sys.exit(1)
 
 
