@@ -1,3 +1,11 @@
+## 2026-12-11：收尾停用重複本機週排程並全面強化 PowerShell 腳本防搶推
+
+- **原因**：全系統稽核發現 `TP_Sunday_Execution_Report`（週日 20:00）與每日 19:50 GitHub Actions 功能重疊、`TrainingPeaks Weekly Strength Plan`（週一 12:00）與 `TP_Monday_Schedule_Fetch`（週一 09:00）重複執行同一支腳本，且 `run_sunday_report.ps1`、`run_weekly_strength.ps1` 缺少 `git pull --rebase`。
+- **變更內容**：
+  - 本機 Windows 排程：停用 `TP_Sunday_Execution_Report` 與 `TrainingPeaks Weekly Strength Plan`；本機 TP 排程僅保留週一 09:00 的 `TP_Monday_Schedule_Fetch`（`Ready`）。
+  - `scripts/run_daily_update.ps1`、`scripts/run_sunday_report.ps1`、`scripts/run_weekly_strength.ps1`：全面改為動態路徑、執行前必先 `git pull --rebase origin main`、加入 PowerShell 5.1 `Invoke-Native` 包裝避免 `git` 正常 stderr 觸發 `NativeCommandError`，並限定 `git add data/raw/calendar_cache.json outputs/ docs/`。
+  - `AGENTS.md`、`CLAUDE.md`：同步記錄精簡後之本機排程配置。
+
 ## 2026-12-11：停用本機 Windows 排程 TP_Daily_8PM_Update 並將 GitHub Actions 排程提早至 19:50
 
 - **原因**：使用者確認改採單一雲端排程（關機也會跑、徹底杜絕三端搶推衝突），停用本機 Windows 每日 20:00 排程並將雲端每日同步提早至台灣 19:50（避開整點擁塞）。
