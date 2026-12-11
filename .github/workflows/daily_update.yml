@@ -1,9 +1,9 @@
-name: Daily 8:00 PM TrainingPeaks Dashboard Auto Update
+name: Daily 7:50 PM TrainingPeaks Dashboard Auto Update
 
 on:
   schedule:
-    # 12:07 UTC = 20:07 Taiwan Time (UTC+8); off-minute reduces :00 queue congestion
-    - cron: '7 12 * * *'
+    # 11:50 UTC = 19:50 (7:50 PM) Taiwan Time (UTC+8); off-minute reduces :00 queue congestion
+    - cron: '50 11 * * *'
   workflow_dispatch:
 
 permissions:

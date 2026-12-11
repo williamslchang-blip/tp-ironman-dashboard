@@ -56,10 +56,10 @@
 - **自動化排程與網頁版 Muse 雙路徑發布（2026-12-11 更新）**：
   - GitHub Pages 採用 **GitHub Actions 部署模式**：
     1. **路徑 A（網頁版 Muse 或本機直接更新＋推送）**：安裝 `requirements.txt` 並設定 `TZ=Asia/Taipei` 後執行 `python scripts/daily_update.py`（所有排程腳本皆動態推導根目錄，嚴禁寫死 Windows 路徑；任何步驟失敗即非零退出），僅 commit 相關輸出並 `git push origin main`，自動觸發 `.github/workflows/deploy-pages.yml` 部署 `docs/` 上線。
-    2. **路徑 B（GitHub Actions 每日排程或網頁版 Muse 手動觸發）**：`.github/workflows/daily_update.yml` 每日 `7 12 * * *`（台灣 20:07，避開整點擁塞；GitHub Actions 排程不保證精準準點）並支援 `workflow_dispatch`（`gh workflow run daily_update.yml --ref main`）；repo 預設權限維持 `read`，於 workflow 明確宣告 `contents: write`、`pages: write`、`id-token: write`，推送後同流程直接部署 `docs/` 至 GitHub Pages。無實質資料變更時不產生空提交或無意義 diff。
+    2. **路徑 B（GitHub Actions 每日排程或網頁版 Muse 手動觸發）**：`.github/workflows/daily_update.yml` 每日 `50 11 * * *`（台灣 19:50，避開整點擁塞；GitHub Actions 排程不保證精準準點）並支援 `workflow_dispatch`（`gh workflow run daily_update.yml --ref main`）；repo 預設權限維持 `read`，於 workflow 明確宣告 `contents: write`、`pages: write`、`id-token: write`，推送後同流程直接部署 `docs/` 至 GitHub Pages。無實質資料變更時不產生空提交或無意義 diff。
   - **多端協作與防推送衝突規範（2026-12-11 定）**：
     - **推送前必先同步**：網頁版 Muse（雲端 Linux VM）與本機端每次改動或推送前，**務必先執行 `git pull --rebase origin main`**；GitHub Actions 端已內建遠端先行推進時自動重拉重產重試（不強推）。
-    - **單一自動化排程分工**：本機 Windows 工作排程（`run_daily_update.ps1`）不與雲端重複自動推送（停用或僅留手動備援），統一由 **網頁版 Muse（新活動偵測＋TP API 實測內容＋每週新知結論）** 與 **GitHub Actions（每日 20:07 iCal 補底＋統一部署 GitHub Pages）** 負責。
+    - **單一自動化排程分工**：本機 Windows 工作排程 `TP_Daily_8PM_Update`（`run_daily_update.ps1`）已正式停用（僅留手動備援並已補上 `git pull --rebase`），統一由 **網頁版 Muse（新活動偵測＋TP API 實測內容＋每週新知結論）** 與 **GitHub Actions（每日 19:50 iCal 補底＋統一部署 GitHub Pages）** 負責。
     - **任務歸屬分派**：
       - 改 `.github/workflows/*`、改 GitHub Repo／Pages 設定、跨 repo 整合（如 `master-portal`）、或需 Codex 深度交叉審查 → 由 **本機 Antigravity ＋ 本地端 Codex** 處理。
       - 剛練完抓 TrainingPeaks 實測分析、調課表參數、寫每週鐵人新知綜合結論 → 由 **網頁版 Muse** 處理（改完直接 `git push origin main` 或呼叫 `workflow_dispatch`，皆會自動安全上線）。

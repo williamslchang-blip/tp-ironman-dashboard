@@ -10,7 +10,7 @@
 - `2026_07_strength_schedule.docx`：七月肌力課表 Word 版本
 - `build_july_strength_doc.py`：生成七月肌力課表的腳本
 - `requirements.txt`：每日更新鏈與網頁版 Muse Linux VM 共用之 Python 依賴清單（`pandas`、`python-docx`）
-- `.github/workflows/daily_update.yml`：每日自動更新（`7 12 * * *`＝台灣 20:07，避開整點擁塞；支援 `workflow_dispatch`）與同流程 GitHub Pages 部署
+- `.github/workflows/daily_update.yml`：每日自動更新（`50 11 * * *`＝台灣 19:50，避開整點擁塞；支援 `workflow_dispatch`）與同流程 GitHub Pages 部署
 - `.github/workflows/deploy-pages.yml`：監聽 `main` 分支 `docs/**` 推送之 GitHub Pages 自動部署（支援網頁版 Muse 與本機直接 `git push origin main`）
 - `scripts/sync_calendar.py`：下載並使用穩定複合式 Key (`stable_id`) 去重快取 TrainingPeaks ical 行事曆事件的腳本（跨平台動態路徑、支援 `TRAININGPEAKS_CALENDAR_URL` 環境變數、fail-fast 與原子寫入）
 - `scripts/fetch_weekly_articles.py`：每週自動擷取五大鐵人權威網站新文章、進行中文翻譯並產出英文與中文版報告的腳本（2026-12-10 起：若該週已有人工綜合結論 JSON，section 五就用它，絕不以標題拼貼覆蓋；無 JSON 時 fallback 先濾罐頭句）

@@ -1,3 +1,12 @@
+## 2026-12-11：停用本機 Windows 排程 TP_Daily_8PM_Update 並將 GitHub Actions 排程提早至 19:50
+
+- **原因**：使用者確認改採單一雲端排程（關機也會跑、徹底杜絕三端搶推衝突），停用本機 Windows 每日 20:00 排程並將雲端每日同步提早至台灣 19:50（避開整點擁塞）。
+- **變更內容**：
+  - 本機 Windows 工作排程：`Disable-ScheduledTask -TaskName "TP_Daily_8PM_Update"`，已確認狀態為 `Disabled`。
+  - `.github/workflows/daily_update.yml`：排程由 `7 12 * * *`（20:07）改為 `50 11 * * *`（台灣 19:50）。
+  - `scripts/run_daily_update.ps1`：補上 `git pull --rebase origin main`、改為動態路徑與限定 stage 範圍，作為安全手動備援。
+  - `AGENTS.md`、`CLAUDE.md`、`README.md`：同步更新排程時間與本機停用狀態。
+
 ## 2026-12-11：升級 GitHub Actions 至 Node 24 原生版本（消除棄用警告）並寫入三方協作規範
 
 - **原因**：上一輪實測（run `48731179122`、`48731617479`）全數成功，但 log 殘留 Node.js 20 棄用黃字警告；同時將使用者確認之多端防衝突規則與本機（Antigravity＋Codex）／網頁版 Muse／GitHub Actions 任務分派正式寫入專案規範。
