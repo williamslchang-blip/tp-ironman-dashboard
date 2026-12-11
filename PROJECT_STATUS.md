@@ -1,3 +1,13 @@
+## 2026-12-11：比賽目標瓦數 140–145W → 約 148W（IF 0.69，FTP 215W）
+
+- **原因**：使用者 2026-12-11 決定把比賽目標瓦數由 140–145W 上調至 IF 0.69 對應的約 148W（FTP 215W）。上一輪 FTP 對齊後，140–145W 對應 IF 只剩約 0.65–0.67，本次把目標瓦數拉回 IF 0.69。
+- **修改檔案**：`scripts/estimator_226.py`（BLUEPRINT_BIKE_TARGET_W 由 (140, 145) 改為單值 148，基準對比建議文案、measured_inputs 來源註記、couzens_pacing 公式字串、cohort_ftp 改為「215 W (69% 功率出巡: 約 148W)」；註解說明單車基底 330 分不重推）；`scripts/generate_web_dashboard.py`（賽事任務文案「以高抗風空力巡航（約 148W）」、單車戰術文案「FTP 215W 設定目標約 148W（IF 0.69）」）；`scripts/generate_execution_report.py`（未來週報模板的藍圖對照句改為約 148W）；`AGENTS.md`、`CLAUDE.md`（藍圖句「單車 5h30m / 約 148W」）；`tests/test_benchmark_advice.py`（註解）。
+- **完賽預估（未變）**：`estimator_226.py --date 2026-12-11`（視窗 2026/11/13–12/10），澎湖 226 樂觀 10:56／中性 11:33／保守 12:27；通用 226 10:53／11:12／11:37；墾丁 70.3 05:14／05:24／05:36。模型計算單車段用的是寫死的單車基底 330 分（180km @ 32.7 km/h），目標瓦數只進基準對比建議文案與描述字串、不進數字計算，故預估不變。儀表板重產後主頁關鍵數字 10:56／11:33／12:27 命中、「約 148W」出現 267 處。
+- **其他賽道**：未重驗。client 引擎（docs/predictor/engine.js）未動，且其目標瓦數本就是由 FTP 215W × IF 0.69 動態算出（148.35W、平路均速約 33.0 km/h），上一輪已驗過 Challenge Taiwan 226 11:10／11:37／12:26、蘭卡威 226 11:22／11:58／13:00；本次文字改動不影響引擎計算，數字維持上一輪結果。
+- **單車指數驗證**：未重跑。本次未動任何驗證輸入（FTP 仍為 215W、長騎清單未變），上一輪 KEEP（維持 0.175）結論不受影響。
+- **未改**：單車基底 330 分、速度–功率錨點 141.5W→32.7 km/h、單車指數 0.175、預估器預設 targetWatts 164W／estFlatKmh 33.54（FTP 205 衍生校準值，留待後續決定是否重校）、70.3 目標瓦數 162–166W（FTP 205 衍生，0.80 IF 在 FTP 215W 下應為約 172W，待使用者決定）、五支一次性計畫／策略腳本（build_daily_plan.py 等，內含 140–145W 訓練區間與澎湖策略文案，使用者已說先這樣）、歷史 dated 條目與凍結週報（docs/weekly 內 19 處 140W-145W 為歷史週報原文，儀表板內嵌時一併保留）。
+- **驗證**：`node tests/dashboard_navigation.test.cjs` PASS；`node tests/weekly_review_chart.test.cjs` PASS；`python3 -m unittest tests.test_weekly_review tests.test_estimator_splits tests.test_benchmark_advice` 18 tests OK；本機靜態伺服器主頁與預估器頁皆 HTTP 200。
+
 ## 2026-12-11：FTP 基準 205W → 215W 對齊（TrainingPeaks 運動員檔案）
 
 - **原因**：使用者 2026-12-11 確認 TrainingPeaks 運動員檔案功率閾值為 215W，儀表板模型基底 205W 已過時。模型計算本身不吃 FTP（單車基底 330 分為既有設定、游泳基底為 CSS 113 秒/100m），故預估數字不變，只改基準標示與預估器預設。
@@ -6,7 +16,7 @@
 - **完賽預估（未變）**：`estimator_226.py --date 2026-12-11`（視窗 2026/11/13–12/10），澎湖 226 樂觀 10:56／中性 11:33／保守 12:27，與 watch run 相同；通用 226 10:53／11:12／11:37。儀表板重產後主頁關鍵數字 10:56／11:33／12:27 命中。
 - **其他賽道交叉驗算（client 引擎，FTP 215W 預設重驗）**：Challenge Taiwan 226 樂觀 11:10／中性 11:37／保守 12:26；蘭卡威 226 樂觀 11:22／中性 11:58／保守 13:00；信心 74%。與 12/11 watch run 的 FTP 205W 驗算（11:13／11:40／12:30；11:25／12:02／13:04）相比各快約 2–3 分鐘（目標瓦數 141.5W→148.35W，平路均速 32.7→約 33.0 km/h）。驗算腳本為一次性臨時檔，已刪除，未進 repo。
 - **單車指數驗證**：`python3 scripts/validate_bike_exponent.py` 建議 KEEP：維持 0.175，有效長騎 2 場，隱含指數中位數 NP 法 0.187（與現行值差距 < 0.05），敏感度區間 [0.000, 0.377] 涵蓋現行值。FTP 不進驗證計算，結果不受本次變更影響。
-- **待決定（未處理）**：目標瓦數 140–145W 在 FTP 215W 下對應 IF 約 0.65–0.67（原 0.69）；是否把比賽目標瓦數上調至 IF 0.69 對應的約 148W，留待使用者／Antigravity／Codex 決定。本次未動目標瓦數與單車基底。
+- **待決定（已處理，2026-12-11 同日）**：使用者已決定把比賽目標瓦數上調至 IF 0.69 對應的約 148W，本次已更新目標瓦數文字（見本檔最新條目）；單車基底 330 分與錨點 141.5W→32.7 km/h 維持不變。
 - **驗證**：`node tests/dashboard_navigation.test.cjs` PASS；`node tests/weekly_review_chart.test.cjs` PASS；`python3 -m unittest tests.test_weekly_review tests.test_estimator_splits` 11 tests OK；本機靜態伺服器主頁與預估器頁皆 HTTP 200。
 
 ## 2026-12-11：新活動 甜甜課表（游泳）更新
@@ -15,7 +25,7 @@
 - **完賽預估（estimator_226.py，--date 2026-12-11）**：估算窗口截至上週日（2026/11/13–12/10），今日游泳尚未進入窗口，數字與上一輪相同。澎湖 226：樂觀 10:56／中性 11:33／保守 12:27（賽道修正 +21 分鐘）；通用 226：10:53／11:12／11:37；墾丁 70.3（乘數法）：05:14／05:24／05:36。4 週均量 游 9.51／單車 136.2／跑 16.3 km，執行率 69.9%，馬拉松準備度 47.9%、跑步衰退 18.2 分。
 - **其他賽道交叉驗算（方法不同：docs/predictor 前端 client 引擎 runAdaptivePredictionClient，node 帶入實測 payload：CSS 113 秒/100m、FTP 205W、4 週均量 9.51／136.2／16.3 km、最長單騎 111.08km、最長單跑 11.71km、轉換跑 301 秒/km；體重無實測值採預設 68kg）**：Challenge Taiwan 226 樂觀 11:13／中性 11:40／保守 12:30；蘭卡威 226 樂觀 11:25／中性 12:02／保守 13:04；信心 74%（皆缺積木 A 歷史 PB）。驗算腳本為一次性臨時檔，已刪除，未進 repo。
 - **單車指數驗證**：新活動為游泳，非戶外長騎，未追加 validated_long_rides.json。`python3 scripts/validate_bike_exponent.py` 建議 KEEP：維持 0.175，有效長騎 2 場，隱含指數中位數 NP 法 0.187（與現行值差距 < 0.05），敏感度區間 [0.000, 0.377] 涵蓋現行值。未改 engine.js。
-- **觀察（已處理，2026-12-11）**：TrainingPeaks 運動員檔案的功率閾值為 215W，儀表板模型基底已於 2026-12-11 由 FTP 205W 對齊為 215W（使用者確認）。模型計算本身不吃 FTP（單車基底 330 分為既有設定、游泳基底為 CSS 113 秒/100m），澎湖 226 三版預估未變；預估器預設 FTP 改為 215W 後，目標瓦數 140W–145W 對應 IF 由 0.69 降為約 0.65–0.67——是否把比賽目標瓦數上調至 IF 0.69 對應的約 148W，留待使用者／Antigravity／Codex 決定。
+- **觀察（已處理，2026-12-11）**：TrainingPeaks 運動員檔案的功率閾值為 215W，儀表板模型基底已於 2026-12-11 由 FTP 205W 對齊為 215W（使用者確認）。模型計算本身不吃 FTP（單車基底 330 分為既有設定、游泳基底為 CSS 113 秒/100m），澎湖 226 三版預估未變；預估器預設 FTP 改為 215W 後，目標瓦數 140W–145W 對應 IF 由 0.69 降為約 0.65–0.67——使用者已於 2026-12-11 決定上調至約 148W（IF 0.69），本次已更新（見本檔最新條目）。
 - **修改檔案**：新增 `data/processed/measured_sessions_2026-12-11.json`；更新 `data/processed/seen_activities.json`（18 筆）；重產 `outputs/index.html` 並同步 `docs/index.html`（W50 納入今日游泳：游泳 2.8km、執行率 20.7%）。未改 `data/raw/`、未改 `.github/workflows/daily_update.yml`、未提交 `data/processed/seen_activities.json`（排程水位檔）。
 - **驗證**：`node tests/dashboard_navigation.test.cjs` PASS；`node tests/weekly_review_chart.test.cjs` PASS；`python3 -m unittest tests.test_weekly_review` 10 tests OK；本機靜態伺服器主頁與預估器頁皆 HTTP 200，關鍵數字 10:56／11:33／12:27 命中。
 

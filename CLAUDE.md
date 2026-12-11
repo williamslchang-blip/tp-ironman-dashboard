@@ -5,7 +5,7 @@
 ## 專案資訊
 
 - 專案名稱：Trainingpeak運動記錄分析
-- 專案目標：追蹤運動成效與達成 **IM226 Sub-11 完賽目標藍圖** (總目標 **10:54:00**：游泳 1h12m | T1 6m | 單車 5h30m / 140W-145W | T2 6m | 全馬 4h00m / 5:41km)
+- 專案目標：追蹤運動成效與達成 **IM226 Sub-11 完賽目標藍圖** (總目標 **10:54:00**：游泳 1h12m | T1 6m | 單車 5h30m / 約 148W | T2 6m | 全馬 4h00m / 5:41km)
 - 賽事階層定位：
   - **前哨檢驗結算**：2026 年 IRONMAN 70.3 墾丁（已完賽結算）；2026 年馬來西亞蘭卡威（不參加，已自目標賽事移除）。
   - **現行終極主要賽事 (Ultimate Main Target Race)**：2027 年 **IRONMAN 澎湖 (Penghu 226km)**（[游泳路線](https://www.ironman.com/races/im-penghu/course#swim) 蒔裡沙灘 3.8km 雙圈澳式出水；[單車路線](https://www.ironman.com/races/im-penghu/course#bike) 180km 跨海大橋 3 圈折返 + 西嶼西臺特需袋 + 10 處補給站；[路跑路線](https://www.ironman.com/races/im-penghu/course#run) 42.2km 觀音亭/媽祖神像 4 圈制信物手環）

@@ -20,7 +20,7 @@ CACHE_FILE = ROOT / "data" / "raw" / "calendar_cache.json"
 MEASURED_CSS_SEC_PER_100M = 113
 # 單車：FTP 215W（模型既有基底）；長騎實測 NP 179W（2026-12-05 台北～中角灣～台北
 # 111.08km）與 NP 193W（2026-11-28 同路線 88.11km），皆高於比賽目標 IF 0.69
-#（140–145W），顯示目標功率有餘裕。
+#（約 148W），顯示目標功率有餘裕。
 MEASURED_FTP_W = 215
 MEASURED_LONG_RIDE_NP_W_20261205 = 179  # 111.08km，IF 0.835，TSS 273.3
 MEASURED_LONG_RIDE_NP_W_20261128 = 193  # 88.11km，IF 0.899
@@ -70,7 +70,7 @@ def format_minutes(total_minutes: float) -> str:
 
 # ---------------------------------------------------------------------------
 # Sub-11 基準對比建議（2026-12-10 起改用實測數據生成，取代寫死文字）
-# 藍圖（AGENTS.md 賽事體系）：游泳 1h12m｜單車 5h30m / 140–145W｜全馬 4h00m。
+# 藍圖（AGENTS.md 賽事體系）：游泳 1h12m｜單車 5h30m / 約 148W｜全馬 4h00m。
 # 游泳標竿以藍圖 1h12m 為準（3.8km 約 1:54/100m）；舊儀表板卡片寫
 # 1h05m–1h10m 與藍圖不符，已對齊（見 generate_web_dashboard.py）。
 # 建議只用已算出的數字與實測錨定值；沒數據就誠實少寫，不編造。
@@ -78,7 +78,7 @@ def format_minutes(total_minutes: float) -> str:
 # ---------------------------------------------------------------------------
 BLUEPRINT_SWIM_MINS = 72.0
 BLUEPRINT_SWIM_PACE_SEC_PER_100M = BLUEPRINT_SWIM_MINS * 60.0 / 38.0  # ≈113.7
-BLUEPRINT_BIKE_TARGET_W = (140, 145)
+BLUEPRINT_BIKE_TARGET_W = 148  # 比賽目標瓦數（2026-12-11 使用者決定：FTP 215W 下 IF 0.69，約 148W；原 140–145W）
 BLUEPRINT_BIKE_TARGET_IF = 0.69
 BENCH_SWIM_KM_PER_WEEK = (7.0, 9.0)
 BENCH_BIKE_KM_PER_WEEK = (120.0, 150.0)
@@ -238,7 +238,7 @@ def build_benchmark_advice(metrics: dict) -> dict:
             vol += "游泳衰退 0 分；比賽照藍圖配速游、定位動作保持流暢，保留體力給單車與全馬。"
         swim_advice.append(vol)
 
-    # ---- Bike: long-ride NP/IF vs 140–145W, volume vs 120–150km ----
+    # ---- Bike: long-ride NP/IF vs 約 148W, volume vs 120–150km ----
     bike_advice = []
     if rides:
         ordered = sorted(rides, key=lambda r: str(r.get("date", "")), reverse=True)
@@ -246,13 +246,13 @@ def build_benchmark_advice(metrics: dict) -> dict:
         np_text = "與 ".join(
             f"{int(round(float(r['np_w'])))}W（{str(r.get('date', ''))[5:].replace('-', '/')}）"
             for r in shown)
-        lo_w, hi_w = BLUEPRINT_BIKE_TARGET_W
-        if all(float(r["np_w"]) > hi_w for r in shown):
-            bullet = f"長騎實測 NP {np_text}，皆高於比賽目標 {lo_w}–{hi_w}W，目標瓦數有餘裕。"
-        elif any(float(r["np_w"]) > hi_w for r in shown):
-            bullet = f"長騎實測 NP {np_text}，部分高於比賽目標 {lo_w}–{hi_w}W。"
+        target_w = BLUEPRINT_BIKE_TARGET_W
+        if all(float(r["np_w"]) > target_w for r in shown):
+            bullet = f"長騎實測 NP {np_text}，皆高於比賽目標約 {target_w}W，目標瓦數有餘裕。"
+        elif any(float(r["np_w"]) > target_w for r in shown):
+            bullet = f"長騎實測 NP {np_text}，部分高於比賽目標約 {target_w}W。"
         else:
-            bullet = f"長騎實測 NP {np_text}，尚未達到比賽目標 {lo_w}–{hi_w}W。"
+            bullet = f"長騎實測 NP {np_text}，尚未達到比賽目標約 {target_w}W。"
         ifs = [float(r["if_value"]) for r in shown if r.get("if_value") is not None]
         if ifs:
             if_text = "／".join(f"{v:.2f}" for v in ifs)
@@ -264,7 +264,7 @@ def build_benchmark_advice(metrics: dict) -> dict:
                        if r.get("planned_if") is not None]
             if planned and all(v > p for v, p in zip(ifs, planned)):
                 bullet += f"也高於課表計畫 IF {planned[0]:.2f}，留意長騎是否每次都騎過頭。"
-            bullet += "比賽日仍以 140–145W 為目標，不要照長騎的強度騎。"
+            bullet += "比賽日仍以約 148W 為目標，不要照長騎的強度騎。"
         flag_notes = []
         for r in shown:
             for flag in (r.get("flags") or []):
@@ -274,7 +274,7 @@ def build_benchmark_advice(metrics: dict) -> dict:
             bullet += "（註：" + "；".join(flag_notes) + "，該場數值僅供參考）"
         bike_advice.append(bullet)
     else:
-        bike_advice.append("尚無長騎實測 NP，比賽目標 140–145W 的餘裕待長騎數據確認。")
+        bike_advice.append("尚無長騎實測 NP，比賽目標約 148W 的餘裕待長騎數據確認。")
     lo_b, hi_b = BENCH_BIKE_KM_PER_WEEK
     if bike_avg > 0:
         if lo_b <= bike_avg <= hi_b:
@@ -345,7 +345,7 @@ def build_benchmark_advice(metrics: dict) -> dict:
         bike_frag = "單車尚無週均數據"
     elif bike_avg >= BENCH_BIKE_KM_PER_WEEK[0]:
         bike_frag = f"單車週均 {bike_avg:.1f}km 已達標竿"
-        if rides and all(float(r["np_w"]) > BLUEPRINT_BIKE_TARGET_W[1] for r in rides):
+        if rides and all(float(r["np_w"]) > BLUEPRINT_BIKE_TARGET_W for r in rides):
             np_all = "/".join(str(int(round(float(r["np_w"])))) for r in
                               sorted(rides, key=lambda r: str(r.get("date", "")), reverse=True)[:2])
             bike_frag += f"，長騎 NP {np_all}W 顯示目標瓦數有餘裕"
@@ -459,7 +459,7 @@ def calculate_dynamic_226_estimate(target_monday: date) -> dict:
     # 2. 🚴 BIKE MODEL (Best Bike Split Physics & Couzens FTP 215W Pacing)
     # -------------------------------------------------------------
     # FTP = 215W
-    # IM226: Target 0.69 IF (140W-145W) -> BBS Flat Speed ~32.7 km/h -> 5h30m (330 mins)
+    # IM226: Target 0.69 IF（約 148W，FTP 215W；2026-12-11 使用者決定由 140–145W 上調）-> 單車基底 5h30m (330 mins) 維持既有設定，不以新目標瓦數重推（原錨點 141.5W -> BBS Flat Speed ~32.7 km/h 保留）
     # IM70.3: Target 0.80 IF (162W-166W) -> BBS Flat Speed ~33.5 km/h -> 2h41m (161 mins)
     base_bike_mins = 330.0      # IM226 180km @ 32.7 km/h
     base_bike_703 = 161.0       # IM70.3 90km @ 33.5 km/h
@@ -678,7 +678,7 @@ def calculate_dynamic_226_estimate(target_monday: date) -> dict:
             "source": MEASURED_INPUTS_SOURCE,
             "date": MEASURED_INPUTS_DATE,
             "swim_css_sec_per_100m": {"value": MEASURED_CSS_SEC_PER_100M, "source": "2026-12-10 活動細部分析：甜甜課表自由式主項實游配速約 1:53/100m；快取游泳均速 3.00 km/h（2:00/100m）含技術段稀釋，不採用", "note": "游泳基底由本 CSS 直接推導：3.8km @ 113 秒/100m = 71.6 分鐘"},
-            "ftp_w": {"value": MEASURED_FTP_W, "source": "模型既有基底 FTP 215W，目標功率 140–145W（IF 0.69）", "note": "僅供對照：未直接進入單車基底計算（基底 330 分為 FTP 215W 目標配速既有設定）"},
+            "ftp_w": {"value": MEASURED_FTP_W, "source": "模型既有基底 FTP 215W，目標功率約 148W（IF 0.69）", "note": "僅供對照：未直接進入單車基底計算（基底 330 分為 FTP 215W 目標配速既有設定）"},
             "long_ride_np_w": [
                 {"value": MEASURED_LONG_RIDE_NP_W_20261205, "date": "2026-12-05", "source": "台北～中角灣～台北 111.08km，NP 179W、IF 0.835、TSS 273.3"},
                 {"value": MEASURED_LONG_RIDE_NP_W_20261128, "date": "2026-11-28", "source": "同路線 88.11km，NP 193W、IF 0.899"},
@@ -740,10 +740,10 @@ def calculate_dynamic_226_estimate(target_monday: date) -> dict:
             "hybrid_engine": "結合 CSS 臨界水速 + BBS 物理力學 + Couzens 功率區間 + VDOT/Runalyze 馬拉松準備度 + TP 執行率",
             "riegel_power_law": f"樂觀 {format_minutes(riegel_opt)} | 中性 {format_minutes(riegel_neu)} | 保守 {format_minutes(riegel_con)} (指數 1.06–1.11)",
             "multiplier_703": f"樂觀 {format_minutes(mult_opt)} (2.12x) | 中性 {format_minutes(mult_neu)} (2.20x) | 保守 {format_minutes(mult_con)} (2.28x)",
-            "couzens_pacing": f"FTP 215W (目標 140W-145W) | 單車 {format_minutes(base_bike_mins)} | 馬拉松 {format_minutes(base_run_mins + run_fade_penalty_mins)}"
+            "couzens_pacing": f"FTP 215W (目標約 148W) | 單車 {format_minutes(base_bike_mins)} | 馬拉松 {format_minutes(base_run_mins + run_fade_penalty_mins)}"
         },
         "benchmark_comparison": {
-            "cohort_ftp": "215 W (65-67% 功率出巡: 140W-145W)",
+            "cohort_ftp": "215 W (69% 功率出巡: 約 148W)",
             "marathon_shape_status": f"Runalyze 馬拉松準備度指數：{marathon_shape_score}%",
             "benchmark_run_volume": "35–40 km / 週 (Sub-11 標竿)",
             "benchmark_bike_volume": "120–150 km / 週 (Sub-11 標竿)",

@@ -1688,7 +1688,7 @@ def generate_52_week_dashboard():
                                 <span style="font-size:0.76rem; background:rgba(16,185,129,0.15); color:#059669; padding:3px 8px; border-radius:6px; font-weight:600;">修正加成：${{est.penghu_226_estimate.course_modifier}}</span>
                             </div>
                             <div style="font-size:0.84rem; color:#475569; margin-bottom:10px; line-height:1.6;">
-                                <strong>賽事任務與官方地形特化</strong>：依據 IRONMAN 澎湖官方賽道地圖精算（蒔裡沙灘 3.8km 雙圈澳式出水海泳 ＋ 縣道203跨海大橋 3 圈折返 180km ＋ 觀音亭/媽祖神像 4 圈制 42.2km 全馬）。作為 2027 年度終極主要賽事 🏆，全面落實 <strong>IM226 Sub-11 完賽目標藍圖 (10:54:00)</strong>！以高抗風空力巡航（140W-145W）正面迎擊跨海大橋 8–10 級強烈東北季風，全馬路跑守住 5:41/km (4h00m)，達成歷史性 Sub-11 榮耀！
+                                <strong>賽事任務與官方地形特化</strong>：依據 IRONMAN 澎湖官方賽道地圖精算（蒔裡沙灘 3.8km 雙圈澳式出水海泳 ＋ 縣道203跨海大橋 3 圈折返 180km ＋ 觀音亭/媽祖神像 4 圈制 42.2km 全馬）。作為 2027 年度終極主要賽事 🏆，全面落實 <strong>IM226 Sub-11 完賽目標藍圖 (10:54:00)</strong>！以高抗風空力巡航（約 148W）正面迎擊跨海大橋 8–10 級強烈東北季風，全馬路跑守住 5:41/km (4h00m)，達成歷史性 Sub-11 榮耀！
                             </div>
                             <!-- 3 ESTIMATE CARDS WITH 5 SEGMENT SPLITS -->
                             <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 12px;">
@@ -1738,7 +1738,7 @@ def generate_52_week_dashboard():
                                     </div>
                                     <div style="background:rgba(241, 245, 249,0.5); padding:8px 10px; border-radius:6px; border-left:3px solid #B45309;">
                                         <div style="font-weight:700; color:#0F172A; margin-bottom:2px;">🚴 跨海大橋 180km (東北季風 3 圈折返＋西嶼西臺特需袋)</div>
-                                        <div style="font-size:0.77rem; color:#64748B;">由蒔裡出發走縣道 201/204，接縣道 203 一路北上通過「澎湖跨海大橋」，在折返點 A (白沙) 與折返點 B (西嶼西臺停車場，特需袋 Special Needs 站) 進行 3 圈高強度抗風折返，共經過 10 次補給站！戰術：FTP 215W 設定目標 140W–145W。大橋橫風段下沉重心防側風陣風晃動；北向逆風段踏頻拉高 85–90rpm、瓦數上限壓在 165W 內防乳酸堆積；南向順風段保持空力低風阻以 135W 高速滑行。下車前最後 10km 降瓦排酸。</div>
+                                        <div style="font-size:0.77rem; color:#64748B;">由蒔裡出發走縣道 201/204，接縣道 203 一路北上通過「澎湖跨海大橋」，在折返點 A (白沙) 與折返點 B (西嶼西臺停車場，特需袋 Special Needs 站) 進行 3 圈高強度抗風折返，共經過 10 次補給站！戰術：FTP 215W 設定目標約 148W（IF 0.69）。大橋橫風段下沉重心防側風陣風晃動；北向逆風段踏頻拉高 85–90rpm、瓦數上限壓在 165W 內防乳酸堆積；南向順風段保持空力低風阻以 135W 高速滑行。下車前最後 10km 降瓦排酸。</div>
                                     </div>
                                     <div style="background:rgba(241, 245, 249,0.5); padding:8px 10px; border-radius:6px; border-left:3px solid #DC2626;">
                                         <div style="font-weight:700; color:#0F172A; margin-bottom:2px;">🏃 觀音亭休閒園區＋媽祖神像 42.2km 全馬 (4 圈信物手環制)</div>

@@ -46,7 +46,7 @@ class TestBenchmarkAdvice(unittest.TestCase):
         self.assertIn("1:53", swim)
         self.assertIn("1:54", swim)
         self.assertIn("8.81", swim)
-        # bike: long-ride NP 179/193W, IF 0.83/0.90 vs 140-145W target
+        # bike: long-ride NP 179/193W, IF 0.83/0.90 vs ~148W target
         self.assertIn("179", bike)
         self.assertIn("193", bike)
         self.assertIn("0.83", bike)
