@@ -1,3 +1,11 @@
+## 2026-12-11：升級 GitHub Actions 至 Node 24 原生版本（消除棄用警告）並寫入三方協作規範
+
+- **原因**：上一輪實測（run `48731179122`、`48731617479`）全數成功，但 log 殘留 Node.js 20 棄用黃字警告；同時將使用者確認之多端防衝突規則與本機（Antigravity＋Codex）／網頁版 Muse／GitHub Actions 任務分派正式寫入專案規範。
+- **修改檔案**：
+  - `.github/workflows/daily_update.yml`、`.github/workflows/deploy-pages.yml`：升級 `actions/checkout@v7`、`actions/setup-python@v7`、`actions/configure-pages@v6`、`actions/upload-pages-artifact@v5`、`actions/deploy-pages@v5`（皆為 Node.js 24 原生版本）。
+  - `AGENTS.md`、`CLAUDE.md`：正式載入「推送前必先 `git pull --rebase origin main`」、「單一自動化排程分工（Muse＋GitHub Actions 為主、本機 Windows 排程不重複推送）」以及「基礎建設／跨 repo／Codex 審查找本機，日常訓練與內容更新找網頁版 Muse」三方協作規範。
+- **本機排程檢查**：於本機執行 `Get-ScheduledTask -TaskName "*TP*"` 未見啟用中之衝突 TP 排程。
+
 ## 2026-12-11：修復每日自動更新 GitHub Actions（403／跨平台／Pages 自動部署）並打通網頁版 Muse 雙路徑更新與推送
 
 - **原因**：每日自動更新 workflow（`.github/workflows/daily_update.yml`）自 2026-11-20 起連續失敗（含今日 13:08 UTC+8 run `48718385828`）。經 Antigravity 與本地端 Codex 協同審查，發現除 repo 預設 `default_workflow_permissions: read` 導致 `github-actions[bot]` 推送 403 外，還存在四項隱藏問題：(1) `scripts/sync_calendar.py` 寫死 Windows 路徑 `C:\Users\User\Desktop\TP`，在 Linux runner 與網頁版 Muse VM 上找不到設定檔而跳過同步（`fetch_weekly_articles.py`、`tp_weekly_strength.py` 亦同）；(2) `daily_update.yml` 未安裝 `pandas`/`python-docx` 且 `daily_update.py` 吞掉錯誤碼；(3) Legacy branch-based GitHub Pages 不會被 `GITHUB_TOKEN` 推送自動觸發重建；(4) 未設定 `TZ: Asia/Taipei`、無資料變化仍因 `last_synced`/生成時間戳產生無意義 diff、以及整點 cron (`0 12 * * *`) 易遇排程擁塞延遲。
