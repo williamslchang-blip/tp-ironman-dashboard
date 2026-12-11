@@ -460,7 +460,7 @@ def calculate_dynamic_226_estimate(target_monday: date) -> dict:
     # -------------------------------------------------------------
     # FTP = 215W
     # IM226: Target 0.69 IF（約 148W，FTP 215W；2026-12-11 使用者決定由 140–145W 上調）-> 單車基底 5h30m (330 mins) 維持既有設定，不以新目標瓦數重推（原錨點 141.5W -> BBS Flat Speed ~32.7 km/h 保留）
-    # IM70.3: Target 0.80 IF (162W-166W) -> BBS Flat Speed ~33.5 km/h -> 2h41m (161 mins)
+    # IM70.3: Target 0.80 IF（約 172W，FTP 215W；2026-12-11 使用者決定由 162–166W 上調）-> BBS Flat Speed ~33.5 km/h -> 2h41m (161 mins)；單車基底 161 分維持既有設定，不以新目標瓦數重推
     base_bike_mins = 330.0      # IM226 180km @ 32.7 km/h
     base_bike_703 = 161.0       # IM70.3 90km @ 33.5 km/h
 
