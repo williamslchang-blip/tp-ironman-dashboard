@@ -1,3 +1,8 @@
+## 2026-12-11：納入「Muse 上傳更新由 Antigravity ＋ Codex 雙邊校對」永久規範
+
+- **原因**：使用者確認三方分工後，明確指定網頁版 Muse（點點）上傳更新後，由本機 Antigravity ＋ 本地端 Codex 負責校對把關。
+- **修改檔案**：本機全域 `C:\Users\User\AGENTS.md`、專案 `AGENTS.md` 與 `CLAUDE.md` 同步載入 Muse 更新雙邊校對流程（diff 邊界檢查、快取稽核、單元測試、Codex 獨立審查與線上 Pages 驗證）。
+
 ## 2026-12-11：收尾停用重複本機週排程並全面強化 PowerShell 腳本防搶推
 
 - **原因**：全系統稽核發現 `TP_Sunday_Execution_Report`（週日 20:00）與每日 19:50 GitHub Actions 功能重疊、`TrainingPeaks Weekly Strength Plan`（週一 12:00）與 `TP_Monday_Schedule_Fetch`（週一 09:00）重複執行同一支腳本，且 `run_sunday_report.ps1`、`run_weekly_strength.ps1` 缺少 `git pull --rebase`。

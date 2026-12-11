@@ -67,8 +67,9 @@
 - **真實數據與最新賽事資料原則（2026-12-10 起，使用者定）**：儀表板計算以真實實測數據為準，不憑空編造；賽事資料（含賽道地圖、日期、距離、爬升）有最新官方資料時採用最新資料，並標註來源與抓取時間；官方未公布或查不到時，誠實標示為估算或待確認，不編造數字；第三方數字互相衝突時不直接採用，須等官方來源確認。預測器賽道模板各帶 `data_note` 記載稽核狀態與來源；`docs/predictor/` 為預測器檔案的正式版本（手動維護），`outputs/predictor/` 為鏡像，`scripts/package_for_web.py` 打包時由 `docs/` 同步回 `outputs/`（舊 Windows 來源路徑在 Linux 上不存在，不得再以它為準）。
 - **鐵人新知綜合結論＋建議（2026-12-10 起）**：文章頁「重點整理」區不再用標題＋3 點摘要拼貼。每週抓取翻譯完文章後，由 agent 讀完當週中文版 MD、必要時核對關鍵文章原文，人工撰寫 3–5 條跨文章的綜合結論＋具體可執行建議，寫入 `data/processed/weekly_synthesis/<YYYY>-W<ww>.json`（每條含結論、建議、來源文章標題與原文連結），並同步改寫該週中文版 MD 的 section 五；再重新產生文章頁與儀表板、同步到 `docs/`、推送。`scripts/generate_articles_page.py` 優先讀該週 JSON，沒有 JSON 時退回讀 MD section 五但先濾掉罐頭句與斷句（無實質內容就不顯示該區）；`scripts/fetch_weekly_articles.py` 抓新文章時若該週已有 JSON，section 五就用它，絕不覆蓋。本台 VM 沒有 Gemini API key，腳本無法自動寫出真正的綜合結論，每週人工撰寫是目前唯一穩定作法。中文版 `.docx` 內的 section 五仍為抓取當下的舊版文字，待下次重抓才會更新；線上以 HTML 文章頁為準。
 - **單車速度↔FTP 指數回代驗證（2026-12-10 起）**：前端預測器 `docs/predictor/engine.js` 的平路速度指數（現行 0.175）只能用 `scripts/validate_bike_exponent.py` 以累積的戶外長騎實測數據回代驗證，數據庫為 `data/processed/validated_long_rides.json`（長騎定義：戶外單車 ≥50 km 且 ≥90 分鐘、有功率與均速；虛擬騎乘排除）。決策門檻（四項全滿足才建議修改）：有效長騎至少 4 場、成對隱含指數 IQR ≤ 0.15、均速 ±0.4 km/h 敏感度區間排除現行值、中位數與現行值差距 ≥ 0.05；絕不憑理論改指數。每次 TrainingPeaks 新活動更新時（tp-new-activity-watch 排程）都要執行驗證腳本。
-- **雙 Agent 互相監督機制 (Antigravity & Codex)**：
-  - 每次數據更新後（包含 Codex 背景排程與 Antigravity 手動更新），系統自動執行 `verify_cache_integrity()` 資料庫完整性稽核。
+- **雙 Agent 互相監督與 Muse 更新校對機制 (Antigravity & Codex)**：
+  - **Muse 上傳更新雙邊校對（2026-12-11 定）**：每當網頁版 Muse（點點）上傳／推送更新後，由 **本機 Antigravity ＋ 本地端 Codex** 負責進行雙邊校對（檢視 commit diff 與邊界檔案、確認 `verify_cache_integrity()` 與全部 Python／Node.js 測試通過、核對實測數據與預估口徑一致，並驗證線上 Pages 部署成功與 HTTP 200）。
+  - 每次數據更新後（包含排程與手動更新），系統自動執行 `verify_cache_integrity()` 資料庫完整性稽核。
   - 自動比對當週里程與 4 週滾動週均量，確保數據無重複加總或異常膨脹。
   - Antigravity 與 Codex 雙向監督，每次變更皆留下 Log 與記錄供交叉核對。
 - **最終成果格式**：定案以 Markdown 報告（供快速瀏覽）與 Word 檔案（供正式存檔與列印）雙重格式輸出。
