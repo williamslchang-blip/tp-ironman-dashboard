@@ -1,3 +1,13 @@
+## 2026-12-11：新活動 甜甜課表（游泳）更新
+
+- **新活動**：2026-12-11 甜甜課表（游泳，activity 4091147933），2800m／56 分鐘（計畫 75 分，時間達成率 74.6%），TSS 82.24／計畫 91.1（達成率 90.3%），IF 0.959／計畫 0.9，均心率 124，RPE 3、感覺 3。技術練習（Drill）＋自由式混合共 26 趟，後段自由式趟次心率升至 146–151；無計畫課表結構可比對間歇達標，無教練留言、無使用者備註、無身體警訊。來源：TrainingPeaks API（TrainingDojo get_activity_detail，2026-12-11 拉取）。
+- **完賽預估（estimator_226.py，--date 2026-12-11）**：估算窗口截至上週日（2026/11/13–12/10），今日游泳尚未進入窗口，數字與上一輪相同。澎湖 226：樂觀 10:56／中性 11:33／保守 12:27（賽道修正 +21 分鐘）；通用 226：10:53／11:12／11:37；墾丁 70.3（乘數法）：05:14／05:24／05:36。4 週均量 游 9.51／單車 136.2／跑 16.3 km，執行率 69.9%，馬拉松準備度 47.9%、跑步衰退 18.2 分。
+- **其他賽道交叉驗算（方法不同：docs/predictor 前端 client 引擎 runAdaptivePredictionClient，node 帶入實測 payload：CSS 113 秒/100m、FTP 205W、4 週均量 9.51／136.2／16.3 km、最長單騎 111.08km、最長單跑 11.71km、轉換跑 301 秒/km；體重無實測值採預設 68kg）**：Challenge Taiwan 226 樂觀 11:13／中性 11:40／保守 12:30；蘭卡威 226 樂觀 11:25／中性 12:02／保守 13:04；信心 74%（皆缺積木 A 歷史 PB）。驗算腳本為一次性臨時檔，已刪除，未進 repo。
+- **單車指數驗證**：新活動為游泳，非戶外長騎，未追加 validated_long_rides.json。`python3 scripts/validate_bike_exponent.py` 建議 KEEP：維持 0.175，有效長騎 2 場，隱含指數中位數 NP 法 0.187（與現行值差距 < 0.05），敏感度區間 [0.000, 0.377] 涵蓋現行值。未改 engine.js。
+- **觀察（未處理）**：TrainingPeaks 運動員檔案的功率閾值為 215W，與儀表板模型基底 FTP 205W 不同。未改模型，留待使用者／Antigravity／Codex 決定是否對齊。
+- **修改檔案**：新增 `data/processed/measured_sessions_2026-12-11.json`；更新 `data/processed/seen_activities.json`（18 筆）；重產 `outputs/index.html` 並同步 `docs/index.html`（W50 納入今日游泳：游泳 2.8km、執行率 20.7%）。未改 `data/raw/`、未改 `.github/workflows/daily_update.yml`、未提交 `data/processed/seen_activities.json`（排程水位檔）。
+- **驗證**：`node tests/dashboard_navigation.test.cjs` PASS；`node tests/weekly_review_chart.test.cjs` PASS；`python3 -m unittest tests.test_weekly_review` 10 tests OK；本機靜態伺服器主頁與預估器頁皆 HTTP 200，關鍵數字 10:56／11:33／12:27 命中。
+
 ## 2026-12-10：賽事資料稽核更新（採用最新官方賽道資料）
 
 - **背景與原則**：使用者定（2026-12-10 20:20）：儀表板計算基本上都要採用真實數據推算；賽事有最新資料時（含賽道地圖）應採用最新資料。此原則已寫進 `AGENTS.md` 與 `CLAUDE.md`（真實數據與最新賽事資料原則）：計算以實測數據為準；賽事資料有最新官方資料時採用最新並標註來源與抓取時間；官方未公布或查不到時誠實標示為估算或待確認，不編造；第三方數字互相衝突時不直接採用。稽核時間 2026-12-10 20:22–20:23（Asia/Taipei），方式為 browser.search＋browser.open 查官方頁面。
