@@ -1,0 +1,65 @@
+{
+  "body_signals": [
+    {
+      "date": "2026-12-12",
+      "source": "使用者 TrainingPeaks 備註，2026-12-12",
+      "text": "轉換跑自述本週期第一次長跑、會累、沒有渴望跑步的感覺；6 公里才喝水，可能太慢喝水"
+    }
+  ],
+  "fitness_snapshot": null,
+  "metadata": {
+    "file": "data/processed/measured_sessions_2026-12-12.json",
+    "note": "2026-12-12 兩場新活動（Zwift 虛擬騎乘＋轉換跑）。轉換跑均心率 89 bpm 與分段心率遞減至 70-80 區間，疑感測異常，不作生理判讀；跑步功率數值亦異常，未採用。",
+    "pulled_date": "2026-12-12",
+    "purpose": "當週總覽（week_overview）用的實測中介檔：TrainingPeaks 快取未涵蓋的 TSS／RPE／體感／心率。時間與距離以 data/raw/calendar_cache.json 為準，本檔只補快取沒有的強度與狀態數據。",
+    "sources": {
+      "body_signals": "使用者 TrainingPeaks 備註，2026-12-12",
+      "sessions": "TrainingPeaks API，TrainingDojo get_activity_detail，2026-12-12 拉取"
+    }
+  },
+  "sessions": [
+    {
+      "activity_id": 4102695807,
+      "actual_if": 0.654,
+      "actual_km": 65.79,
+      "actual_minutes": 150.1,
+      "avg_hr": 141,
+      "avg_power_w": 137,
+      "avg_speed_kmh": 26.3,
+      "date": "2026-12-12",
+      "duration_achievement_pct": 100.1,
+      "note": "Zwift 虛擬騎乘（Watopia）；計畫 150 分，實際 150.1 分；主段目標 129-155W，多數分段貼近目標（140W 段 on_target、155W 段 on_target）；使用者備註「沒有問題」，補給：早餐咖啡+巧克力可頌、蜂蜜水1、BCAA水1、水1。虛擬速度不可作戶外實測。",
+      "np_w": 141,
+      "planned_if": 0.646,
+      "planned_km": 0,
+      "planned_minutes": 150,
+      "source": "TrainingPeaks API，TrainingDojo get_activity_detail，2026-12-12 拉取",
+      "sport": "Bike",
+      "title": "Zwift - Watopia",
+      "tss": 106.87,
+      "tss_achievement_pct": 102.7,
+      "tss_planned": 104.06,
+      "virtual": true
+    },
+    {
+      "activity_id": 4102695806,
+      "actual_if": 0.552,
+      "actual_km": 9.53,
+      "actual_minutes": 65.6,
+      "date": "2026-12-12",
+      "duration_achievement_pct": 72.9,
+      "feeling": 5,
+      "note": "計畫 90 分／15 km，實際 65.6 分／9.53 km（配速約 6:53/km），時間達成率 72.9%、距離 63.5%。使用者備註：先買菜才起跑；本週期第一次長跑、會累、沒有渴望跑步的感覺；6 公里喝水，可能太慢。均心率 89 bpm 疑感測異常，未採用判讀。",
+      "planned_if": 0.7,
+      "planned_km": 15,
+      "planned_minutes": 90,
+      "rpe": 3,
+      "source": "TrainingPeaks API，TrainingDojo get_activity_detail，2026-12-12 拉取",
+      "sport": "Run",
+      "title": "轉換跑 75~90分鐘",
+      "tss": 36.96,
+      "tss_achievement_pct": 44.9,
+      "tss_planned": 82.3
+    }
+  ]
+}

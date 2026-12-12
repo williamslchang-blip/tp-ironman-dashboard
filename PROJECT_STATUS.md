@@ -696,3 +696,12 @@ e.search(r'(Base|Build)\s*(\d+)-(\d+)')），而歷史快取中每週一皆有 D
 - **修改檔案**：`data/processed/weekly_synthesis/2026-W50.json`（第 2 條來源新增一筆 kind="video" 的來源，含 note）；`scripts/weekly_synthesis.py`（新增 `_format_source_html`／`_format_source_md`，video 來源在 HTML 與 MD 都顯示「🎬 示範影片：」標示與 note，缺日期時不再顯示空括號）；中文版 MD 兩份副本 section 五同步；重產 `outputs/index.html`、`outputs/weekly_articles.html` 並同步到 `docs/`。其他結論與文章卡片摘要未動。
 - **驗證**：`node tests/dashboard_navigation.test.cjs` PASS；`node tests/weekly_review_chart.test.cjs` PASS；`python3 -m unittest tests.test_weekly_review tests.test_estimator_splits` 8 tests OK；本機靜態伺服器主頁與文章頁皆 HTTP 200，影片連結在兩頁各出現 1 次、位於阿基里斯腱建議旁邊。
 - **注意**：`data/processed/seen_activities.json` 為 tp-new-activity-watch 排程 19:33 首次執行（建立基線）產生的未追蹤檔，本次提交未納入，由排程自行管理。
+
+## 2026-12-12：tp-new-activity-watch 新活動（Zwift 騎乘＋轉換跑，本地更新，未推送）
+
+- **新活動**：2026-12-12 Zwift - Watopia 虛擬騎乘 65.79 km／150.1 分（計畫 150 分，達成率 100.1%）、均瓦 137W、NP 141W、IF 0.654（計畫 0.646）、均心率 141、TSS 106.87（計畫 104.06，102.7%）；使用者備註「沒有問題」，補給咖啡+巧克力可頌、蜂蜜水、BCAA 水、水。同日轉換跑 9.53 km／65.6 分（計畫 90 分／15 km，時間達成率 72.9%、距離 63.5%）、配速約 6:53/km、TSS 36.96（計畫 82.3，44.9%）、RPE 3、feeling 5；自述本週期第一次長跑、會累、6 公里才喝水可能太慢。轉換跑均心率 89 bpm 疑感測異常，未作判讀。
+- **檔案**：新增 `data/processed/measured_sessions_2026-12-12.json`（標 virtual=true）；`seen_activities.json` 更新至 20 筆；Zwift 場記入 `validated_long_rides.json` excluded。重新產生 `outputs/index.html` 並同步 `docs/index.html`。
+- **指數驗證**：KEEP，維持 0.175；有效戶外長騎 n=2，隱含指數中位數 0.187，未達 4 場門檻。
+- **預估**：estimator 窗口截至 2026-12-06、實測輸入仍為 2026-12-10 快照，本輪預估不變：澎湖 226 樂觀 10:48–11:04（中位 10:56）、中性 11:12–11:36（11:24）、保守 12:04–12:39（12:19）；70.3 樂觀 5:09–5:19、中性 5:13–5:25、保守 5:24–5:42。
+- **驗證**：node 導覽／週回顧圖表測試 PASS，python unittest 10 tests OK，本機主頁與預估器 HTTP 200。日曆快取最後同步 2026-12-09，新活動尚未進快取週總量，待每日 20:00 同步流程。
+- **未推送**：依使用者 2026-12-11 更新審核規則，推送 GitHub 前須先經使用者與 Antigravity／Codex 確認，本輪僅本地更新。
