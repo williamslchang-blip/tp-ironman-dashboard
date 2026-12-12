@@ -23,7 +23,9 @@
 - `scripts/validate_bike_exponent.py`：單車速度↔FTP 指數回代驗證腳本——讀取 `data/processed/validated_long_rides.json` 與實測檔，計算成對隱含指數（NP 法為主）、敏感度區間，依保守門檻（至少 4 場有效戶外長騎、IQR ≤ 0.15、敏感度區間排除現行值、中位數差距 ≥ 0.05）輸出 KEEP／CHANGE 建議；每次新活動更新時由 tp-new-activity-watch 排程執行
 - `data/processed/validated_long_rides.json`：單車指數驗證用的有效戶外長騎資料庫（2026-12-10 種子：11/28 與 12/05 兩場中角灣長騎，另記 3 筆排除的虛擬騎乘）
 - `data/processed/measured_sessions_2026-12-10.json`：TrainingPeaks API 實測中介檔（2026-12-10 拉取最近 14 天 17 場，含場次 TSS／IF／RPE、體能快照 Fitness 91／Fatigue 84／Form -1、身體警訊），供當週總覽合併 TSS 與警訊；產生器缺檔時 TSS 顯示「—」
-- `scripts/estimator_226.py`：226 滾動完賽預估模型（近 4 週窗口，輸出樂觀／中性／保守三版本與澎湖 226 特化版；2026-12-10 起內含實測錨定常數 `MEASURED_INPUTS` 與回傳 `measured_inputs`）
+- `scripts/estimator_226.py`：226 滾動完賽預估模型（近 4 週窗口，輸出樂觀／中性／保守三版本與澎湖 226 特化版；2026-12-10 起內含實測錨定常數 `MEASURED_INPUTS` 與回傳 `measured_inputs`；2026-12-12 起各分項基底另加歷年比賽成績校準偏移，見 `race_history_calibration`）
+- `scripts/build_race_history.py`：把使用者提供的歷年比賽成績 Excel 結構化為 `data/processed/race_history.json`（異常場次標註：澎湖游泳疑縮短、尼斯／蘭卡威山路、爆掉場、2014 游泳欄修正）
+- `data/processed/race_history.json`：歷年比賽成績資料庫（2026-12-12 使用者提供：鐵人 26 場含 226×8／113×9、跑步 23 場含全馬 17 場、騎車 2 場、游泳 3 場），供預估校準與儀表板「歷年比賽成績與預估校準依據」區塊使用
 - `docs/predictor/`：AI 賽道與完賽預估系統（Step 2 有「📍 套用最新實測數據（2026-12-10）」按鈕，可一鍵填入澎湖 226 實測輸入）
 - `outputs/index.html`：**地端互動式網頁儀表板**（瀏覽器雙擊即可開啟，包含 226 動態完賽預估、當週課表排程、上週執行率與鐵人新知）
 - `outputs/weekly/`：存放每週自動生成的肌力訓練計畫 (例如：`YYYY-Wxx_第xx週肌力訓練計畫.docx`)、鐵人新知彙整 (中/英) 與執行率回顧報告。

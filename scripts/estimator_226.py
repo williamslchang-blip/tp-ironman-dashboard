@@ -59,6 +59,127 @@ MEASURED_4W_EXEC_RATE_PCT = 71.2
 MEASURED_INPUTS_DATE = "2026-12-10"
 MEASURED_INPUTS_SOURCE = "TrainingPeaks API（2026-12-10 拉取，最近 14 天 17 場）+ TrainingPeaks 體能截圖（2026-12-10）"
 
+# ---------------------------------------------------------------------------
+# 歷年比賽成績校準 (RACE-HISTORY CALIBRATION) — 2026-12-12 起
+# 資料：data/processed/race_history.json（使用者提供 Excel，2013–2026 共
+# 26 場鐵人；由 scripts/build_race_history.py 結構化，異常場次已標註）。
+# 問題：模型基底（游泳 71.6／單車 330／跑步 240 分）是 Sub-11 藍圖水準，
+# 歷年比賽從未整組達成（226 最佳 11:38:24，2024 普悠瑪；各分項歷史最佳
+# 拼湊亦僅 11:23）。直接用藍圖基底預估會系統性偏樂觀。
+# 方法（透明、可重算）：每分項取「最近 3 場有效比賽分段平均」為實證水準，
+# 校準偏移 = max(0, 實證水準 − 模型基底) × 0.5，四捨五入到分鐘，上限 30 分。
+# 取一半的理由：差距一半視為結構性（開放水域損耗、比賽日執行、賽道條件），
+# 一半假設可由 2027-04 澎湖賽前訓練、FTP 進步與配速紀律補上；不全額採用
+# 歷史中位數（早期體能較低），也不過度擬合單一最佳場次（2024 普悠瑪）。
+# 異常排除：游泳排除 2025 澎湖（35:49 疑縮短）；單車排除山路（尼斯、
+# 蘭卡威）與爆掉場（2022 墾丁）；跑步排除爆掉（2022 CT、2022 墾丁）與
+# 炎熱（蘭卡威）。缺檔或無有效數據時偏移為 0，維持原模型，不編造。
+# ---------------------------------------------------------------------------
+RACE_HISTORY_FILE = ROOT / "data" / "processed" / "race_history.json"
+CALIBRATION_GAP_CLOSURE = 0.5
+CALIBRATION_OFFSET_CAP_MINS = 30
+_CALIBRATION_CACHE = None
+
+_SPLIT_EXCLUSIONS = {
+    "swim": {"swim_shortened_suspected"},
+    "bike": {"mountain_course", "run_blowup"},
+    "run": {"run_blowup", "heat"},
+    "t1": {"transitions_not_recorded"},
+    "t2": {"transitions_not_recorded"},
+}
+
+
+def _split_stats(races, split):
+    """有效分段統計：場次、最佳、中位數、最近 3 場平均（分鐘）。"""
+    excluded = _SPLIT_EXCLUSIONS[split]
+    values = [r[f"{split}_mins"] for r in races
+              if r.get(f"{split}_mins") is not None
+              and not (set(r.get("flags", [])) & excluded)]
+    if not values:
+        return None
+    ordered = sorted(values)
+    mid = len(ordered) // 2
+    median = (ordered[mid] if len(ordered) % 2
+              else (ordered[mid - 1] + ordered[mid]) / 2.0)
+    recent = values[-3:]
+    return {
+        "n": len(values),
+        "best_mins": round(min(values), 1),
+        "median_mins": round(median, 1),
+        "recent3_mean_mins": round(sum(recent) / len(recent), 1),
+    }
+
+
+def _calibration_offset(stats, base_mins):
+    if not stats:
+        return 0
+    gap = stats["recent3_mean_mins"] - base_mins
+    return int(min(CALIBRATION_OFFSET_CAP_MINS,
+                   round(max(0.0, gap) * CALIBRATION_GAP_CLOSURE)))
+
+
+def load_race_history_calibration(base_226: dict, base_703: dict) -> dict:
+    """依歷年成績計算各分項校準偏移；base_* 為校準前基底（分鐘）。"""
+    global _CALIBRATION_CACHE
+    if _CALIBRATION_CACHE is not None:
+        return _CALIBRATION_CACHE
+    result = {"available": False, "offsets_226": {}, "offsets_703": {},
+              "stats_226": {}, "stats_703": {},
+              "bases_226": dict(base_226), "bases_703": dict(base_703)}
+    try:
+        with open(RACE_HISTORY_FILE, "r", encoding="utf-8") as f:
+            history = json.load(f)
+    except Exception:
+        _CALIBRATION_CACHE = result
+        return result
+    tri = history.get("triathlon", [])
+    for cat, bases, off_key, stat_key in (
+            ("226", base_226, "offsets_226", "stats_226"),
+            ("113", base_703, "offsets_703", "stats_703")):
+        races = [r for r in tri if r.get("category") == cat]
+        for split in ("swim", "t1", "bike", "t2", "run"):
+            stats = _split_stats(races, split)
+            result[stat_key][split] = stats
+            result[off_key][split] = _calibration_offset(stats, bases[split])
+
+    def _pb(cat):
+        rows = [r for r in tri if r.get("category") == cat and r.get("total_mins")]
+        if not rows:
+            return None
+        best = min(rows, key=lambda r: r["total_mins"])
+        return {"date": best["date"], "name": best["name"],
+                "total": best["total"], "total_mins": best["total_mins"]}
+
+    marathons = [r for r in history.get("running", [])
+                 if r.get("distance_km") == 42.195 and r.get("time_mins")]
+    marathon_pb = min(marathons, key=lambda r: r["time_mins"]) if marathons else None
+    # 各分項歷史最佳拼湊（不同場次）：Sub-11 差距的誠實參照。
+    best_splits = [result["stats_226"][s]["best_mins"]
+                   for s in ("swim", "t1", "bike", "t2", "run")
+                   if result["stats_226"].get(s)]
+    result.update({
+        "available": True,
+        "source": history.get("source", ""),
+        "method": ("每分項實證水準＝最近 3 場有效比賽分段平均；"
+                   "校準偏移＝max(0, 實證水準−模型基底)×0.5（上限 30 分），"
+                   "一半差距假設可由賽前訓練補上"),
+        "gap_closure": CALIBRATION_GAP_CLOSURE,
+        "exclusions": ("游泳排除 2025 澎湖（疑縮短）；單車排除山路（尼斯、蘭卡威）"
+                       "與爆掉場（2022 CT、2022 墾丁）；跑步排除爆掉（2022 CT、2022 墾丁）"
+                       "與炎熱（蘭卡威）"),
+        "pb_226": _pb("226"),
+        "pb_113": _pb("113"),
+        "marathon_pb": ({"date": marathon_pb["date"], "name": marathon_pb["name"],
+                         "time": marathon_pb["time"]} if marathon_pb else None),
+        "marathon_count": len(marathons),
+        "combined_best_splits_226_mins": (round(sum(best_splits), 1)
+                                          if len(best_splits) == 5 else None),
+        "total_offset_226_mins": sum(result["offsets_226"].values()),
+        "total_offset_703_mins": sum(result["offsets_703"].values()),
+    })
+    _CALIBRATION_CACHE = result
+    return result
+
 def format_minutes(total_minutes: float) -> str:
     hours = int(total_minutes // 60)
     mins = int(round(total_minutes % 60))
@@ -500,6 +621,30 @@ def calculate_dynamic_226_estimate(target_monday: date) -> dict:
     base_transitions_703 = base_t1_703 + base_t2_703
 
     # -------------------------------------------------------------
+    # 4.5 歷年比賽成績校準 (2026-12-12 起，方法見檔頭 RACE-HISTORY 區塊)
+    # 基底加上實證偏移；情境轉換時間於下方各情境同步加上同一偏移。
+    # -------------------------------------------------------------
+    calibration = load_race_history_calibration(
+        {"swim": base_swim_mins, "t1": base_t1_mins, "bike": base_bike_mins,
+         "t2": base_t2_mins, "run": base_run_mins},
+        {"swim": base_swim_703, "t1": base_t1_703, "bike": base_bike_703,
+         "t2": base_t2_703, "run": base_run_703})
+    off = calibration["offsets_226"]
+    off703 = calibration["offsets_703"]
+    base_swim_mins += off.get("swim", 0)
+    base_bike_mins += off.get("bike", 0)
+    base_run_mins += off.get("run", 0)
+    base_t1_mins += off.get("t1", 0)
+    base_t2_mins += off.get("t2", 0)
+    base_transitions_mins = base_t1_mins + base_t2_mins
+    base_swim_703 += off703.get("swim", 0)
+    base_bike_703 += off703.get("bike", 0)
+    base_run_703 += off703.get("run", 0)
+    base_t1_703 += off703.get("t1", 0)
+    base_t2_703 += off703.get("t2", 0)
+    base_transitions_703 = base_t1_703 + base_t2_703
+
+    # -------------------------------------------------------------
     # 5. 📈 TRAININGPEAKS EXECUTION RATE & RECOVERY BONUS/PENALTY
     # -------------------------------------------------------------
     if exec_rate is None:
@@ -526,14 +671,14 @@ def calculate_dynamic_226_estimate(target_monday: date) -> dict:
     def _splits(swim, t1, bike, t2, run):
         return {"swim": swim, "t1": t1, "bike": bike, "t2": t2, "run": run}
 
-    opt_num = _splits(base_swim_mins - 2.0 + (0.20 * swim_fade_mins), 5.0,
-                      base_bike_mins + (0.20 * bike_fade_penalty_mins), 5.0,
+    opt_num = _splits(base_swim_mins - 2.0 + (0.20 * swim_fade_mins), 5.0 + off.get("t1", 0),
+                      base_bike_mins + (0.20 * bike_fade_penalty_mins), 5.0 + off.get("t2", 0),
                       base_run_mins + (0.20 * run_fade_penalty_mins) + min(0.0, exec_bonus))
-    neu_num = _splits(base_swim_mins + (0.60 * swim_fade_mins), 6.0,
-                      base_bike_mins + (0.60 * bike_fade_penalty_mins), 6.0,
+    neu_num = _splits(base_swim_mins + (0.60 * swim_fade_mins), 6.0 + off.get("t1", 0),
+                      base_bike_mins + (0.60 * bike_fade_penalty_mins), 6.0 + off.get("t2", 0),
                       base_run_mins + (0.60 * run_fade_penalty_mins) + max(0.0, exec_bonus * 0.5))
-    con_num = _splits(base_swim_mins + 4.0 + (1.10 * swim_fade_mins), 8.0,
-                      base_bike_mins + (1.10 * bike_fade_penalty_mins), 8.0,
+    con_num = _splits(base_swim_mins + 4.0 + (1.10 * swim_fade_mins), 8.0 + off.get("t1", 0),
+                      base_bike_mins + (1.10 * bike_fade_penalty_mins), 8.0 + off.get("t2", 0),
                       base_run_mins + (1.10 * run_fade_penalty_mins) + max(10.0, exec_bonus))
     opt_mins = sum(opt_num.values())
     neu_mins = sum(neu_num.values())
@@ -558,14 +703,14 @@ def calculate_dynamic_226_estimate(target_monday: date) -> dict:
     fade_total_703 = 0.45 * (run_fade_penalty_mins + bike_fade_penalty_mins + swim_fade_mins)
 
     # 總數一律由同一組分項加總得出（2026-12-10 修，同 226 情境）。
-    opt_num_703 = _splits(base_swim_703 - 1.0 + (0.15 * 0.45 * swim_fade_mins), 2.5,
-                          base_bike_703 + (0.15 * 0.45 * bike_fade_penalty_mins), 2.5,
+    opt_num_703 = _splits(base_swim_703 - 1.0 + (0.15 * 0.45 * swim_fade_mins), 2.5 + off703.get("t1", 0),
+                          base_bike_703 + (0.15 * 0.45 * bike_fade_penalty_mins), 2.5 + off703.get("t2", 0),
                           base_run_703 + (0.15 * 0.45 * run_fade_penalty_mins) + min(0.0, exec_bonus * 0.5))
-    neu_num_703 = _splits(base_swim_703 + (0.50 * 0.45 * swim_fade_mins), 3.0,
-                          base_bike_703 + (0.50 * 0.45 * bike_fade_penalty_mins), 3.0,
+    neu_num_703 = _splits(base_swim_703 + (0.50 * 0.45 * swim_fade_mins), 3.0 + off703.get("t1", 0),
+                          base_bike_703 + (0.50 * 0.45 * bike_fade_penalty_mins), 3.0 + off703.get("t2", 0),
                           base_run_703 + (0.50 * 0.45 * run_fade_penalty_mins) + max(0.0, exec_bonus * 0.3))
-    con_num_703 = _splits(base_swim_703 + 2.0 + (1.00 * 0.45 * swim_fade_mins), 4.0,
-                          base_bike_703 + (1.00 * 0.45 * bike_fade_penalty_mins), 4.0,
+    con_num_703 = _splits(base_swim_703 + 2.0 + (1.00 * 0.45 * swim_fade_mins), 4.0 + off703.get("t1", 0),
+                          base_bike_703 + (1.00 * 0.45 * bike_fade_penalty_mins), 4.0 + off703.get("t2", 0),
                           base_run_703 + (1.00 * 0.45 * run_fade_penalty_mins) + max(6.0, exec_bonus * 0.6))
     opt_mins_703 = sum(opt_num_703.values())
     neu_mins_703 = sum(neu_num_703.values())
@@ -593,23 +738,23 @@ def calculate_dynamic_226_estimate(target_monday: date) -> dict:
     # -------------------------------------------------------------
     # Penghu 226: Shili 2 laps swim with Australian Exit (澳式出水), Great Bridge 3 loops with strong Northeast Monsoon Crosswinds (跨海大橋 3 圈東北季風抗側風), Guanyinting 4 laps run (觀音亭/媽祖神像 4 圈制)
     p_opt_swim = base_swim_mins - 2.0 + (0.20 * swim_fade_mins)
-    p_opt_t1 = 5.0
+    p_opt_t1 = 5.0 + off.get("t1", 0)
     p_opt_bike = base_bike_mins + 2.0 + (0.20 * bike_fade_penalty_mins)
-    p_opt_t2 = 4.0
+    p_opt_t2 = 4.0 + off.get("t2", 0)
     p_opt_run = base_run_mins + 2.0 + (0.20 * run_fade_penalty_mins) + min(0.0, exec_bonus)
     penghu_opt_mins = p_opt_swim + p_opt_t1 + p_opt_bike + p_opt_t2 + p_opt_run
 
     p_neu_swim = base_swim_mins + 2.0 + (0.60 * swim_fade_mins)
-    p_neu_t1 = 6.0
+    p_neu_t1 = 6.0 + off.get("t1", 0)
     p_neu_bike = base_bike_mins + 13.0 + (0.60 * bike_fade_penalty_mins)
-    p_neu_t2 = 5.0
+    p_neu_t2 = 5.0 + off.get("t2", 0)
     p_neu_run = base_run_mins + 7.0 + (0.60 * run_fade_penalty_mins) + max(0.0, exec_bonus * 0.5)
     penghu_neu_mins = p_neu_swim + p_neu_t1 + p_neu_bike + p_neu_t2 + p_neu_run
 
     p_con_swim = base_swim_mins + 6.0 + (1.10 * swim_fade_mins)
-    p_con_t1 = 8.0
+    p_con_t1 = 8.0 + off.get("t1", 0)
     p_con_bike = base_bike_mins + 32.0 + (1.10 * bike_fade_penalty_mins)
-    p_con_t2 = 7.0
+    p_con_t2 = 7.0 + off.get("t2", 0)
     p_con_run = base_run_mins + 17.0 + (1.10 * run_fade_penalty_mins) + max(10.0, exec_bonus)
     penghu_con_mins = p_con_swim + p_con_t1 + p_con_bike + p_con_t2 + p_con_run
 
@@ -672,18 +817,19 @@ def calculate_dynamic_226_estimate(target_monday: date) -> dict:
         "window_date_range": f"{window_start:%Y/%m/%d} – {window_end:%Y/%m/%d} (截至上週日)",
         # 實測錨定誠實說明（2026-12-10 修）：真正進計算的實測值只有游泳 CSS
         #（推游泳基底 71.6 分）與 4 週滾動均量／執行率（推各項衰退與執行獎懲）。
-        # FTP 215W 與磚跑配速 5:01/km 僅供對照，未直接進入單車／跑步基底計算
-        #（單車基底 330 分、跑步基底 240 分維持原模型設定）；體能快照僅供對照。
+        # FTP 215W 與磚跑配速 5:01/km 僅供對照，未直接進入單車／跑步基底計算；
+        # 2026-12-12 起各分項基底另加歷年比賽成績校準偏移（見
+        # race_history_calibration），體能快照僅供對照。
         "measured_inputs": {
             "source": MEASURED_INPUTS_SOURCE,
             "date": MEASURED_INPUTS_DATE,
             "swim_css_sec_per_100m": {"value": MEASURED_CSS_SEC_PER_100M, "source": "2026-12-10 活動細部分析：甜甜課表自由式主項實游配速約 1:53/100m；快取游泳均速 3.00 km/h（2:00/100m）含技術段稀釋，不採用", "note": "游泳基底由本 CSS 直接推導：3.8km @ 113 秒/100m = 71.6 分鐘"},
-            "ftp_w": {"value": MEASURED_FTP_W, "source": "模型既有基底 FTP 215W，目標功率約 148W（IF 0.69）", "note": "僅供對照：未直接進入單車基底計算（基底 330 分為 FTP 215W 目標配速既有設定）"},
+            "ftp_w": {"value": MEASURED_FTP_W, "source": "模型既有基底 FTP 215W，目標功率約 148W（IF 0.69）", "note": "僅供對照：未直接進入單車基底計算（基底 330 分為 FTP 215W 目標配速既有設定，2026-12-12 起另加歷年成績校準偏移）"},
             "long_ride_np_w": [
                 {"value": MEASURED_LONG_RIDE_NP_W_20261205, "date": "2026-12-05", "source": "台北～中角灣～台北 111.08km，NP 179W、IF 0.835、TSS 273.3"},
                 {"value": MEASURED_LONG_RIDE_NP_W_20261128, "date": "2026-11-28", "source": "同路線 88.11km，NP 193W、IF 0.899"},
             ],
-            "brick_run_pace_sec_per_km": {"value": MEASURED_BRICK_RUN_PACE_SEC_PER_KM, "date": "2026-12-03", "source": "轉換跑 3.98km／20 分鐘 = 5:01/km；另 2026-11-26 轉換跑 3.71km／20 分鐘 = 5:23/km", "note": "僅供交叉對照：未直接進入跑步基底計算（跑步基底 240 分維持原模型，不憑空發明磚跑配速推基底的公式）"},
+            "brick_run_pace_sec_per_km": {"value": MEASURED_BRICK_RUN_PACE_SEC_PER_KM, "date": "2026-12-03", "source": "轉換跑 3.98km／20 分鐘 = 5:01/km；另 2026-11-26 轉換跑 3.71km／20 分鐘 = 5:23/km", "note": "僅供交叉對照：未直接進入跑步基底計算（跑步基底 240 分維持原模型，2026-12-12 起另加歷年成績校準偏移）"},
             "longest_bike_km": {"value": MEASURED_LONGEST_BIKE_KM, "date": "2026-12-05", "source": "全期最長一騎 111.08km"},
             "longest_run_km": {"value": MEASURED_LONGEST_RUN_KM, "date": "2026-12-01", "source": "800m 間歇 11.71km（全期最長單次跑步）"},
             "trainingpeaks_fitness": {"fitness": MEASURED_FITNESS, "fatigue": MEASURED_FATIGUE, "form": MEASURED_FORM, "date": "2026-12-10", "source": "TrainingPeaks 體能快照截圖"},
@@ -736,11 +882,12 @@ def calculate_dynamic_226_estimate(target_monday: date) -> dict:
                 "air_temp_high_c": 29
             }
         },
+        "race_history_calibration": calibration,
         "formulas": {
-            "hybrid_engine": "結合 CSS 臨界水速 + BBS 物理力學 + Couzens 功率區間 + VDOT/Runalyze 馬拉松準備度 + TP 執行率",
+            "hybrid_engine": "結合 CSS 臨界水速 + BBS 物理力學 + Couzens 功率區間 + VDOT/Runalyze 馬拉松準備度 + TP 執行率 + 歷年比賽成績校準（2026-12-12 起）",
             "riegel_power_law": f"樂觀 {format_minutes(riegel_opt)} | 中性 {format_minutes(riegel_neu)} | 保守 {format_minutes(riegel_con)} (指數 1.06–1.11)",
             "multiplier_703": f"樂觀 {format_minutes(mult_opt)} (2.12x) | 中性 {format_minutes(mult_neu)} (2.20x) | 保守 {format_minutes(mult_con)} (2.28x)",
-            "couzens_pacing": f"FTP 215W (目標約 148W) | 單車 {format_minutes(base_bike_mins)} | 馬拉松 {format_minutes(base_run_mins + run_fade_penalty_mins)}"
+            "couzens_pacing": f"FTP 215W (目標約 148W) | 單車 {format_minutes(base_bike_mins)} (含歷年校準 +{off.get('bike', 0)} 分) | 馬拉松 {format_minutes(base_run_mins + run_fade_penalty_mins)} (含歷年校準 +{off.get('run', 0)} 分)"
         },
         "benchmark_comparison": {
             "cohort_ftp": "215 W (69% 功率出巡: 約 148W)",

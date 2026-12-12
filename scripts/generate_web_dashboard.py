@@ -588,6 +588,148 @@ def build_week_overview_html(ov):
     )
 
 
+RACE_HISTORY_FILE = ROOT / "data" / "processed" / "race_history.json"
+
+_FLAG_LABELS = {
+    "swim_shortened_suspected": "⚠️ 游泳疑縮短",
+    "mountain_course": "⛰️ 山路",
+    "heat": "🌡️ 炎熱",
+    "run_blowup": "💥 爆掉",
+    "transitions_not_recorded": "T 未記錄",
+    "swim_time_corrected": "游泳欄已修正",
+}
+
+
+def _fmt_hhmm(mins):
+    if mins is None:
+        return "—"
+    total = int(round(mins))
+    return f"{total // 60}:{total % 60:02d}"
+
+
+def build_race_history_html(calibration):
+    """歷年比賽成績＋校準依據區塊（2026-12-12 起，置於預估分頁）。
+
+    資料來自 data/processed/race_history.json；校準數字來自
+    estimator 的 race_history_calibration。缺檔時回空字串，不報錯。
+    """
+    try:
+        with open(RACE_HISTORY_FILE, "r", encoding="utf-8") as f:
+            history = json.load(f)
+    except Exception:
+        return ""
+    tri = history.get("triathlon", [])
+    if not tri:
+        return ""
+    cal = calibration or {}
+
+    def race_table(cat, title):
+        rows = [r for r in tri if r.get("category") == cat]
+        if not rows:
+            return ""
+        pb_candidates = [r for r in rows if r.get("total_mins")
+                         and "swim_shortened_suspected" not in r.get("flags", [])]
+        pb = min(pb_candidates, key=lambda r: r["total_mins"]) if pb_candidates else None
+        body = []
+        for r in rows:
+            is_pb = pb is not None and r is pb
+            row_style = ("background:rgba(5,150,105,0.10);font-weight:700;"
+                         if is_pb else "")
+            flags = "、".join(_FLAG_LABELS.get(fl, fl) for fl in r.get("flags", []))
+            note = escape(r.get("note") or "")
+            note_cell = "；".join(x for x in [flags, note] if x)
+            cells = [r.get("date") or "—", escape(r.get("name") or ""),
+                     r.get("swim") or "—", r.get("t1") or "—",
+                     r.get("bike") or "—", r.get("t2") or "—",
+                     r.get("run") or "—",
+                     (r.get("total") or "—") + (" 🏆 PB" if is_pb else "")]
+            tds = "".join(
+                f'<td style="padding:6px 8px;border-bottom:1px solid var(--border-color);'
+                f'white-space:nowrap;">{c}</td>' for c in cells)
+            body.append(
+                f'<tr style="{row_style}">{tds}'
+                f'<td style="padding:6px 8px;border-bottom:1px solid var(--border-color);'
+                f'font-size:0.76rem;color:var(--text-muted);min-width:180px;">{note_cell}</td></tr>')
+        head = "".join(
+            f'<th style="padding:6px 8px;text-align:left;border-bottom:2px solid var(--border-color);'
+            f'white-space:nowrap;color:#475569;">{h}</th>'
+            for h in ["日期", "賽事", "游泳", "T1", "騎車", "T2", "跑步", "總時間", "備註"])
+        return (
+            f'<div style="font-weight:700;color:#0F172A;margin:16px 0 8px;">{title}（{len(rows)} 場）</div>'
+            f'<div style="overflow-x:auto;"><table style="border-collapse:collapse;'
+            f'font-size:0.84rem;width:100%;"><thead><tr>{head}</tr></thead>'
+            f'<tbody>{"".join(body)}</tbody></table></div>')
+
+    def offset_table(cat_label, bases_key, offsets_key, stats_key):
+        bases = cal.get(bases_key) or {}
+        offsets = cal.get(offsets_key) or {}
+        stats = cal.get(stats_key) or {}
+        labels = {"swim": "🏊 游泳", "t1": "⏱️ T1", "bike": "🚴 騎車",
+                  "t2": "⏱️ T2", "run": "🏃 跑步"}
+        rows = []
+        for split in ("swim", "t1", "bike", "t2", "run"):
+            st = stats.get(split) or {}
+            base = bases.get(split)
+            off = offsets.get(split, 0)
+            rows.append(
+                '<tr>'
+                f'<td style="padding:6px 8px;border-bottom:1px solid var(--border-color);white-space:nowrap;">{labels[split]}</td>'
+                f'<td style="padding:6px 8px;border-bottom:1px solid var(--border-color);white-space:nowrap;">{_fmt_hhmm(base)}</td>'
+                f'<td style="padding:6px 8px;border-bottom:1px solid var(--border-color);white-space:nowrap;">+{off} 分</td>'
+                f'<td style="padding:6px 8px;border-bottom:1px solid var(--border-color);white-space:nowrap;"><strong>{_fmt_hhmm((base or 0) + off)}</strong></td>'
+                f'<td style="padding:6px 8px;border-bottom:1px solid var(--border-color);white-space:nowrap;">{_fmt_hhmm(st.get("recent3_mean_mins"))}</td>'
+                f'<td style="padding:6px 8px;border-bottom:1px solid var(--border-color);white-space:nowrap;">{_fmt_hhmm(st.get("median_mins"))}</td>'
+                f'<td style="padding:6px 8px;border-bottom:1px solid var(--border-color);white-space:nowrap;">{_fmt_hhmm(st.get("best_mins"))}</td>'
+                f'<td style="padding:6px 8px;border-bottom:1px solid var(--border-color);white-space:nowrap;">{st.get("n", "—")}</td>'
+                '</tr>')
+        head = "".join(
+            f'<th style="padding:6px 8px;text-align:left;border-bottom:2px solid var(--border-color);'
+            f'white-space:nowrap;color:#475569;">{h}</th>'
+            for h in ["分項", "模型基底", "校準偏移", "校準後基底",
+                      "實證水準（近3場均）", "歷年中位數", "歷年最佳", "有效場次"])
+        return (
+            f'<div style="font-weight:700;color:#0F172A;margin:16px 0 8px;">{cat_label} 校準偏移對照</div>'
+            f'<div style="overflow-x:auto;"><table style="border-collapse:collapse;'
+            f'font-size:0.84rem;width:100%;"><thead><tr>{head}</tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div>')
+
+    pb226 = cal.get("pb_226") or {}
+    pb113 = cal.get("pb_113") or {}
+    mpb = cal.get("marathon_pb") or {}
+    combined = cal.get("combined_best_splits_226_mins")
+    summary = (
+        f'226 共 {sum(1 for r in tri if r.get("category") == "226")} 場，'
+        f'最佳 <strong>{escape(str(pb226.get("total", "—")))}</strong>'
+        f'（{escape(str(pb226.get("date", "")))} {escape(str(pb226.get("name", "")))}）；'
+        f'113 共 {sum(1 for r in tri if r.get("category") == "113")} 場，'
+        f'最佳 <strong>{escape(str(pb113.get("total", "—")))}</strong>'
+        f'（{escape(str(pb113.get("date", "")))} {escape(str(pb113.get("name", "")))}）；'
+        f'全程馬拉松 {cal.get("marathon_count", "—")} 場，'
+        f'PB <strong>{escape(str(mpb.get("time", "—")))}</strong>'
+        f'（{escape(str(mpb.get("date", "")))} {escape(str(mpb.get("name", "")))}）。'
+        + (f'各分項歷史最佳拼湊（不同場次）合計 {_fmt_hhmm(combined)}，'
+           f'距 Sub-11 藍圖 10:54 仍有差距，校準後預估已反映此現實。'
+           if combined else ""))
+    method = escape(cal.get("method") or "")
+    exclusions = escape(cal.get("exclusions") or "")
+    return f"""
+                    <!-- RACE HISTORY & CALIBRATION (2026-12-12) -->
+                    <div class="section-box" style="margin-top: 20px; line-height: 1.7;">
+                        <div class="section-title">🏅 歷年比賽成績與預估校準依據</div>
+                        <p style="font-size:0.88rem;color:#334155;">{summary}</p>
+                        <p style="font-size:0.84rem;color:var(--text-muted);margin-top:6px;">
+                            校準方法：{method}。{exclusions}。
+                            226 總偏移 +{cal.get("total_offset_226_mins", 0)} 分、113 總偏移 +{cal.get("total_offset_703_mins", 0)} 分，
+                            已套用到上方三情境與澎湖預估；訓練量衰退懲罰另計。
+                            資料來源：{escape(cal.get("source") or "使用者提供之歷年成績")}。
+                        </p>
+                        {offset_table("226", "bases_226", "offsets_226", "stats_226")}
+                        {offset_table("113", "bases_703", "offsets_703", "stats_703")}
+                        {race_table("226", "226 歷年成績")}
+                        {race_table("113", "113 歷年成績")}
+                    </div>"""
+
+
 def generate_52_week_dashboard():
     today = date.today()
     current_year = today.year
@@ -825,6 +967,10 @@ def generate_52_week_dashboard():
         }
 
     weeks_json_str = json.dumps(weeks_data, ensure_ascii=False)
+    _calibration = next(
+        (w["estimator"].get("race_history_calibration")
+         for w in weeks_data.values() if w.get("estimator")), None)
+    race_history_html = build_race_history_html(_calibration)
 
     html = f"""<!DOCTYPE html>
 <html lang="zh-TW">
@@ -1545,7 +1691,7 @@ def generate_52_week_dashboard():
                     <div class="section-box">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom: 14px;">
                             <div class="section-title" style="margin-bottom:0;">🔮 IM226 綜合多模型動態完賽預估 (截至上週 ${{est.window_date_range}})</div>
-                            <p style="font-size:0.8rem; color:var(--text-muted); margin:6px 0 0;">⚠️ 本頁 Python 模型與預測器（前端）定義不同：執行率以實際／計畫時間計，前端用三項準備度平均；跑步衰退以 ≥70 分鐘長跑場次／週計，前端用最長單次跑／26km。兩者預估不可直接比較。</p>
+                            <p style="font-size:0.8rem; color:var(--text-muted); margin:6px 0 0;">⚠️ 本頁 Python 模型與預測器（前端）定義不同：執行率以實際／計畫時間計，前端用三項準備度平均；跑步衰退以 ≥70 分鐘長跑場次／週計，前端用最長單次跑／26km。兩者預估不可直接比較。本頁預估已含歷年比賽成績校準（226 +${{est.race_history_calibration.total_offset_226_mins || 0}} 分、113 +${{est.race_history_calibration.total_offset_703_mins || 0}} 分，見本分頁下方「歷年比賽成績與預估校準依據」）。</p>
                             <div style="font-size:0.8rem; background:rgba(56,189,248,0.12); color:#0284C7; padding:4px 10px; border-radius:20px; border:1px solid rgba(56,189,248,0.3);">
                                 🧬 演算法：CSS水速 + BBS物理力學 + Couzens功率 + VDOT/Runalyze馬拉松準備度 (${{est.marathon_shape_score}}%)
                             </div>
@@ -1663,6 +1809,7 @@ def generate_52_week_dashboard():
                             💡 <strong>Sub-11 總教練策略總結</strong>：${{bench.sub11_coach_advice}}
                         </div>
                     </div>
+                    {race_history_html}
                 </div>
 
                 <!-- TARGET RACES: separate view after estimates -->
