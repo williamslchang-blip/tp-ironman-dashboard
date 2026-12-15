@@ -4,13 +4,18 @@
       "date": "2026-12-15",
       "source": "使用者 TrainingPeaks 備註，2026-12-15",
       "text": "1000*2 兩趟比上次好、約控在100秒上下；2400*2 第一組118-119秒/400M、第二組120秒，下週可減2秒；整體不很累，跑步最大攝氧量新高54；補給：水"
+    },
+    {
+      "date": "2026-12-15",
+      "source": "使用者 TrainingPeaks 備註，2026-12-15",
+      "text": "AC 20\"x4：沒有問題，相較上一個週期類似課表今天比較輕鬆，或許休了兩天的關係，騎完都還可以；轉速感測可能有問題，換電池後轉速卡在65上下；補給：水1/2"
     }
   ],
   "fitness_snapshot": null,
   "metadata": {
     "file": "data/processed/measured_sessions_2026-12-15.json",
-    "note": "2026-12-15 新活動漸進式跑。間歇 steps 非時間型，intervals 為 null，改用 device_laps；跑步功率數值異常（均115W、最大3978W）未採用判讀。",
-    "pulled_at": "2026-12-15 11:20 Asia/Taipei",
+    "note": "2026-12-15 新活動漸進式跑與 AC 20\"x4 虛擬單車。跑步功率數值異常（均115W、最大3978W）未採用判讀；單車為虛擬騎乘，速度不作實測速度用，轉速感測卡在65上下（使用者備註）。",
+    "pulled_at": "2026-12-15 23:20 Asia/Taipei",
     "pulled_date": "2026-12-15",
     "purpose": "當週總覽（week_overview）用的實測中介檔：TrainingPeaks 快取未涵蓋的 TSS／RPE／體感／心率。時間與距離以 data/raw/calendar_cache.json 為準，本檔只補快取沒有的強度與狀態數據。",
     "sources": {
@@ -41,6 +46,29 @@
       "tss": 51.94,
       "tss_achievement_pct": 125.5,
       "tss_planned": 41.4
+    },
+    {
+      "activity_id": 4106019582,
+      "actual_if": 0.746,
+      "actual_km": 18.485,
+      "actual_minutes": 40.2,
+      "avg_hr": 143,
+      "avg_power_w": 140,
+      "avg_speed_kmh": 27.6,
+      "date": "2026-12-15",
+      "duration_achievement_pct": 100.5,
+      "feeling": 5,
+      "note": "虛擬騎乘（CyclingVirtualActivity）。計畫 40 分／TSS 37.2／IF 0.75，實際 40.2 分／18.485 km，時間達成率 100.5%、TSS 達成率 98.8%。間歇：95% FTP 3 分鐘實際 204W 達標；20 秒 Hard x4 目標 387W（180% FTP），實際 337–345W 未達標；其間 Easy 4 分鐘約 139W（目標 140W）穩定。使用者備註：沒有問題，相較上一個週期類似課表今天比較輕鬆，或許休了兩天的關係，騎完都還可以；轉速感測可能有問題，換電池後轉速卡在 65 上下；補給：水 1/2。無身體警訊。",
+      "np_w": 160,
+      "planned_if": 0.75,
+      "planned_minutes": 40.0,
+      "rpe": 2,
+      "source": "TrainingPeaks API，TrainingDojo get_activity_detail，2026-12-15 拉取",
+      "sport": "Bike",
+      "title": "AC 20\"x4",
+      "tss": 36.76,
+      "tss_achievement_pct": 98.8,
+      "tss_planned": 37.2
     }
   ]
 }

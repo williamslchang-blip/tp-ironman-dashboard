@@ -39,6 +39,16 @@
       "np_w": 141,
       "reason": "虛擬騎乘（Zwift 模擬速度），不可當實測速度用",
       "title": "Zwift - Watopia"
+    },
+    {
+      "avg_power_w": 140,
+      "avg_speed_kmh": 27.6,
+      "date": "2026-12-15",
+      "distance_km": 18.48,
+      "duration_min": 40.2,
+      "np_w": 160,
+      "reason": "虛擬騎乘（Zwift 模擬速度），不可當實測速度用；且距離不足 50 km，不算長騎",
+      "title": "AC 20\"x4"
     }
   ],
   "metadata": {
