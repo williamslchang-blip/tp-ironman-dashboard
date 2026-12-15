@@ -1,0 +1,46 @@
+{
+  "body_signals": [
+    {
+      "date": "2026-12-15",
+      "source": "使用者 TrainingPeaks 備註，2026-12-15",
+      "text": "1000*2 兩趟比上次好、約控在100秒上下；2400*2 第一組118-119秒/400M、第二組120秒，下週可減2秒；整體不很累，跑步最大攝氧量新高54；補給：水"
+    }
+  ],
+  "fitness_snapshot": null,
+  "metadata": {
+    "file": "data/processed/measured_sessions_2026-12-15.json",
+    "note": "2026-12-15 新活動漸進式跑。間歇 steps 非時間型，intervals 為 null，改用 device_laps；跑步功率數值異常（均115W、最大3978W）未採用判讀。",
+    "pulled_at": "2026-12-15 11:20 Asia/Taipei",
+    "pulled_date": "2026-12-15",
+    "purpose": "當週總覽（week_overview）用的實測中介檔：TrainingPeaks 快取未涵蓋的 TSS／RPE／體感／心率。時間與距離以 data/raw/calendar_cache.json 為準，本檔只補快取沒有的強度與狀態數據。",
+    "sources": {
+      "body_signals": "使用者 TrainingPeaks 備註，2026-12-15",
+      "sessions": "TrainingPeaks API，TrainingDojo get_activity_detail，2026-12-15 拉取"
+    }
+  },
+  "sessions": [
+    {
+      "activity_id": 4104379701,
+      "actual_if": 0.602,
+      "actual_km": 11.611,
+      "actual_minutes": 77.2,
+      "avg_hr": 122,
+      "avg_speed_kmh": 9.0,
+      "date": "2026-12-15",
+      "distance_achievement_pct": 103.8,
+      "duration_achievement_pct": 85.7,
+      "feeling": 3,
+      "note": "計畫 90.1 分／11.182 km，實際 77.2 分／11.611 km（配速約 6:39/km），時間達成率 85.7%、距離 103.8%、TSS 達成率 125.5%（計畫 IF 0.50、實際 0.602，計畫強度偏低）。使用者備註：1000*2 約100秒、比上次好；2400*2 第一組118-119秒/400M、第二組120秒，下週可減2秒；整體不很累，跑步最大攝氧量新高54；補給：水。",
+      "planned_if": 0.5,
+      "planned_km": 11.182,
+      "planned_minutes": 90.1,
+      "rpe": 3,
+      "source": "TrainingPeaks API，TrainingDojo get_activity_detail，2026-12-15 拉取",
+      "sport": "Run",
+      "title": "漸進式",
+      "tss": 51.94,
+      "tss_achievement_pct": 125.5,
+      "tss_planned": 41.4
+    }
+  ]
+}
