@@ -1,3 +1,14 @@
+## 2026-12-17：修復 GitHub Pages 部署 artifact 競態失敗（Run #153／#156）＋ Muse 近期更新雙邊校對（Antigravity＋Codex）
+
+- **原因**：`daily_update.yml` 於 2026-12-15（Run #153）與 2026-12-16（Run #156）兩度出現 `update-dashboard` 成功但 `deploy-pages` 失敗，根因皆為同一個 job 內 `actions/upload-pages-artifact@v5` 剛結束 0.5 秒後 `actions/deploy-pages@v5` 立即查 Twirp `ListArtifacts`，遇 GitHub Artifacts 後端最終一致性延遲而回傳 `Found 0 artifact(s)`。
+- **修改檔案**：
+  - `.github/workflows/daily_update.yml`：宣告 `actions: read`；將 `Configure Pages` 與 `Upload Pages Artifact`（`retention-days: 7`）移入 `update-dashboard`（`actions/checkout@v7` 指定 `ref: main` 並移除未使用 `head_sha` output），條件納入 `github.run_attempt > 1` 防止失敗重跑時漏部署；`deploy-pages` 獨立只負責等待 artifact metadata 驗證（`count == 1`＋3 秒 Twirp 緩衝，保留 API 錯誤訊息並於多筆同名 artifact 立即報錯）與 `actions/deploy-pages@v5` 部署。
+  - `.github/workflows/deploy-pages.yml`：同步採官方兩階段 `build` → `deploy` 拆分、`actions: read`、`retention-days: 7` 與同款 artifact metadata 驗證步驟。
+- **Antigravity ＋ Codex 雙邊校對（Muse `b69c85b..9ff32b1` 更新）**：
+  - 修改邊界：✅ 未誤改 `.github/workflows/*`、無新增硬編碼 Windows 路徑、未覆寫原始檔。
+  - 測試與稽核：✅ `verify_cache_integrity()` 通過（259 active events，無重複）；Python `unittest` 23 tests OK；Node.js 3 支測試全數 PASS。
+  - 校準數字核對：✅ Codex 獨立重算確認 226 偏移 +42 分、113 偏移 +22 分與 `race_history.json` 一致；標記 1 項 P1 待後續追蹤（`load_race_history_calibration()` 尚未依 `target_monday` 截斷歷史週次，對歷史回測如 2026-10-26 會有 1 分鐘前視偏誤，不影響目前當週預估）。
+
 ## 2026-12-16：新活動甜甜課表+400m（游泳）更新
 
 - **新活動**：2026-12-16 甜甜課表+400m（游泳，activity 4106014945），3.600 km／73.2 分（計畫 85 分，時間達成率 86.1%），TSS 102.12／計畫 103.3（98.9%），IF 0.942／計畫 0.90，均心率 119，RPE 3、感覺 3。無計畫結構可比對間歇；device laps 顯示前段 Drill 技術段心率約 99–123、後段 Freestyle 主項心率約 129–143。整體均速含休息與技術段約 2:02/100m，不作 CSS 用。無使用者備註、無身體警訊。來源：TrainingPeaks API（TrainingDojo get_activity_detail，2026-12-16 拉取），實測檔 `data/processed/measured_sessions_2026-12-16.json`。

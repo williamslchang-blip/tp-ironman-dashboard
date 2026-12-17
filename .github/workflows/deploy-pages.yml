@@ -12,17 +12,15 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: read
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout Code
         uses: actions/checkout@v7
@@ -34,6 +32,38 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: docs
+          retention-days: 7
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Wait for Pages Artifact Metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 12); do
+            if raw=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?name=github-pages" --jq '.artifacts | map(select(.expired == false)) | length' 2>&1); then
+              count="${raw}"
+              if [ "${count}" -eq 1 ]; then
+                echo "Artifact github-pages is visible in GitHub API (attempt ${i}, count=1). Waiting 3s buffer for Twirp consistency..."
+                sleep 3
+                exit 0
+              elif [ "${count}" -gt 1 ]; then
+                echo "::error::Multiple (${count}) active artifacts named github-pages found in workflow run ${{ github.run_id }}."
+                exit 1
+              fi
+              echo "Artifact github-pages not yet visible (attempt ${i}/12, count=${count})..."
+            else
+              echo "::warning::GitHub Artifacts API check failed on attempt ${i}/12: ${raw}"
+            fi
+            sleep 3
+          done
+          echo "::warning::Artifact github-pages metadata still not confirmed via REST API after 36s; proceeding to deploy-pages."
 
       - name: Deploy to GitHub Pages
         id: deployment
