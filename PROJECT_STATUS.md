@@ -1,3 +1,10 @@
+## 2026-12-18：新活動甜甜課表+400m（游泳）更新（截圖數據）
+
+- **新活動**：2026-12-18 06:07 甜甜課表+400m（Pool Swim，Garmin），3.600 km／72.45 分（1:12:27，計畫 85 分，時間達成率 85.2%），平均配速 2:01/100m（含休息與技術段，不作 CSS 用），sTSS 104／計畫 103（101.0%），IF 0.95／計畫 0.90，均心率 114、最高 155、最低 72，671 kcal，RPE 3（Moderate）、感覺偏強（4/5）。Fitness 88／Fatigue 80／Form 11。無間歇分段資料、無使用者備註、無身體警訊。來源：使用者提供之 TrainingPeaks 截圖（TrainingDojo 7 天 MCP 預覽已結束，改用截圖），實測檔 `data/processed/measured_sessions_2026-12-18.json`。
+- **完賽預估（estimator_226.py，窗口 2026/11/16–12/13）**：今日活動尚未進入估算窗口，預估未變。澎湖 226：樂觀 11:39／中性 12:17／保守 13:13；通用 226：11:36／11:56／12:23；墾丁 70.3（乘數法）：05:36／05:46／06:00。4 週均量 游 8.61／單車 129.97／跑 13.97 km，執行率 69.6%，馬拉松準備度 37.3%、跑步衰退 22.0 分。
+- **單車指數驗證**：新活動為游泳，非戶外長騎，不追加 validated_long_rides.json。`python3 scripts/validate_bike_exponent.py` 建議 KEEP：維持 0.175，有效長騎 2 場，隱含指數中位數 NP 法 0.187，敏感度區間 [0.000, 0.377] 涵蓋現行值。未改 engine.js。
+- **儀表板**：重產 outputs/index.html 並同步 docs/index.html（新體能快照 Fitness 88／Fatigue 80 已入頁）；node 兩支測試與 python unittest tests.test_weekly_review（10 tests）全數通過。
+
 ## 2026-12-17：修復 GitHub Pages 部署 artifact 競態失敗（Run #153／#156）＋ Muse 近期更新雙邊校對（Antigravity＋Codex）
 
 - **原因**：`daily_update.yml` 於 2026-12-15（Run #153）與 2026-12-16（Run #156）兩度出現 `update-dashboard` 成功但 `deploy-pages` 失敗，根因皆為同一個 job 內 `actions/upload-pages-artifact@v5` 剛結束 0.5 秒後 `actions/deploy-pages@v5` 立即查 Twirp `ListArtifacts`，遇 GitHub Artifacts 後端最終一致性延遲而回傳 `Found 0 artifact(s)`。
