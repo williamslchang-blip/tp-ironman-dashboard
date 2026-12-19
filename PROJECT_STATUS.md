@@ -1,3 +1,10 @@
+## 2026-12-19：新活動三項更新（跑步長距離＋單車＋游泳，TP 網頁讀取）
+
+- **新活動**：2026-12-19 三筆（Garmin，來源 TrainingPeaks 網頁唯讀讀取，實測檔 `data/processed/measured_sessions_2026-12-19.json`）：(1) 跑步「28k (輕鬆)」05:33，22.0 km／148.45 分（2:28:27，計畫 180 分／28 km），配速 6:45/km，TSS 140／計畫 136（Analyze TSS 329/IF 1.08 為高度計故障異常，不採用），心率 avg144/max178，步頻 164，RPE 6、感覺 Weak；備註高度計壞了、總算有一次長距離、跑完膝蓋會酸、補給水+2條膠。(2) 單車 08:03，6.82 km／30.63 分，hrTSS 19、IF 0.58、心率 avg110、無功率，RPE 2。(3) 游泳「節奏訓練」09:34，3200m／65.27 分，配速 2:03/100m，sTSS 90／計畫 79、IF 0.94、心率 avg141/max186，主課表 800x2 為 1:52/1:53，RPE 3。Fitness 92／Fatigue 104／Form 8。當日總 TSS 249。
+- **完賽預估（estimator_226.py）**：澎湖 226 樂觀 11:39／中性 12:17／保守 13:13（未變）；通用 226 11:36／11:56／12:23；墾丁 70.3 05:36／05:46／06:00。
+- **單車指數驗證**：單車非戶外長騎（6.82 km、無功率），不追加 validated_long_rides.json。`validate_bike_exponent.py` 建議 KEEP：維持 0.175，有效長騎 2 場，隱含指數中位數 NP 法 0.187，敏感度區間 [0.000, 0.377] 涵蓋現行值。未改 engine.js。
+- **儀表板**：重產 outputs/index.html 並同步 docs/index.html；node 兩支測試與 python unittest tests.test_weekly_review（10 tests）全數通過。
+
 ## 2026-12-18：新活動甜甜課表+400m（游泳）更新（截圖數據）
 
 - **新活動**：2026-12-18 06:07 甜甜課表+400m（Pool Swim，Garmin），3.600 km／72.45 分（1:12:27，計畫 85 分，時間達成率 85.2%），平均配速 2:01/100m（含休息與技術段，不作 CSS 用），sTSS 104／計畫 103（101.0%），IF 0.95／計畫 0.90，均心率 114、最高 155、最低 72，671 kcal，RPE 3（Moderate）、感覺偏強（4/5）。Fitness 88／Fatigue 80／Form 11。無間歇分段資料、無使用者備註、無身體警訊。來源：使用者提供之 TrainingPeaks 截圖（TrainingDojo 7 天 MCP 預覽已結束，改用截圖），實測檔 `data/processed/measured_sessions_2026-12-18.json`。

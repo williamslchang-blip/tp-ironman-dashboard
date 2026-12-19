@@ -1,0 +1,93 @@
+{
+ "body_signals": [
+  {
+   "date": "2026-12-19",
+   "text": "長跑 22km 後膝蓋會酸（使用者備註）"
+  }
+ ],
+ "fitness_snapshot": {
+  "applies_to_week": 51,
+  "date": "2026-12-19",
+  "fatigue_atl": 104,
+  "fitness_ctl": 92,
+  "form_tsb": 8,
+  "source": "TrainingPeaks 網頁唯讀讀取（使用者開頁，點點讀取活動詳情），2026-12-19"
+ },
+ "metadata": {
+  "file": "data/processed/measured_sessions_2026-12-19.json",
+  "note": "2026-12-19 三筆活動：跑步 28k(輕鬆) 22.0km、單車 6.82km、游泳節奏訓練 3200m。TrainingDojo 預覽結束，改用 TrainingPeaks 網頁唯讀讀取。跑步高度計故障（高度/爬升數據明顯異常，Analyze 顯示 TSS 329/IF 1.08 為異常值，不採用；TSS 取標頭 140）。",
+  "pulled_at": "2026-12-19 15:53 Asia/Taipei",
+  "pulled_date": "2026-12-19",
+  "purpose": "當週總覽（week_overview）用的實測中介檔：TrainingPeaks 快取未涵蓋的 TSS／RPE／體感／心率。時間與距離以 data/raw/calendar_cache.json 為準，本檔只補快取沒有的強度與狀態數據。",
+  "sources": {
+   "body_signals": "使用者 TrainingPeaks 備註，2026-12-19",
+   "sessions": "TrainingPeaks 網頁唯讀讀取（使用者開頁，點點讀取活動詳情），2026-12-19"
+  }
+ },
+ "sessions": [
+  {
+   "activity_id": null,
+   "actual_km": 22.0,
+   "actual_minutes": 148.45,
+   "avg_hr": 144,
+   "avg_speed_kmh": 8.89,
+   "calories_kcal": 1471,
+   "date": "2026-12-19",
+   "duration_achievement_pct": 82.5,
+   "feeling": 2,
+   "max_hr": 178,
+   "min_hr": 86,
+   "note": "計畫 180 分／28km／TSS 136，實際 148.45 分（2:28:27）／22.0km、配速 6:45/km、TSS 140（標頭值；Analyze TSS 329/IF 1.08 為高度計故障異常，不採用）。心率 avg144/max178、步頻164。RPE 6（Harder）、感覺 Weak。備註：高度計壞了、總算有一次長距離、跑完膝蓋會酸、10km一條膠、17km綠色黃金甲、補給水+2條膠。後段 19km 最快 5:42。來源 Garmin。",
+   "planned_minutes": 180.0,
+   "rpe": 6,
+   "source": "TrainingPeaks 網頁唯讀讀取（使用者開頁，點點讀取活動詳情），2026-12-19",
+   "sport": "Run",
+   "title": "28k (輕鬆)",
+   "tss": 140,
+   "tss_achievement_pct": 102.9,
+   "tss_planned": 136
+  },
+  {
+   "activity_id": null,
+   "actual_if": 0.58,
+   "actual_km": 6.82,
+   "actual_minutes": 30.63,
+   "avg_hr": 110,
+   "avg_speed_kmh": 13.4,
+   "calories_kcal": 183,
+   "date": "2026-12-19",
+   "feeling": 3,
+   "max_hr": 133,
+   "min_hr": 85,
+   "note": "無計畫值。實際 30.63 分（0:30:38）／6.82km、hrTSS 19、IF 0.58、心率 avg110/max133、無功率資料。RPE 2（Light）、感覺 Normal。來源 Garmin。",
+   "rpe": 2,
+   "source": "TrainingPeaks 網頁唯讀讀取（使用者開頁，點點讀取活動詳情），2026-12-19",
+   "sport": "Bike",
+   "title": "Cycling",
+   "tss": 19
+  },
+  {
+   "activity_id": null,
+   "actual_if": 0.94,
+   "actual_km": 3.2,
+   "actual_minutes": 65.27,
+   "avg_hr": 141,
+   "calories_kcal": 697,
+   "date": "2026-12-19",
+   "duration_achievement_pct": 100.4,
+   "feeling": 3,
+   "max_hr": 186,
+   "min_hr": 80,
+   "note": "計畫 65 分／3200m／sTSS 79／IF 0.90，實際 65.27 分（1:05:16）／3200m、配速 2:03/100m、sTSS 90、IF 0.94。心率 avg141/max186。主課表 400x2（2:03、1:52）、800x2（1:52、1:53）。RPE 3（Moderate）。備註：游完TSS比預估高、游前火腿蛋吐司奶茶。來源 Garmin。",
+   "planned_if": 0.9,
+   "planned_minutes": 65.0,
+   "rpe": 3,
+   "source": "TrainingPeaks 網頁唯讀讀取（使用者開頁，點點讀取活動詳情），2026-12-19",
+   "sport": "Swim",
+   "title": "節奏訓練",
+   "tss": 90,
+   "tss_achievement_pct": 113.9,
+   "tss_planned": 79
+  }
+ ]
+}
