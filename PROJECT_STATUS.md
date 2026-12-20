@@ -1,3 +1,9 @@
+## 2026-12-20：修復網頁看不到肌力計畫（補回肌力分頁）
+
+- **根因**：`scripts/generate_web_dashboard.py` 分頁只有 estimate／targets／overview／articles／review，肌力資料 `str_html` 已嵌入頁面但無分頁按鈕與渲染區塊（樣版整理時拿掉），使用者在網頁看不到 W51 肌力計畫。
+- **修復**：新增「🏋️ 肌力計畫」分頁（`data-tab="strength"`，位於鐵人新知與執行率回顧之間），渲染當週 `str_html` 並提供 `weekly/<docx_strength>` DOCX 下載連結；hash `#strength` 改為開啟肌力分頁（`#plan`／`#workout` 維持當週總覽）。`tests/dashboard_navigation.test.cjs` 同步更新預期分頁清單與路由。
+- **驗證**：重產儀表板並同步 docs，頁面含肌力分頁按鈕、`subview-strength` 與 W51 課表內容；node 兩支測試與 python unittest（23 tests）全數通過。
+
 ## 2026-12-20：W51 肌力計畫實測註記＋每日更新自動補肌力缺檔
 
 - **背景**：W51 肌力計畫已由遠端 35a3032 補齊（主課 A＋週三短課＋週日恢復）並修復週一排程 $Args 根因；本次在其上疊加本週實測調整註記（12/19 三項 TSS 249、膝蓋會酸；12/20 虛擬單車 TSS 64、Form -12；錯過時段不補做兩次、膝酸減量）與跑步／肌力日 3 分鐘足部練習至 W51 肌力 MD（outputs＋docs）。

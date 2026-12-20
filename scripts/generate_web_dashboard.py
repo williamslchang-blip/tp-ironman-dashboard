@@ -1528,7 +1528,9 @@ def generate_52_week_dashboard():
                 openSubtab('articles', false);
             }} else if (hash === 'targets' || hash === 'target-races' || hash === 'races') {{
                 openSubtab('targets', false);
-            }} else if (hash === 'plan' || hash === 'workout' || hash === 'strength') {{
+            }} else if (hash === 'strength') {{
+                openSubtab('strength', false);
+            }} else if (hash === 'plan' || hash === 'workout') {{
                 openSubtab('overview', false);
             }} else if (hash === 'review' || hash === 'execution') {{
                 openSubtab('review', false);
@@ -1602,6 +1604,7 @@ def generate_52_week_dashboard():
                     <button class="subtab-btn ${{currentSubtab === 'targets' ? 'active' : ''}}" data-tab="targets" onclick="openSubtab('targets')">🏁 目標賽事</button>
                     <button class="subtab-btn ${{currentSubtab === 'overview' ? 'active' : ''}}" data-tab="overview" onclick="openSubtab('overview')">📊 當週總覽</button>
                     <button class="subtab-btn ${{currentSubtab === 'articles' ? 'active' : ''}}" data-tab="articles" onclick="openSubtab('articles')">📰 鐵人新知</button>
+                    <button class="subtab-btn ${{currentSubtab === 'strength' ? 'active' : ''}}" data-tab="strength" onclick="openSubtab('strength')">🏋️ 肌力計畫</button>
                     <button class="subtab-btn ${{currentSubtab === 'review' ? 'active' : ''}}" data-tab="review" onclick="openSubtab('review')">📈 執行率回顧</button>
                     <a href="predictor/index.html" class="subtab-btn" style="text-decoration:none; background:linear-gradient(135deg, rgba(2,132,199,0.28), rgba(37,99,235,0.32)); color:#0284C7; border:1px solid rgba(56,189,248,0.5); font-weight:800; display:inline-flex; align-items:center; gap:5px;">
                         🚀 AI 賽道完賽預估與攻略網站 ↗
@@ -1881,7 +1884,18 @@ def generate_52_week_dashboard():
 
 
 
-                <!-- SUBTAB 5: REVIEW (全年時數與逐週教練解析) -->
+                <!-- SUBTAB 5: STRENGTH (肌力計畫) -->
+                <div id="subview-strength" class="subtab-view ${{currentSubtab === 'strength' ? 'active' : ''}}">
+                    <div class="section-box" style="line-height: 1.8;">
+                        <div class="section-title" style="margin-bottom: 20px;">🏋️ 第 ${{data.week_num}} 週肌力訓練計畫</div>
+                        <div style="margin-bottom: 16px;">
+                            <a href="weekly/${{encodeURI(data.docx_strength)}}" download style="background: linear-gradient(135deg, #0284C7, #2563EB); color: #FFFFFF; padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 0.88rem; text-decoration: none; display: inline-block;">⬇️ 下載肌力計畫 DOCX</a>
+                        </div>
+                        <div>${{data.str_html}}</div>
+                    </div>
+                </div>
+
+                <!-- SUBTAB 6: REVIEW (全年時數與逐週教練解析) -->
                 <div id="subview-review" class="subtab-view ${{currentSubtab === 'review' ? 'active' : ''}}">
                     <div id="weeklyReviewChart"></div>
                     ${{data.coach_insights_box_html.replace('id="coachInsightsBox"', 'id="reviewCoachInsightsBox"')}}
