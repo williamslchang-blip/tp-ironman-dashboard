@@ -1,3 +1,10 @@
+## 2026-12-20：肌力計畫改版（每週不一樣的徒手主課／短課輪替）
+
+- **使用者要求**：每週主課表與短課表都安排些不一樣的徒手肌力活動。
+- **輪替設計**：新增 `scripts/strength_rotation.py`，主課 A/B/C/D 四套（各 7 項：下肢推、髖鉸鏈／臀、單腳穩定、核心、上肢推拉、足踝剛性，全部徒手）＋短課 1–4 組（各 5 項），以週一日期決定組合、短課與主課錯開一組，相鄰週不重複、四週一循環；含教學影片連結、3 分鐘足部練習與膝蓋警訊減量註記。`scripts/tp_weekly_strength.py` MD/DOCX 皆改依輪替組裝（舊週次維持舊 A/B 格式，不改凍結報告）。
+- **套用起始週**：2026-W52（主課 A／短課 2）已重新產生 MD/DOCX 並同步 docs；W53 起依序 B/3、C/4、D/1 輪替。AGENTS.md／CLAUDE.md 已註記規則，新增 `tests/test_strength_rotation.py`（4 tests）。
+- **驗證**：重產儀表板並同步 docs，肌力分頁與 W52 輪替內容正常、W51 保留；node 兩支測試與 python unittest 全數通過。
+
 ## 2026-12-20：修復網頁看不到肌力計畫（補回肌力分頁）
 
 - **根因**：`scripts/generate_web_dashboard.py` 分頁只有 estimate／targets／overview／articles／review，肌力資料 `str_html` 已嵌入頁面但無分頁按鈕與渲染區塊（樣版整理時拿掉），使用者在網頁看不到 W51 肌力計畫。

@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "scripts") not in sys.path:
     sys.path.append(str(ROOT / "scripts"))
 from estimator_226 import calculate_dynamic_226_estimate
+from strength_rotation import FOOT_PRACTICE, KNEE_NOTE, main_rows, rotation_for_week, short_rows
 
 CONFIG = ROOT / "config" / "trainingpeaks_calendar_url.txt"
 OUT_DIR = ROOT / "outputs" / "weekly"
@@ -126,7 +127,8 @@ def allocate_from_cache(this_week_dict, monday):
         ]
         if candidates:
             main = min(candidates, key=lambda day: len(labels[day]))
-    variant = "A" if monday.isocalendar().week % 2 else "B"
+    rotation = rotation_for_week(monday)
+    variant = rotation[0] if rotation else ("A" if monday.isocalendar().week % 2 else "B")
     plan[main] = f"主課 {variant}，30–40 分鐘；保留 2–3 下餘裕，不做到力竭。"
     short_count = 0
     for day in sorted(labels.keys()):
@@ -524,13 +526,19 @@ def build(monday):
             ("鳥狗式 (Bird dog)", "2 組 × 6 下／邊")
         ]
 
-    doc.add_paragraph(f"四、 肌力訓練動作內容 ({phase_title})", style="Heading 1")
-    exercise_table(doc, f"主課 {variant} (週一與週四執行 - {phase_title.split(' ')[0]})", main_a if variant == "A" else main_b)
-    exercise_table(doc, "短課模板 (週三執行)", short)
-    
+    rotation = rotation_for_week(monday)
+    if rotation:
+        main_variant, short_variant = rotation
+        doc.add_paragraph(f"四、 肌力訓練動作內容 (徒手輪替：主課 {main_variant}／短課 {short_variant}，四週一循環)", style="Heading 1")
+        exercise_table(doc, f"主課 {main_variant} (週一與週四執行，徒手)", [(n, d) for n, d, _ in main_rows(main_variant)])
+        exercise_table(doc, f"短課 {short_variant} (週三執行，徒手)", [(n, d) for n, d, _ in short_rows(short_variant)])
+    else:
+        doc.add_paragraph(f"四、 肌力訓練動作內容 ({phase_title})", style="Heading 1")
+        exercise_table(doc, f"主課 {variant} (週一與週四執行 - {phase_title.split(' ')[0]})", main_a if variant == "A" else main_b)
+        exercise_table(doc, "短課模板 (週三執行)", short)
     note = doc.add_paragraph()
     note.paragraph_format.space_before = Pt(8)
-    font(note.add_run("⚠️ 肌力調整規則：若出現關節疼痛、嚴重疲勞或睡眠不足，應果斷將主課減至 2 組或改做輕度活動度拉伸。若有尖銳疼痛請立即停止訓練。"), 10, True, "9C3D10")
+    font(note.add_run("⚠️ 肌力調整規則：若出現關節疼痛、嚴重疲勞或睡眠不足，應果斷將主課減至 2 組或改做輕度活動度拉伸。若有尖銳疼痛請立即停止訓練。膝蓋會酸時下肢推類動作減量或改等長保持，錯過時段不要補做兩次。跑步／肌力日另做 3 分鐘足部練習（赤腳單腳站約 15 度斜面傳水瓶）。"), 10, True, "9C3D10")
     
     # ------------------ SECTION 5 ------------------
     doc.add_paragraph("五、 220 Triathlon 最新鐵人訓練新知與建議", style="Heading 1")
@@ -661,48 +669,69 @@ def build(monday):
     week_num = monday.isocalendar().week
     
     # Save Streamlined Strength Workout Markdown with Tutorial Links
-    main_rows_md = ""
-    if variant == "A":
-        main_rows_md = """| **分腿蹲 (Split Squat)** | 3 組 × 6–8 下／邊 (強化單腿力量與平衡) | [▶️ 觀看教學 ↗](https://www.youtube.com/results?search_query=分腿蹲+Split+Squat+教學) |
-| **羅馬尼亞硬舉 (RDL)** | 3 組 × 6–8 下 (強化臀大肌與大腿後側膕繩肌) | [▶️ 觀看教學 ↗](https://www.youtube.com/results?search_query=羅馬尼亞硬舉+RDL+教學) |
-| **單腳硬舉 (Single Leg RDL)** | 2 組 × 6–8 下／邊 (訓練腳踝與髖關節穩定) | [▶️ 觀看教學 ↗](https://www.youtube.com/results?search_query=單腳硬舉+Single+Leg+RDL+教學) |
-| **側棒式 (Side Plank)** | 2 組 × 30–45 秒／邊 (強化核心側向抗側彎能力) | [▶️ 觀看教學 ↗](https://www.youtube.com/results?search_query=側棒式+Side+Plank+教學) |
-| **死蟲式 (Dead Bug)** | 2 組 × 8–10 下／邊 (核心抗伸展能力) | [▶️ 觀看教學 ↗](https://www.youtube.com/results?search_query=死蟲式+Dead+Bug+教學) |
-| **雙腳提踵 (Calf Raises)** | 3 組 × 12–15 下 (加強小腿與跟腱強度) | [▶️ 觀看教學 ↗](https://www.youtube.com/results?search_query=提踵+Calf+Raises+教學) |"""
-    else:
-        main_rows_md = """| **臀推或橋式 (Hip Thrust)** | 3 組 × 8–10 下 (活化並強化臀大肌) | [▶️ 觀看教學 ↗](https://www.youtube.com/results?search_query=臀推+Hip+Thrust+教學) |
-| **登階 (Step-up)** | 3 組 × 6–8 下／边 (模仿跑步推蹬與單腳穩定) | [▶️ 觀看教學 ↗](https://www.youtube.com/results?search_query=登階+Step-up+教學) |
-| **帕羅夫壓 (Pallof Press)** | 2 組 × 10–12 下／邊 (核心抗旋轉能力) | [▶️ 觀看教學 ↗](https://www.youtube.com/results?search_query=帕羅夫壓+Pallof+Press+教學) |
-| **怪獸走 (Monster Walk)** | 2 組 × 10–15 步／邊 (激活臀中肌，防止膝外翻) | [▶️ 觀看教學 ↗](https://www.youtube.com/results?search_query=怪獸走+Monster+Walk+教學) |
-| **離心提踵 (Eccentric Calf)** | 3 組 × 8–12 下 (預防跟腱炎，加強推蹬剛性) | [▶️ 觀看教學 ↗](https://www.youtube.com/results?search_query=離心提踵+Eccentric+Calf+教學) |
-| **髖屈肌伸展 (Hip Flexor Stretch)** | 2 組 × 30 秒／邊 (舒緩久坐與騎車的緊繃) | [▶️ 觀看教學 ↗](https://www.youtube.com/results?search_query=髖屈肌伸展+Hip+Flexor+Stretch+教學) |"""
+    def _md_rows(rows):
+        return "\n".join(
+            f"| **{name}** | {dose} | [▶️ 觀看教學 ↗](https://www.youtube.com/results?search_query={(query if query.endswith('教學') else query + ' 教學').replace(' ', '+')}) |"
+            for name, dose, query in rows
+        )
 
-    md_content = f"""# 🏋️ 2026-W{week_num:02d} 第 {week_num} 週肌力訓練課表詳細內容
+    rotation = rotation_for_week(monday)
+    if rotation:
+        main_variant, short_variant = rotation
+        main_title = f"主課 {main_variant}（徒手輪替，四週一循環）"
+        short_title = f"短課 {short_variant}（徒手輪替）"
+        main_md = _md_rows(main_rows(main_variant))
+        short_md = _md_rows(short_rows(short_variant))
+        rotation_note = f"- **本週輪替：** 主課 {main_variant}／短課 {short_variant}（徒手為主，椅子／桌子／毛巾即可）；下週自動換下一組，相鄰週不重複。\n"
+    else:
+        # 輪替起始週（2026-W52）之前維持舊 A/B 格式，不改凍結舊週次
+        legacy_main = {
+            "A": [("分腿蹲 (Split Squat)", "3 組 × 6–8 下／邊 (強化單腿力量與平衡)", "分腿蹲 Split Squat"),
+                  ("羅馬尼亞硬舉 (RDL)", "3 組 × 6–8 下 (強化臀大肌與大腿後側膕繩肌)", "羅馬尼亞硬舉 RDL"),
+                  ("單腳硬舉 (Single Leg RDL)", "2 組 × 6–8 下／邊 (訓練腳踝與髖關節穩定)", "單腳硬舉 Single Leg RDL"),
+                  ("側棒式 (Side Plank)", "2 組 × 30–45 秒／邊 (強化核心側向抗側彎能力)", "側棒式 Side Plank"),
+                  ("死蟲式 (Dead Bug)", "2 組 × 8–10 下／邊 (核心抗伸展能力)", "死蟲式 Dead Bug"),
+                  ("雙腳提踵 (Calf Raises)", "3 組 × 12–15 下 (加強小腿與跟腱強度)", "提踵 Calf Raises")],
+            "B": [("臀推或橋式 (Hip Thrust)", "3 組 × 8–10 下 (活化並強化臀大肌)", "臀推 Hip Thrust"),
+                  ("登階 (Step-up)", "3 組 × 6–8 下／邊 (模仿跑步推蹬與單腳穩定)", "登階 Step-up"),
+                  ("帕羅夫壓 (Pallof Press)", "2 組 × 10–12 下／邊 (核心抗旋轉能力)", "帕羅夫壓 Pallof Press"),
+                  ("怪獸走 (Monster Walk)", "2 組 × 10–15 步／邊 (激活臀中肌，防止膝外翻)", "怪獸走 Monster Walk"),
+                  ("離心提踵 (Eccentric Calf)", "3 組 × 8–12 下 (預防跟腱炎，加強推蹬剛性)", "離心提踵 Eccentric Calf"),
+                  ("髖屈肌伸展 (Hip Flexor Stretch)", "2 組 × 30 秒／邊 (舒緩久坐與騎車的緊繃)", "髖屈肌伸展 Hip Flexor Stretch")],
+        }
+        legacy_short = [("死蟲式 (Dead Bug)", "2 組 × 8–10 下／邊 (核心抗伸展能力)", "死蟲式 Dead Bug"),
+                        ("側棒式 (Side Plank)", "2 組 × 30 秒／邊 (強化核心抗側彎)", "側棒式 Side Plank"),
+                        ("鳥狗式 (Bird Dog)", "2 組 × 8 下／邊 (對側核心控制力)", "鳥狗式 Bird Dog"),
+                        ("彈力帶側走 (Band Walk)", "2 組 × 10–15 步／邊 (臀中肌激活)", "彈力帶側走 Band Walk"),
+                        ("單腳提踵 (Single Calf Raise)", "2 組 × 12–15 下／邊 (足踝推蹬剛性)", "單腳提踵 Single Calf Raise")]
+        main_title = f"主課 {variant}"
+        short_title = "短課模板"
+        main_md = _md_rows(legacy_main[variant])
+        short_md = _md_rows(legacy_short)
+        rotation_note = ""
+
+    md_content = f"""# 🏋️ {monday:%Y}-W{week_num:02d} 第 {week_num} 週肌力訓練課表詳細內容
 
 ### 📌 本週肌力訓練安排
-- **週一 & 週四（主課 {variant}）：** 專注下肢多關節推拉與髖關節主導動作（30–40 分鐘），保留 2–3 下餘裕。
-- **週三（短課模板）：** 游泳後或晚間進行核心抗旋轉、抗側彎與足踝推蹬剛性訓練（15–20 分鐘）。
+- **週一 & 週四（{main_title}）：** 下肢推拉、單腳穩定、核心與上肢推拉（30–40 分鐘），保留 2–3 下餘裕。
+- **週三（{short_title}）：** 游泳後或晚間進行核心與足踝剛性訓練（15–20 分鐘）。
 - **週日（恢復與拉伸）：** 全身滾筒放鬆與胸椎/髖關節活動度拉伸。
-
+{rotation_note}
 ---
 
-### 🏋️ 主課 {variant}（週一與週四執行，約 30–40 分鐘）
+### 🏋️ {main_title}（週一與週四執行，約 30–40 分鐘）
 
 | 動作名稱 | 訓練目標與建議量 | 🎥 動作教學影片 |
 | :--- | :--- | :---: |
-{main_rows_md}
+{main_md}
 
 ---
 
-### ⚡ 短課模板（週三執行，約 15–20 分鐘）
+### ⚡ {short_title}（週三執行，約 15–20 分鐘）
 
 | 動作名稱 | 訓練目標與建議量 | 🎥 動作教學影片 |
 | :--- | :--- | :---: |
-| **死蟲式 (Dead Bug)** | 2 組 × 8–10 下／邊 (核心抗伸展能力) | [▶️ 觀看教學 ↗](https://www.youtube.com/results?search_query=死蟲式+Dead+Bug+教學) |
-| **側棒式 (Side Plank)** | 2 組 × 30 秒／邊 (強化核心抗側彎) | [▶️ 觀看教學 ↗](https://www.youtube.com/results?search_query=側棒式+Side+Plank+教學) |
-| **鳥狗式 (Bird Dog)** | 2 組 × 8 下／邊 (對側核心控制力) | [▶️ 觀看教學 ↗](https://www.youtube.com/results?search_query=鳥狗式+Bird+Dog+教學) |
-| **彈力帶側走 (Band Walk)** | 2 組 × 10–15 步／邊 (臀中肌激活) | [▶️ 觀看教學 ↗](https://www.youtube.com/results?search_query=彈力帶側走+Band+Walk+教學) |
-| **單腳提踵 (Single Calf Raise)** | 2 組 × 12–15 下／邊 (足踝推蹬剛性) | [▶️ 觀看教學 ↗](https://www.youtube.com/results?search_query=單腳提踵+Single+Calf+Raise+教學) |
+{short_md}
 
 ---
 
@@ -710,6 +739,8 @@ def build(monday):
 > 1. 若出現關節疼痛、嚴重疲勞或睡眠不足，應果斷將主課減至 2 組或改做輕度活動度拉伸。
 > 2. 若出現尖銳疼痛，請立即停止該項訓練。
 > 3. 離心動作（如提踵）請維持 3 秒緩慢下降，勿快速摔落下彈。
+> 4. {KNEE_NOTE}
+> 5. {FOOT_PRACTICE}
 
 """
     md_file1 = OUT_DIR / f"{monday:%Y}-W{week_num:02d}_第{week_num:02d}週肌力訓練計畫.md"

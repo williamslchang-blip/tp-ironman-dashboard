@@ -843,7 +843,7 @@ def generate_52_week_dashboard():
             day_name = WEEKDAYS[curr_d.weekday()]
             strength_str = "不排肌力；專注完成主課。"
             if curr_d.weekday() == 0:
-                strength_str = "主課 A/B (30–40 分鐘)；保留 2–3 下餘裕。"
+                strength_str = "主課 A–D 徒手輪替 (30–40 分鐘)；保留 2–3 下餘裕。"
             elif "Swim" in summary_str:
                 strength_str = "短課 (15–20 分鐘)；游泳後或晚間執行。"
             elif "Rest" in summary_str or "Day Off" in summary_str:
