@@ -66,6 +66,24 @@ def verify_cache_integrity() -> bool:
     print(f"  - Swim: {swim_dist:.2f} km | Bike: {bike_dist:.2f} km | Run: {run_dist:.2f} km")
     return True
 
+def ensure_weekly_articles() -> bool:
+    """當週鐵人新知檔缺失時自動抓取（2026-12-20 修：W51 因週一本機排程未產出而空白，
+    每日更新原本不含抓文章步驟，導致整週空白無人發現）。抓取失敗只警告、不中斷儀表板更新。"""
+    today = date.today()
+    monday = today - timedelta(days=today.weekday())
+    iso_year, iso_week, _ = monday.isocalendar()
+    target = ROOT / "outputs" / "weekly" / f"{iso_year}-W{iso_week:02d}_當週鐵人新知與文章整理_中文版.md"
+    if target.exists():
+        print(f"[WeeklyArticles] {target.name} already exists, skip fetch.")
+        return True
+    print(f"[WeeklyArticles] {target.name} missing, fetching weekly articles...")
+    ok = run_step([sys.executable, "scripts/fetch_weekly_articles.py", "--week", today.isoformat()],
+                  "2.5 Fetching Weekly Articles (missing current week)")
+    if not ok or not target.exists():
+        print("[WARNING] Weekly articles fetch failed; dashboard will show placeholder for this week.",
+              file=sys.stderr)
+    return True
+
 def main():
     print(f"Starting Daily 8:00 PM Automation Update: {datetime.now().isoformat()}")
 
@@ -73,6 +91,7 @@ def main():
         ("1. Syncing TrainingPeaks Calendar", lambda: run_step([sys.executable, "scripts/sync_calendar.py"], "1. Syncing TrainingPeaks Calendar")),
         ("1.5 Verifying Data Integrity", verify_cache_integrity),
         ("2. Updating Current Week Execution Rate Report", lambda: run_step([sys.executable, "scripts/generate_execution_report.py", "--current-week", "--no-sync"], "2. Updating Current Week Execution Rate Report")),
+        ("2.5 Ensuring Weekly Articles", ensure_weekly_articles),
         ("3. Regenerating Web Dashboard & Articles", lambda: run_step([sys.executable, "scripts/generate_web_dashboard.py"], "3. Regenerating Web Dashboard & Articles")),
         ("4. Packaging to docs/ Deployment Directory", lambda: run_step([sys.executable, "scripts/package_for_web.py"], "4. Packaging to docs/ Deployment Directory")),
     ]

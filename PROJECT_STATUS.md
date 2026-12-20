@@ -1,3 +1,10 @@
+## 2026-12-20：修復 W51 鐵人新知空白＋每日更新自動補抓
+
+- **根因**：鐵人新知只由本機 Windows 週一排程 `run_weekly_strength.ps1`（`fetch_weekly_articles.py`）產生，`daily_update.py` 與 GitHub Actions 每日更新都不含抓文章步驟；W51（12/14–12/20）本機排程未產出 `outputs/weekly/2026-W51_當週鐵人新知與文章整理_中文版.md`，儀表板整週顯示「該週尚未產生鐵人新知報告」且無告警。W51 肌力計畫同樣缺檔（同一排程），本次未補。
+- **補齊**：執行 `fetch_weekly_articles.py --days 7 --week 2026-12-20` 抓五大來源過去 7 天共 33 篇（Slowtwitch 9、Triathlete 6、220 Triathlon 17、TrainingPeaks 1、Joe Friel 0），分類游泳 4／騎車 15／跑步 4／補給與恢復 10；另人工補「賽事與台灣」3 則（2027 墾丁 70.3 報名、IRONMAN 70.3 Oklahoma、LAVA 大鵬灣封關戰），合計 36 則。人工撰寫綜合結論 3 條寫入 `data/processed/weekly_synthesis/2026-W51.json` 並同步中文版 MD section 五。
+- **機制修復**：`scripts/daily_update.py` 新增 `ensure_weekly_articles()`（步驟 2.5）：當週新知中文版 MD 缺失時自動執行抓取，失敗只警告不中斷儀表板更新；之後週一本機排程再漏跑，每日 19:50 更新會自行補上。AGENTS.md／CLAUDE.md 同步註記。
+- **驗證**：重產儀表板並同步 docs，W51 區塊已含新知內容、不再空白；node 兩支測試與 python unittest（weekly_review＋daily_update_safety）全數通過。
+
 ## 2026-12-20：新活動虛擬單車「4小時」更新（TP 網頁讀取）
 
 - **新活動**：2026-12-20 虛擬單車「4小時」13:05（來源 TrainingPeaks 網頁唯讀讀取、逐一點進詳細頁，實測檔 `data/processed/measured_sessions_2026-12-20.json`）：實際 120.22 分（2:00:13）／45.6 km，TSS 64／計畫 127（計畫 240 分），IF 0.57／計畫 0.56，NP 122W、均瓦 120W，心率 avg138/max152，踏頻 avg56，爬升 459m，RPE 3、感覺 Normal；備註 4 小時踩不完很無聊、屁股痠、踏頻與螢幕不一致疑感測器問題、補給 2 瓶水。計畫轉換跑 30 分鐘（TSS 22）未完成，未寫成已完成。Fitness 92／Fatigue 102／Form -12。
