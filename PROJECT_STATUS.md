@@ -1,3 +1,9 @@
+## 2026-12-20：W51 肌力計畫實測註記＋每日更新自動補肌力缺檔
+
+- **背景**：W51 肌力計畫已由遠端 35a3032 補齊（主課 A＋週三短課＋週日恢復）並修復週一排程 $Args 根因；本次在其上疊加本週實測調整註記（12/19 三項 TSS 249、膝蓋會酸；12/20 虛擬單車 TSS 64、Form -12；錯過時段不補做兩次、膝酸減量）與跑步／肌力日 3 分鐘足部練習至 W51 肌力 MD（outputs＋docs）。
+- **機制修復**：`scripts/daily_update.py` 新增 `ensure_weekly_strength()`（步驟 2.6），比照 `ensure_weekly_articles()`：當週肌力計畫 MD 缺失時每日更新自動產生，失敗只警告不中斷。AGENTS.md／CLAUDE.md 同步註記。
+- **驗證**：重產儀表板並同步 docs；node 兩支測試與 python unittest（weekly_review＋daily_update_safety）全數通過。
+
 ## 2026-12-20：校正 TP ATP Period（W51/W52 改為 Base 3 Week 1/2）、修復本機週一排程 `$Args` 錯誤、補齊 W51 肌力計畫＋ Antigravity＆Codex 雙邊校對
 
 - **本機週一排程失敗根因與修復**：

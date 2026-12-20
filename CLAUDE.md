@@ -62,7 +62,7 @@
     - **單一自動化排程分工**：本機 Windows 工作排程 `TP_Daily_8PM_Update`（`run_daily_update.ps1`）已正式停用（僅留手動備援並已補上 `git pull --rebase`），統一由 **網頁版 Muse（新活動偵測＋TP API 實測內容＋每週新知結論）** 與 **GitHub Actions（每日 19:50 iCal 補底＋統一部署 GitHub Pages）** 負責。
     - **任務歸屬分派**：
       - 改 `.github/workflows/*`、改 GitHub Repo／Pages 設定、跨 repo 整合（如 `master-portal`）、或需 Codex 深度交叉審查 → 由 **本機 Antigravity ＋ 本地端 Codex** 處理。
-      - 剛練完抓 TrainingPeaks 實測分析、調課表參數、寫每週鐵人新知綜合結論 → 由 **網頁版 Muse** 處理（改完直接 `git push origin main` 或呼叫 `workflow_dispatch`，皆會自動安全上線）。 **2026-12-20 補強**：`scripts/daily_update.py` 新增 `ensure_weekly_articles()`，當週新知檔缺失時每日更新自動抓取補上（W51 因週一本機排程未產出而整週空白的根因修復）；綜合結論仍需人工撰寫。
+      - 剛練完抓 TrainingPeaks 實測分析、調課表參數、寫每週鐵人新知綜合結論 → 由 **網頁版 Muse** 處理（改完直接 `git push origin main` 或呼叫 `workflow_dispatch`，皆會自動安全上線）。 **2026-12-20 補強**：`scripts/daily_update.py` 新增 `ensure_weekly_articles()` 與 `ensure_weekly_strength()`，當週新知檔／肌力計畫缺失時每日更新自動抓取／產生補上（W51 因週一本機排程未產出而整週空白的根因修復，肌力計畫同日補齊）；綜合結論仍需人工撰寫。
   - 地端 Windows 排程（精簡防衝突配置）：
     - 每日 19:50 (`TP_Daily_1950_RemoteTrigger`，執行 `scripts/trigger_gh_daily_update.ps1`)：僅送出 `gh workflow run daily_update.yml --ref main` 遠端觸發訊號（解決 GitHub `schedule` 佇列延遲 6–17 小時問題，完全不更動本機 git、零搶推衝突；電腦未開機時由 GitHub 內建 `schedule` 或點點排程補底）。
     - 每週一 9:00 AM (`TP_Monday_Schedule_Fetch`，執行 `run_weekly_strength.ps1` 且已補上 `git pull --rebase origin main` 與 PS 5.1 stderr 安全處理)。

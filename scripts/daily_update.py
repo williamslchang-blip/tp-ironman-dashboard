@@ -84,6 +84,25 @@ def ensure_weekly_articles() -> bool:
               file=sys.stderr)
     return True
 
+def ensure_weekly_strength() -> bool:
+    """當週肌力計畫缺失時自動產生（2026-12-20 修：與鐵人新知同一週一本機排程，
+    W51 兩者同時缺檔；比照 ensure_weekly_articles，每日更新自動補上）。
+    產生失敗只警告、不中斷儀表板更新。"""
+    today = date.today()
+    monday = today - timedelta(days=today.weekday())
+    iso_year, iso_week, _ = monday.isocalendar()
+    target = ROOT / "outputs" / "weekly" / f"{iso_year}-W{iso_week:02d}_當週肌力訓練計畫.md"
+    if target.exists():
+        print(f"[WeeklyStrength] {target.name} already exists, skip generate.")
+        return True
+    print(f"[WeeklyStrength] {target.name} missing, generating weekly strength plan...")
+    ok = run_step([sys.executable, "scripts/tp_weekly_strength.py", "--week", today.isoformat()],
+                  "2.6 Generating Weekly Strength Plan (missing current week)")
+    if not ok or not target.exists():
+        print("[WARNING] Weekly strength generation failed; dashboard will show placeholder for this week.",
+              file=sys.stderr)
+    return True
+
 def main():
     print(f"Starting Daily 8:00 PM Automation Update: {datetime.now().isoformat()}")
 
@@ -92,6 +111,7 @@ def main():
         ("1.5 Verifying Data Integrity", verify_cache_integrity),
         ("2. Updating Current Week Execution Rate Report", lambda: run_step([sys.executable, "scripts/generate_execution_report.py", "--current-week", "--no-sync"], "2. Updating Current Week Execution Rate Report")),
         ("2.5 Ensuring Weekly Articles", ensure_weekly_articles),
+        ("2.6 Ensuring Weekly Strength Plan", ensure_weekly_strength),
         ("3. Regenerating Web Dashboard & Articles", lambda: run_step([sys.executable, "scripts/generate_web_dashboard.py"], "3. Regenerating Web Dashboard & Articles")),
         ("4. Packaging to docs/ Deployment Directory", lambda: run_step([sys.executable, "scripts/package_for_web.py"], "4. Packaging to docs/ Deployment Directory")),
     ]
