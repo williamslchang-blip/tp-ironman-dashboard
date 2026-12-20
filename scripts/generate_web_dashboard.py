@@ -119,7 +119,7 @@ def load_cache():
     return cache
 
 
-def build_daily_feedback_cards(events, measured=None):
+def build_daily_feedback_cards(events, measured=None, week_start=None, week_end=None):
     """Compact daily review: one row per completed session, oldest first.
 
     Measured sessions are merged by (date, sport) so a session the cache
@@ -127,7 +127,27 @@ def build_daily_feedback_cards(events, measured=None):
     shows the key numbers and one data-driven coach advice (see
     scripts/activity_coach.py); sessions without measured detail get a
     generic advice built only from the time-achievement rate.
+
+    When week_start/week_end are given, both cache events and measured
+    sessions are restricted to that inclusive date range first: measured
+    sessions outside the week must never be synthesised into this week's
+    review (2026-12-20 bug: the 12/08-12/10 measured file leaked into
+    every week, so W51 showed mostly W50 rows).
     """
+    if week_start is not None and week_end is not None:
+        start_s = week_start.isoformat() if hasattr(week_start, "isoformat") else str(week_start)
+        end_s = week_end.isoformat() if hasattr(week_end, "isoformat") else str(week_end)
+        events = [ev for ev in (events or [])
+                  if start_s <= str(ev.get("date", "")) <= end_s]
+        measured = dict(measured or {})
+        measured["sessions"] = [
+            s for s in measured.get("sessions", []) or []
+            if start_s <= str(s.get("date", "")) <= end_s
+        ]
+        measured["body_signals"] = [
+            b for b in measured.get("body_signals", []) or []
+            if start_s <= str(b.get("date", "")) <= end_s
+        ]
     merged = merge_measured_into_events(events, measured or {})
     completed = [
         ev for ev in merged
@@ -861,7 +881,10 @@ def generate_52_week_dashboard():
         refreshed_bench = _refresh_benchmark_advice(est_snap)
         if refreshed_bench is not None:
             est_snap["benchmark_comparison"] = refreshed_bench
-        daily_feedback_html = build_daily_feedback_cards(events, measured)
+        # All measured files (not just the 12/10 bridge) so recent weeks
+        # show TSS/RPE detail, restricted to this week's date range.
+        daily_feedback_html = build_daily_feedback_cards(
+            events, measured_all, w_monday, w_sunday)
         coach_insights_box_html = build_weekly_coach_html(
             weekly_reviews[w], phase, measured_all)
         week_overview = build_week_overview(

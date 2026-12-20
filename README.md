@@ -76,5 +76,6 @@
 - tests/predictor_course_templates.test.cjs：預測器賽道模板稽核測試（CT 226 兩圈複製、51.5 前段估計、蘭卡威 2026 新路線、各模板 data_note）（2026-12-10 新增）。
 - tests/weekly_review_chart.test.cjs：折線分段與缺資料測試。
 - tests/test_daily_update_safety.py：跨平台根目錄、缺設定／空 feed fail-fast、無變更保留時間戳與打包安全測試（2026-12-11 新增）。
+- tests/test_daily_feedback.py：每日訓練精簡回顧依所選週次日期範圍過濾、實測場次不跨週混入測試（2026-12-20 新增）。
 - 驗證：node tests/dashboard_navigation.test.cjs；node tests/weekly_review_chart.test.cjs；node tests/predictor_course_templates.test.cjs；python -m unittest tests.test_weekly_review tests.test_estimator_splits tests.test_benchmark_advice tests.test_daily_update_safety。
 - 圖表總時間是三項合計，不含其他活動；缺資料不補零，週次可點選、圖例可切換。原始詳細回顧可展開。
