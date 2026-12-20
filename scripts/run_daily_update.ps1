@@ -3,24 +3,24 @@ $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
 function Invoke-Native {
-    param([string]$Exe, [string[]]$Args)
+    param([string]$Exe, [string[]]$Arguments)
     $prev = $ErrorActionPreference
     $ErrorActionPreference = "Continue"
     try {
-        & $Exe @Args
+        & $Exe @Arguments
         $code = $LASTEXITCODE
     } finally {
         $ErrorActionPreference = $prev
     }
     if ($code -ne 0) {
-        throw "Command failed (exit $code): $Exe $($Args -join ' ')"
+        throw "Command failed (exit $code): $Exe $($Arguments -join ' ')"
     }
 }
 
 Write-Output "[$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] Starting Manual/Backup Website Update..."
 
 # 0. Pull latest main first to avoid push conflicts with Muse / GitHub Actions
-Invoke-Native "git" @("pull", "--rebase", "origin", "main")
+Invoke-Native "git" @("pull", "--rebase", "--autostash", "origin", "main")
 
 # 1. Run Python daily update
 Invoke-Native "python" @("scripts/daily_update.py")

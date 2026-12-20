@@ -7,24 +7,24 @@ New-Item -ItemType Directory -Force -Path $logDir | Out-Null
 $log = Join-Path $logDir "weekly_strength.log"
 
 function Invoke-Native {
-    param([string]$Exe, [string[]]$Args)
+    param([string]$Exe, [string[]]$Arguments)
     $prev = $ErrorActionPreference
     $ErrorActionPreference = "Continue"
     try {
-        & $Exe @Args
+        & $Exe @Arguments
         $code = $LASTEXITCODE
     } finally {
         $ErrorActionPreference = $prev
     }
     if ($code -ne 0) {
-        throw "Command failed (exit $code): $Exe $($Args -join ' ')"
+        throw "Command failed (exit $code): $Exe $($Arguments -join ' ')"
     }
 }
 
 try {
     if (Test-Path "$root\.git") {
         Write-Output "0. Pulling latest main from GitHub..."
-        Invoke-Native "git" @("pull", "--rebase", "origin", "main")
+        Invoke-Native "git" @("pull", "--rebase", "--autostash", "origin", "main")
     }
 
     Write-Output "1. Generating weekly execution report..."

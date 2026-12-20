@@ -1,3 +1,15 @@
+## 2026-12-20：校正 TP ATP Period（W51/W52 改為 Base 3 Week 1/2）、修復本機週一排程 `$Args` 錯誤、補齊 W51 肌力計畫＋ Antigravity＆Codex 雙邊校對
+
+- **本機週一排程失敗根因與修復**：
+  - 根因：2026-12-11（commit `5515f51`）在 `scripts/run_weekly_strength.ps1`、`run_daily_update.ps1`、`run_sunday_report.ps1` 的 `Invoke-Native` 誤用 PowerShell 保留自動變數 `$Args` 作參數名，導致 2026-12-14 週一 09:00 排程呼叫 `git pull --rebase` 時傳入空參數而以 `exit 1` 崩潰（`logs/weekly_strength.log` 紀錄 `Command failed (exit 1): git `）；且 `logs/weekly_strength.log` 與 `*.pyc` 誤入 git 追蹤亦易阻塞 rebase。
+  - 修復：三支 `.ps1` 參數改名 `$Arguments` 並補上 `--autostash`；`.gitignore` 加入 `logs/` 並取消追蹤 `logs/weekly_strength.log` 與 7 筆 `.pyc`。
+- **TrainingPeaks ATP Period 校正（嚴禁自行推算）**：
+  - 依使用者指示更新 `config/training_plan_periods.json`：**2026-W51 → `Base 3 - Week 1`**、**2026-W52 → `Base 3 - Week 2`**，並依 Codex 建議改為年度限定鍵名（`2026-W01`～`2026-W52`），避免 2027 年誤套 2026 週期。
+  - 修改 `scripts/generate_web_dashboard.py`：移除硬編碼 Base 2 fallback 與週一課表正則猜測，僅讀取 `config/training_plan_periods.json`，未設定週次（如 2026-W53）一律顯示「未設定（待依 TP ATP 更新）」。
+  - 同步修正 `data/processed/weekly_synthesis/2026-W51.json` 與中文版 MD 第五節中「Base 2 期間」誤植為「Base 3 期間」，保留 Muse `fe46b7c` 所補齊之 36 則 W51 新知（含台灣賽事）與 `daily_update.py` 自動補抓機制。
+- **補齊 W51 肌力訓練計畫**：產出 `2026-W51_第51週肌力訓練計畫.md/.docx` 與 `2026-W51_當週肌力訓練計畫.md`（同步至 `docs/weekly/`）。
+- **Antigravity ＋ Codex 雙邊校對**：檢視 Muse 近期更新（`0d8cbf1`、`6a056b0`、`a916efe`、`fe46b7c`）均無越界修改；全套驗證通過（`verify_cache_integrity()` 268 筆無重複、Python `unittest` 23/23 OK、Node.js 3 支測試全數 PASS）；另紀錄 Codex 額外發現的 P1 待修項（`generate_web_dashboard.py` 部分區塊仍讀固定 `measured_sessions_2026-12-10.json` 導致每日回饋跨週混入，待下一輪修復）。
+
 ## 2026-12-20：修復 W51 鐵人新知空白＋每日更新自動補抓
 
 - **根因**：鐵人新知只由本機 Windows 週一排程 `run_weekly_strength.ps1`（`fetch_weekly_articles.py`）產生，`daily_update.py` 與 GitHub Actions 每日更新都不含抓文章步驟；W51（12/14–12/20）本機排程未產出 `outputs/weekly/2026-W51_當週鐵人新知與文章整理_中文版.md`，儀表板整週顯示「該週尚未產生鐵人新知報告」且無告警。W51 肌力計畫同樣缺檔（同一排程），本次未補。
