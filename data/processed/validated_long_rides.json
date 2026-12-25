@@ -59,6 +59,16 @@
       "np_w": 122,
       "reason": "虛擬騎乘（模擬速度），不可當實測速度用；且距離不足 50 km，不算長騎",
       "title": "4小時"
+    },
+    {
+      "avg_power_w": 153,
+      "avg_speed_kmh": 30.8,
+      "date": "2026-12-25",
+      "distance_km": 69.5,
+      "duration_min": 135.45,
+      "np_w": 157,
+      "reason": "虛擬騎乘（模擬速度），不可當實測速度用，不進單車指數主估計",
+      "title": "Tempo 12×10"
     }
   ],
   "metadata": {
